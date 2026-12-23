@@ -1,0 +1,413 @@
+{
+ "scenes": [
+  {
+   "id": "kitchen",
+   "name": "Kitchen island",
+   "tagline": "Stone at the centre of the home",
+   "variants": [
+    {
+     "id": "kitchen-warm-oak",
+     "name": "Warm oak, morning",
+     "wall": "#E8E1D6",
+     "cabinet": "#A87952",
+     "cabinetRoughness": 0.55,
+     "floor": "#B9A58D",
+     "metal": "#A98763",
+     "lightIntensity": 2.6,
+     "lightTemp": "#FFF1DC",
+     "background": "#D8D0C4",
+     "camera": {
+      "x": 3.4,
+      "y": 2.3,
+      "z": 4.2
+     },
+     "target": {
+      "x": 0,
+      "y": 0.92,
+      "z": 0
+     }
+    },
+    {
+     "id": "kitchen-charcoal-contrast",
+     "name": "Charcoal contrast",
+     "wall": "#D3D0CA",
+     "cabinet": "#3F4442",
+     "cabinetRoughness": 0.62,
+     "floor": "#827B71",
+     "metal": "#4E5552",
+     "lightIntensity": 2.2,
+     "lightTemp": "#E8F0F5",
+     "background": "#BFC1BD",
+     "camera": {
+      "x": 3.8,
+      "y": 2.05,
+      "z": 3.7
+     },
+     "target": {
+      "x": 0,
+      "y": 0.92,
+      "z": 0
+     }
+    },
+    {
+     "id": "kitchen-coastal-sage",
+     "name": "Coastal sage",
+     "wall": "#E4E8E0",
+     "cabinet": "#89958B",
+     "cabinetRoughness": 0.5,
+     "floor": "#C7B99F",
+     "metal": "#B1A38E",
+     "lightIntensity": 2.9,
+     "lightTemp": "#FFF8E9",
+     "background": "#D6DDD6",
+     "camera": {
+      "x": 3.1,
+      "y": 2.45,
+      "z": 4.45
+     },
+     "target": {
+      "x": 0,
+      "y": 0.92,
+      "z": 0
+     }
+    },
+    {
+     "id": "kitchen-soft-stone",
+     "name": "Soft stone, daylight",
+     "wall": "#D8D5CE",
+     "cabinet": "#C1B7A8",
+     "cabinetRoughness": 0.58,
+     "floor": "#9C978B",
+     "metal": "#77736A",
+     "lightIntensity": 2.45,
+     "lightTemp": "#F5F1E8",
+     "background": "#C9C7C0",
+     "camera": {
+      "x": 4.05,
+      "y": 2.2,
+      "z": 3.45
+     },
+     "target": {
+      "x": 0,
+      "y": 0.92,
+      "z": 0
+     }
+    },
+    {
+     "id": "kitchen-deep-blue",
+     "name": "Deep blue, evening",
+     "wall": "#C8CBC9",
+     "cabinet": "#354B55",
+     "cabinetRoughness": 0.6,
+     "floor": "#6C716F",
+     "metal": "#9B866E",
+     "lightIntensity": 1.8,
+     "lightTemp": "#FFE2C0",
+     "background": "#7D8584",
+     "camera": {
+      "x": 3.55,
+      "y": 1.9,
+      "z": 4.35
+     },
+     "target": {
+      "x": 0,
+      "y": 0.92,
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dining",
+   "name": "Dining table",
+   "tagline": "A considered setting for every gathering",
+   "variants": [
+    {
+     "id": "dining-natural-walnut",
+     "name": "Natural walnut",
+     "wall": "#E5DED3",
+     "cabinet": "#76553F",
+     "cabinetRoughness": 0.57,
+     "floor": "#A99077",
+     "metal": "#8B6E53",
+     "lightIntensity": 2.35,
+     "lightTemp": "#FFF0D8",
+     "background": "#D5CBC0",
+     "camera": {
+      "x": 3.2,
+      "y": 2.15,
+      "z": 3.6
+     },
+     "target": {
+      "x": 0,
+      "y": 0.76,
+      "z": 0
+     }
+    },
+    {
+     "id": "dining-contemporary-grey",
+     "name": "Contemporary grey",
+     "wall": "#D6D8D5",
+     "cabinet": "#686D6A",
+     "cabinetRoughness": 0.64,
+     "floor": "#888B86",
+     "metal": "#515654",
+     "lightIntensity": 2.05,
+     "lightTemp": "#EAF1F4",
+     "background": "#BFC4C1",
+     "camera": {
+      "x": 3.75,
+      "y": 1.85,
+      "z": 3.25
+     },
+     "target": {
+      "x": 0,
+      "y": 0.76,
+      "z": 0
+     }
+    },
+    {
+     "id": "dining-olive-and-brass",
+     "name": "Olive and brass",
+     "wall": "#DDDCD0",
+     "cabinet": "#6E7057",
+     "cabinetRoughness": 0.52,
+     "floor": "#B5A187",
+     "metal": "#A98A58",
+     "lightIntensity": 2.7,
+     "lightTemp": "#FFF3DE",
+     "background": "#C8C8B9",
+     "camera": {
+      "x": 2.9,
+      "y": 2.35,
+      "z": 4.05
+     },
+     "target": {
+      "x": 0,
+      "y": 0.76,
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "bathroom",
+   "name": "Bathroom vanity",
+   "tagline": "Calm surfaces for daily rituals",
+   "variants": [
+    {
+     "id": "bathroom-sand-and-oak",
+     "name": "Sand and oak",
+     "wall": "#E6DED2",
+     "cabinet": "#B38D68",
+     "cabinetRoughness": 0.54,
+     "floor": "#C1B09A",
+     "metal": "#A6805A",
+     "lightIntensity": 2.55,
+     "lightTemp": "#FFF0D8",
+     "background": "#D8CEC0",
+     "camera": {
+      "x": 2.65,
+      "y": 1.8,
+      "z": 3.15
+     },
+     "target": {
+      "x": 0,
+      "y": 0.86,
+      "z": 0
+     }
+    },
+    {
+     "id": "bathroom-ink-and-marble",
+     "name": "Ink and marble",
+     "wall": "#D4D7D5",
+     "cabinet": "#30383A",
+     "cabinetRoughness": 0.63,
+     "floor": "#747A79",
+     "metal": "#68716F",
+     "lightIntensity": 2.15,
+     "lightTemp": "#E7F0F4",
+     "background": "#AEB6B4",
+     "camera": {
+      "x": 3.05,
+      "y": 2.05,
+      "z": 2.85
+     },
+     "target": {
+      "x": 0,
+      "y": 0.86,
+      "z": 0
+     }
+    },
+    {
+     "id": "bathroom-eucalyptus",
+     "name": "Eucalyptus calm",
+     "wall": "#DCE5DF",
+     "cabinet": "#819287",
+     "cabinetRoughness": 0.5,
+     "floor": "#A5AAA0",
+     "metal": "#8C9B92",
+     "lightIntensity": 2.85,
+     "lightTemp": "#F8F4E8",
+     "background": "#C7D2CA",
+     "camera": {
+      "x": 2.4,
+      "y": 2.3,
+      "z": 3.55
+     },
+     "target": {
+      "x": 0,
+      "y": 0.86,
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "living",
+   "name": "Living feature wall",
+   "tagline": "A strong backdrop for relaxed living",
+   "variants": [
+    {
+     "id": "living-warm-limestone",
+     "name": "Warm limestone",
+     "wall": "#D8CDBD",
+     "cabinet": "#8D6D52",
+     "cabinetRoughness": 0.58,
+     "floor": "#B6A28A",
+     "metal": "#987B5E",
+     "lightIntensity": 2.4,
+     "lightTemp": "#FFF0D5",
+     "background": "#C9BEB0",
+     "camera": {
+      "x": 3.35,
+      "y": 2.25,
+      "z": 1.85
+     },
+     "target": {
+      "x": 0,
+      "y": 1.5,
+      "z": -1.6
+     }
+    },
+    {
+     "id": "living-graphite-modern",
+     "name": "Graphite modern",
+     "wall": "#B9BCBA",
+     "cabinet": "#3D4140",
+     "cabinetRoughness": 0.65,
+     "floor": "#777A77",
+     "metal": "#555B59",
+     "lightIntensity": 1.95,
+     "lightTemp": "#E5EDF1",
+     "background": "#929795",
+     "camera": {
+      "x": 3.9,
+      "y": 1.9,
+      "z": 1.25
+     },
+     "target": {
+      "x": 0,
+      "y": 1.5,
+      "z": -1.6
+     }
+    },
+    {
+     "id": "living-sage-and-bronze",
+     "name": "Sage and bronze",
+     "wall": "#C9D0C8",
+     "cabinet": "#687568",
+     "cabinetRoughness": 0.53,
+     "floor": "#9B927F",
+     "metal": "#876C4E",
+     "lightIntensity": 2.75,
+     "lightTemp": "#FFF3DF",
+     "background": "#B7C1B7",
+     "camera": {
+      "x": 2.95,
+      "y": 2.45,
+      "z": 2.15
+     },
+     "target": {
+      "x": 0,
+      "y": 1.5,
+      "z": -1.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Commercial counter",
+   "tagline": "A durable focal point for welcome",
+   "variants": [
+    {
+     "id": "commercial-hospitality-walnut",
+     "name": "Hospitality walnut",
+     "wall": "#DDD5C9",
+     "cabinet": "#684B38",
+     "cabinetRoughness": 0.59,
+     "floor": "#918273",
+     "metal": "#987755",
+     "lightIntensity": 2.5,
+     "lightTemp": "#FFF0D5",
+     "background": "#C7BBAE",
+     "camera": {
+      "x": 3.55,
+      "y": 2.3,
+      "z": 3.45
+     },
+     "target": {
+      "x": 0,
+      "y": 1.05,
+      "z": 0
+     }
+    },
+    {
+     "id": "commercial-cool-stone",
+     "name": "Cool stone",
+     "wall": "#D2D7D6",
+     "cabinet": "#5B6261",
+     "cabinetRoughness": 0.64,
+     "floor": "#747A79",
+     "metal": "#536261",
+     "lightIntensity": 2.1,
+     "lightTemp": "#E8F1F5",
+     "background": "#AEB7B6",
+     "camera": {
+      "x": 4.05,
+      "y": 1.95,
+      "z": 2.95
+     },
+     "target": {
+      "x": 0,
+      "y": 1.05,
+      "z": 0
+     }
+    },
+    {
+     "id": "commercial-terracotta-brass",
+     "name": "Terracotta brass",
+     "wall": "#E0D2C6",
+     "cabinet": "#8A5142",
+     "cabinetRoughness": 0.55,
+     "floor": "#A78A73",
+     "metal": "#A27E50",
+     "lightIntensity": 2.85,
+     "lightTemp": "#FFF2D9",
+     "background": "#CDB9AA",
+     "camera": {
+      "x": 3.1,
+      "y": 2.5,
+      "z": 3.85
+     },
+     "target": {
+      "x": 0,
+      "y": 1.05,
+      "z": 0
+     }
+    }
+   ]
+  }
+ ]
+}

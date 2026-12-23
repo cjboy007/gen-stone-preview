@@ -1,0 +1,231 @@
+export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
+  const group = new THREE.Group();
+  const cabinetMat = helpers.pbr ? helpers.pbr(cfg.cabinet, 'wood') : new THREE.MeshStandardMaterial({ map: helpers.tex(cfg.cabinet, 'wood'), roughness: cfg.cabinetRoughness });
+  const metalMat = new THREE.MeshStandardMaterial({
+    color: cfg.metal,
+    metalness: 0.8,
+    roughness: 0.3
+  });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x17191a, roughness: 0.38 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xb08a50, metalness: 0.8, roughness: 0.25 });
+  const upholsteryMat = new THREE.MeshStandardMaterial({ color: 0x77736c, roughness: 0.9 });
+  const emissiveMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    emissive: cfg.lightTemp,
+    emissiveIntensity: 2.2
+  });
+
+  function addBox(w, h, d, mat, x, y, z) {
+    const mesh = helpers.box(w, h, d, mat, x, y, z);
+    group.add(mesh);
+    return mesh;
+  }
+
+  function addCyl(r1, r2, h, mat, x, y, z) {
+    const mesh = helpers.cyl(r1, r2, h, mat, x, y, z);
+    group.add(mesh);
+    return mesh;
+  }
+
+  function addPlane(w, h, mat, x, y, z, ry = 0) {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = ry;
+    group.add(mesh);
+    return mesh;
+  }
+
+  function addLight(type, color, intensity, distance, x, y, z) {
+    const light = type === 'point'
+      ? new THREE.PointLight(color, intensity, distance)
+      : new THREE.DirectionalLight(color, intensity);
+    light.position.set(x, y, z);
+    group.add(light);
+    return light;
+  }
+
+  function chair(x, z, rotation = 0) {
+    const g = new THREE.Group();
+    const rbox = helpers.rbox || helpers.box;
+    g.add(rbox(0.46, 0.05, 0.44, 0.025, upholsteryMat, 0, 0.46, 0));
+    const back = rbox(0.44, 0.36, 0.045, 0.022, upholsteryMat, 0, 0.68, -0.2);
+    back.rotation.x = -0.14; g.add(back);
+    for (const dx of [-0.19, 0.19]) {
+      for (const dz of [-0.18, 0.18]) {
+        const leg = addCyl(0.016, 0.013, 0.45, metalMat, 0, 0.23, 0);
+        leg.position.set(dx * 1.06, 0.225, dz * 1.06); g.add(leg);
+      }
+    }
+    g.position.set(x, 0, z); g.rotation.y = rotation;
+    group.add(g);
+  }
+
+  function stool(x, z, rotation = 0) {
+    const m = helpers.furn && helpers.furn('stool', x, 0, z, rotation, 0.78);
+    if (m) { group.add(m); return; }
+    addBox(0.43, 0.09, 0.43, upholsteryMat, x, 0.68, z);
+    for (const dx of [-0.15, 0.15]) for (const dz of [-0.15, 0.15]) addBox(0.04, 0.66, 0.04, metalMat, x + dx, 0.33, z + dz);
+    addBox(0.35, 0.035, 0.035, metalMat, x, 0.3, z);
+  }
+
+  function pendant(x, z, y = 2.45) {
+    addCyl(0.012, 0.012, 0.45, metalMat, x, y + 0.23, z);
+    addCyl(0.2, 0.07, 0.13, metalMat, x, y, z);
+    addCyl(0.055, 0.055, 0.07, emissiveMat, x, y - 0.09, z);
+    addLight('point', cfg.lightTemp, 0.55, 2.6, x, y - 0.12, z);
+  }
+
+  function baseRoom() {
+    const floorMat = helpers.pbr ? helpers.pbr(cfg.floor, 'plank') : new THREE.MeshStandardMaterial({ map: helpers.tex(cfg.floor, 'plank'), roughness: 0.82 });
+    addBox(8.4, 0.08, 5.8, floorMat, 0, -0.04, 0);
+    const wallMat = helpers.pbr ? helpers.pbr(cfg.wall, 'plaster') : new THREE.MeshStandardMaterial({ map: helpers.tex(cfg.wall, 'plaster'), roughness: 0.9 });
+    addBox(8.4, 3, 0.12, wallMat, 0, 1.5, -2.9);
+    addBox(0.12, 3, 5.8, wallMat, -4.2, 1.5, 0);
+    const windowMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: cfg.lightTemp,
+      emissiveIntensity: 0.75
+    });
+    addPlane(2.2, 2, windowMat, -4.125, 1.75, 0.25, Math.PI / 2);
+    addBox(0.05, 0.06, 2.3, darkMat, -4.1, 2.78, 0.25);
+    addBox(0.05, 0.06, 2.3, darkMat, -4.1, 0.72, 0.25);
+    addBox(0.05, 2.1, 0.05, darkMat, -4.1, 1.75, -0.88);
+    addBox(0.05, 2.1, 0.05, darkMat, -4.1, 1.75, 1.38);
+    addBox(2.8, 0.07, 0.08, emissiveMat, 0, 2.92, -0.2);
+    addLight('point', cfg.lightTemp, 0.35, 7, 0, 2.6, 0.5);
+  }
+
+  function kitchen() {
+    addBox(2.9, 0.04, 1.15, stoneMat, 0, 0.92, 0);
+    addBox(2.84, 0.86, 1.09, cabinetMat, 0, 0.45, 0);
+    addBox(0.04, 0.90, 1.15, stoneMat, -1.45, 0.47, 0);
+    addBox(0.04, 0.90, 1.15, stoneMat, 1.45, 0.47, 0);
+    addBox(2.84, 0.12, 1.1, darkMat, 0, 0.09, 0);
+    for (const x of [-0.95, -0.25, 0.45, 1.05]) {
+      addBox(0.012, 0.68, 0.02, darkMat, x, 0.48, -0.555);
+      addBox(0.24, 0.025, 0.035, metalMat, x + 0.25, 0.53, -0.59);
+    }
+    addBox(0.72, 0.025, 0.42, darkMat, -0.55, 0.945, 0.05);
+    addCyl(0.025, 0.025, 0.32, brassMat, -0.55, 1.12, 0.05);
+    addCyl(0.025, 0.09, 0.06, brassMat, -0.55, 1.28, 0.05);
+    addBox(3.8, 0.06, 0.62, cabinetMat, 0, 0.88, -2.35);
+    addBox(3.85, 0.04, 0.68, stoneMat, 0, 1.2, -2.35);
+    addBox(3.85, 0.34, 0.08, cabinetMat, 0, 1.06, -2.02);
+    for (const x of [-1.42, -0.48, 0.48, 1.42]) {
+      addBox(0.88, 0.68, 0.28, cabinetMat, x, 2.05, -2.65);
+      addBox(0.018, 0.62, 0.02, darkMat, x, 2.05, -2.49);
+      addBox(0.12, 0.025, 0.035, metalMat, x + 0.18, 1.92, -2.46);
+    }
+    for (const x of [-0.85, 0, 0.85]) pendant(x, 0);
+    stool(-0.75, 0.92, Math.PI);
+    stool(0.75, 0.92, Math.PI);
+    if (helpers.furn) {
+      const vs = helpers.furn('vase', -1.1, 0.94, -0.22, 0.8, 0.32); if (vs) group.add(vs);
+    }
+  }
+
+  function dining() {
+    addBox(2.4, 0.04, 1.1, stoneMat, 0, 0.76, 0);
+    for (const x of [-0.7, 0.7]) {
+      addCyl(0.24, 0.17, 0.68, metalMat, x, 0.38, 0);
+      addCyl(0.35, 0.35, 0.06, metalMat, x, 0.05, 0);
+      addCyl(0.3, 0.3, 0.06, metalMat, x, 0.72, 0);
+    }
+    for (const x of [-0.78, 0, 0.78]) {
+      chair(x, 0.78, Math.PI);
+      chair(x, -0.78, 0);
+    }
+    pendant(0, 0, 2.3);
+    addBox(2.3, 0.72, 0.42, cabinetMat, 0, 0.38, -2.42);
+    addBox(2.4, 0.05, 0.5, stoneMat, 0, 0.77, -2.42);
+    for (const x of [-0.72, 0, 0.72]) {
+      addBox(0.68, 0.64, 0.025, cabinetMat, x, 0.4, -2.19);
+      addBox(0.025, 0.11, 0.035, metalMat, x + 0.25, 0.4, -2.16);
+    }
+    addBox(1.35, 0.86, 0.045, darkMat, 0, 2.05, -2.78);
+    addBox(1.22, 0.73, 0.02, upholsteryMat, 0, 2.05, -2.75);
+    addBox(0.08, 0.73, 0.03, brassMat, -0.61, 2.05, -2.72);
+    addBox(0.08, 0.73, 0.03, brassMat, 0.61, 2.05, -2.72);
+    if (helpers.furn) {
+      const vs = helpers.furn('vase', 0.78, 0.8, -2.42, 0.3, 0.34); if (vs) group.add(vs);
+    }
+  }
+
+  function bathroom() {
+    addBox(2.2, 0.06, 0.62, stoneMat, 0, 0.86, -2.3);
+    addBox(2.05, 0.82, 0.55, cabinetMat, 0, 0.41, -2.3);
+    addBox(0.95, 0.52, 0.03, darkMat, 0, 0.87, -2.28);
+    addCyl(0.28, 0.22, 0.12, new THREE.MeshStandardMaterial({ color: 0xe8e6e0, roughness: 0.2 }), 0, 0.92, -2.28);
+    addCyl(0.025, 0.025, 0.25, brassMat, 0.55, 1.05, -2.35);
+    addCyl(0.025, 0.12, 0.06, brassMat, 0.55, 1.17, -2.29);
+    addBox(1.35, 1.1, 0.06, metalMat, 0, 1.9, -2.75);
+    addPlane(1.22, 0.96, new THREE.MeshStandardMaterial({ color: 0x8ca0a2, metalness: 0.45, roughness: 0.12 }), 0, 1.9, -2.71);
+    addBox(1.1, 0.035, 0.08, metalMat, 0, 1.24, -2.35);
+    addBox(0.08, 0.55, 0.08, cabinetMat, 1.65, 1.35, -2.45);
+    addBox(0.72, 1.7, 0.42, cabinetMat, 2.7, 0.9, -2.48);
+    for (const y of [0.45, 0.9, 1.35, 1.8]) addBox(0.68, 0.025, 0.38, metalMat, 2.7, y, -2.46);
+    addBox(0.8, 0.035, 0.08, metalMat, -1.7, 1.1, -2.25);
+    addBox(0.04, 0.12, 0.08, metalMat, -2.05, 1.1, -2.25);
+  }
+
+  function living() {
+    addBox(3.2, 1.75, 0.05, stoneMat, 0, 1.55, -2.84);
+    addBox(2.4, 0.32, 0.52, stoneMat, 0, 0.18, -2.35);
+    const rbox = helpers.rbox || helpers.box;
+    const sofa = new THREE.Group();
+    sofa.add(rbox(2.35, 0.26, 0.95, 0.05, upholsteryMat, 0, 0.3, 0));
+    for (const x of [-0.78, 0, 0.78]) {
+      sofa.add(rbox(0.74, 0.18, 0.9, 0.06, upholsteryMat, x, 0.5, 0.02));
+      sofa.add(rbox(0.72, 0.42, 0.2, 0.06, upholsteryMat, x, 0.72, -0.34));
+    }
+    for (const x of [-1.2, 1.2]) sofa.add(rbox(0.2, 0.5, 0.95, 0.06, upholsteryMat, x, 0.52, 0));
+    sofa.position.set(0, 0, 0.78); group.add(sofa);
+    addBox(1.25, 0.05, 0.72, stoneMat, 0, 0.38, -0.55);
+    addBox(0.9, 0.34, 0.5, cabinetMat, 0, 0.19, -0.55);
+    if (helpers.furn) {
+      const pl = helpers.furn('plant', 1.95, 0, 0.95, 0.5, 0.9); if (pl) group.add(pl);
+    }
+    addBox(1.6, 0.38, 0.42, cabinetMat, 0, 0.22, -2.48);
+    addBox(1.7, 0.06, 0.48, stoneMat, 0, 0.44, -2.48);
+    const lamp = new THREE.Group();
+    lamp.add(addCyl(0.012, 0.012, 1.55, brassMat, 0, 0.78, 0));
+    lamp.add(addCyl(0.16, 0.16, 0.02, brassMat, 0, 0.01, 0));
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.26, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0xe8dcc6, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x2a1f10 }));
+    shade.position.set(0, 1.62, 0); lamp.add(shade);
+    lamp.position.set(-2.0, 0, 0.6); group.add(lamp);
+    addBox(1.15, 0.8, 0.04, darkMat, 1.85, 1.95, -2.78);
+    addBox(1.03, 0.68, 0.02, upholsteryMat, 1.85, 1.95, -2.75);
+  }
+
+  function commercial() {
+    addBox(3.6, 1.02, 0.06, stoneMat, 0, 0.58, -0.55);
+    addBox(3.7, 0.06, 0.72, stoneMat, 0, 1.05, -0.55);
+    addBox(3.5, 0.87, 0.42, cabinetMat, 0, 0.49, -0.98);
+    for (const x of [-1.2, -0.4, 0.4, 1.2]) addBox(0.018, 0.78, 0.03, darkMat, x, 0.5, -0.75);
+    for (const y of [1.2, 1.75, 2.3]) {
+      addBox(3.3, 0.06, 0.42, cabinetMat, 0, y, -2.55);
+      for (const x of [-1.45, -0.5, 0.5, 1.45]) {
+        addCyl(0.085, 0.085, 0.3, new THREE.MeshStandardMaterial({ color: 0x536c55, roughness: 0.3 }), x, y + 0.18, -2.55);
+        addCyl(0.045, 0.045, 0.08, brassMat, x, y + 0.37, -2.55);
+      }
+    }
+    for (const x of [-1, 0, 1]) pendant(x, -0.55, 2.4);
+    for (const x of [-1.2, 0, 1.2]) stool(x, 0.35, Math.PI);
+    if (helpers.furn) { const pl = helpers.furn('plant', 2.05, 0, 0.9, 0.4, 0.9); if (pl) group.add(pl); }
+  }
+
+  baseRoom();
+  if (sceneId === 'kitchen') kitchen();
+  else if (sceneId === 'dining') dining();
+  else if (sceneId === 'bathroom') bathroom();
+  else if (sceneId === 'living') living();
+  else if (sceneId === 'commercial') commercial();
+
+  group.traverse(object => {
+    if (object.isMesh) {
+      object.castShadow = true;
+      object.receiveShadow = true;
+    }
+  });
+  return group;
+}

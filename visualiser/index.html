@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Slab Visualiser – See Zero-Silica & Porcelain Slabs in a Room | Gen Stone</title>
+<meta name="description" content="Preview Gen Stone zero-silica and porcelain slabs in room scenes. Screen colours vary, so request a free sample before ordering.">
+<link rel="canonical" href="https://cjboy007.github.io/gen-stone-preview/visualiser/">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+--bg:#0d0d0c;--panel:#161614;--surface:#1f1e1b;--surface-h:#2a2824;
+--glass:rgba(13,13,12,.8);--line:#2b2925;--line-2:#3d3a34;--line-3:#5c564c;
+--ink:#f3efe8;--ink-2:#c8c2b8;--ink-3:#9e978c;
+--bronze:#b88e5a;--bronze-h:#c9a270;--bronze-t:#c9a270;--tint:rgba(184,142,90,.16);
+--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--bronze-t);text-decoration:none}
+
+/* header */
+.v-head{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:56px;padding:8px 22px;border-bottom:1px solid var(--line);background:var(--bg)}
+.v-brand{display:flex;flex-direction:column;line-height:1.1;color:var(--ink)}
+.v-brand b{font-family:var(--serif);font-weight:400;letter-spacing:.06em;font-size:18px}
+.v-brand span{font:500 11px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+.v-head nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.v-head nav a{font:500 12px/1.2 var(--sans);letter-spacing:.06em;color:var(--ink-2);padding:6px 0}
+.v-head nav a:hover{color:var(--ink)}
+
+/* app frame */
+.v-app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100vh - 56px);min-height:640px}
+.v-stage{position:relative;background:#0a0a09;overflow:hidden}
+#gl{display:block;width:100%;height:100%;cursor:grab}
+#gl:active{cursor:grabbing}
+
+/* hud */
+.v-badge{position:absolute;left:18px;top:16px;pointer-events:none;max-width:min(460px,62%);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.v-badge .eyebrow{font:500 12px/1.2 var(--mono);letter-spacing:.06em;color:var(--bronze-t);margin:0 0 6px}
+.v-badge h1{font:400 clamp(22px,2.1vw,28px)/1.2 var(--serif);margin:0;letter-spacing:-.01em;color:var(--ink)}
+.v-badge p#sceneSub{font:400 14px/1.4 var(--sans);color:var(--ink-2);margin:6px 0 0}
+
+/* action buttons */
+.v-actions{position:absolute;left:18px;bottom:18px;display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:6px;font:600 13px/1 var(--sans);cursor:pointer;transition:background .15s,border-color .15s,color .15s;text-decoration:none}
+.btn-primary{background:var(--bronze);color:var(--bg);border:1px solid transparent}
+.btn-primary:hover{background:var(--bronze-h)}
+.btn-secondary{background:rgba(22,22,20,.88);color:var(--ink);border:1px solid #4a463f;backdrop-filter:blur(8px)}
+.btn-secondary:hover{background:var(--surface-h);border-color:var(--line-3)}
+.btn-ghost{background:transparent;color:var(--ink-2);border:1px solid transparent}
+.btn-ghost:hover{background:rgba(22,22,20,.7);color:var(--ink)}
+.v-hint{position:absolute;right:16px;bottom:18px;background:var(--glass);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font:500 11px/1.2 var(--sans);letter-spacing:.06em;color:var(--ink-2);pointer-events:none}
+
+/* panel */
+.v-panel{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.v-panel::-webkit-scrollbar{width:6px}
+.v-panel::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px}
+.v-panel::-webkit-scrollbar-thumb:hover{background:var(--bronze)}
+.panel-sticky{position:sticky;top:0;z-index:3;background:var(--panel);padding:14px 20px 14px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .chip{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:8px 13px;border-radius:999px}
+.panel-section{padding:16px 20px;border-bottom:1px solid var(--line)}
+.panel-section:last-child{border-bottom:0}
+.panel-label{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#d9b483}
+.panel-label small{font:500 12px/1.3 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--ink-2)}
+
+/* chips: 2 col grid */
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips .chip:last-child:nth-child(odd){grid-column:span 2}
+.chip{min-height:40px;padding:8px 12px;border-radius:6px;text-align:left;background:var(--surface);border:1px solid var(--line-2);font:500 13px/1.25 var(--sans);color:var(--ink-2);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{background:var(--surface-h);border-color:var(--line-3);color:var(--ink)}
+.chip.on{background:var(--tint);border-color:var(--bronze);color:var(--ink);font-weight:600}
+
+/* segmented */
+.segmented{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.segmented .chip{min-height:36px;padding:0 6px;border:0;border-radius:5px;background:transparent;text-align:center;font:500 12px/1 var(--sans);color:var(--ink-2)}
+.segmented .chip:hover{background:var(--surface);color:var(--ink)}
+.segmented .chip.on{background:var(--surface-h);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--bronze)}
+
+/* slab toolbar + grid */
+.slab-toolbar{background:var(--panel);padding:14px 20px 12px;border-bottom:1px solid var(--line)}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-3);fill:none;stroke-width:1.6;pointer-events:none}
+.v-search{width:100%;height:42px;padding:0 36px 0 38px;border-radius:6px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink);font:400 14px/1 var(--sans)}
+.v-search::placeholder{color:var(--ink-3)}
+.v-search:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(184,142,90,.22)}
+#materialChips{margin-top:10px}
+.slab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 20px 18px}
+.slab{position:relative;padding:0;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font-family:var(--sans);transition:border-color .15s}
+.slab:hover{border-color:var(--line-3)}
+.slab img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .25s;background:#111}
+.slab:hover img{transform:scale(1.03)}
+.slab-body{padding:6px 7px}
+.slab-code{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.02em;color:var(--bronze-t)}
+.slab-name{display:block;margin-top:1px;font:500 12px/1.25 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slab.on{border-color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze)}
+.slab.on::after{content:"✓";position:absolute;right:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bronze);color:var(--bg);font:700 11px/18px var(--sans);text-align:center}
+.slab.on .slab-name{color:var(--ink)}
+
+/* notes, share, cta */
+.v-note{font:400 13px/1.45 var(--sans);color:var(--ink-3);margin:0;padding:12px 20px 4px}
+.v-share{padding:0 20px 8px;display:none}
+.v-share textarea{width:100%;min-height:76px;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;color:var(--ink);font:400 12px/1.4 var(--mono);padding:10px}
+.v-cta{display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px 20px 18px;border-radius:6px;background:var(--bronze);color:var(--bg);font:600 13px/1 var(--sans)}
+.v-cta:hover{background:var(--bronze-h)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--bronze);color:var(--bg);font:600 12px/1 var(--sans);letter-spacing:.04em;padding:11px 18px;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+:is(.btn,.chip,.v-search,.slab,.v-cta):focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--bronze)}
+
+body.embed .v-head{display:none}
+body.embed .v-app{height:100vh}
+body.embed .v-badge h1{font-size:22px}
+body.embed .v-badge{max-width:min(360px,70%)}
+@media(max-width:960px){
+.v-app{grid-template-columns:1fr;height:auto}
+.v-stage{height:52vh;min-height:340px}
+.v-panel{border-left:0;border-top:1px solid var(--line);max-height:none}
+.v-badge{left:12px;top:12px;max-width:calc(100% - 24px);padding:10px 14px}
+.v-badge h1{font-size:20px}
+.v-badge p#sceneSub{font-size:13px}
+.v-actions{left:12px;bottom:12px;gap:6px}
+.v-hint{display:none}
+.btn{min-height:42px;padding:0 12px;font-size:12px}
+.chip{min-height:44px}
+.slab-grid{padding:12px 16px 16px}
+.slab-toolbar{padding:12px 16px 10px}
+.panel-section,.panel-sticky{padding:12px 16px}
+.v-note,.v-share{padding-left:16px;padding-right:16px}
+.v-cta{margin-left:16px;margin-right:16px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"../assets/js/three.module.js"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "WebApplication", "name": "Gen Stone 3D Slab Visualiser", "url": "https://cjboy007.github.io/gen-stone-preview/visualiser/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "description": "Real-time 3D preview of Gen Stone zero-silica and porcelain slabs in kitchen, dining, bathroom, living and commercial scenes."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "WebApplication", "name": "Gen Stone 3D Slab Visualiser", "url": "https://cjboy007.github.io/gen-stone-preview/visualiser/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "description": "Real-time 3D preview of Gen Stone zero-silica and porcelain slabs in kitchen, dining, bathroom, living and commercial scenes."}]}</script>
+</head>
+<body>
+<header class="v-head">
+  <a class="v-brand" href="/gen-stone-preview/gen-stone-preview/"><b>Gen Stone</b><span>Slab visualiser</span></a>
+  <nav aria-label="Primary">
+    <a href="/gen-stone-preview/gen-stone-preview/">Home</a><a href="/gen-stone-preview/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/gen-stone-preview/samples/">Free Samples</a><a href="/gen-stone-preview/gen-stone-preview/contact/">Contact</a>
+  </nav>
+</header>
+<main class="v-app">
+  <section class="v-stage" aria-label="3D preview">
+    <canvas id="gl"></canvas>
+    <div class="v-badge">
+      <p class="eyebrow" id="sceneEyebrow">Melbourne · Gen Stone · Real-time 3D</p>
+      <h1 id="sceneTitle">Slab visualiser</h1>
+      <p id="sceneSub"></p>
+    </div>
+    <div class="v-actions">
+      <a class="btn btn-primary" id="sampleBtn" href="/gen-stone-preview/gen-stone-preview/samples/">Order a free sample</a>
+      <button class="btn btn-secondary" id="btnShot" type="button">Save image</button>
+      <button class="btn btn-secondary" id="btnShare" type="button">Share link</button>
+      <button class="btn btn-ghost" id="btnEmbed" type="button">Embed</button>
+    </div>
+    <div class="v-hint">Drag to orbit · scroll to zoom</div>
+  </section>
+  <aside class="v-panel">
+    <div class="panel-sticky">
+      <h3 class="panel-label">Scene</h3>
+      <div class="tabs" id="sceneChips"></div>
+      <h3 class="panel-label" style="margin-top:12px">Finish</h3>
+      <div class="segmented" id="finishChips"></div>
+    </div>
+    <div class="panel-section">
+      <h3 class="panel-label">Layout</h3>
+      <div class="chips" id="variantChips"></div>
+    </div>
+    <div class="slab-toolbar">
+      <h3 class="panel-label">Slab <small id="slabCount"></small></h3>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input class="v-search" id="slabSearch" type="search" placeholder="Search code or name" aria-label="Search slabs">
+      </div>
+      <div class="segmented" id="materialChips"></div>
+    </div>
+    <div class="slab-grid" id="slabGrid"></div>
+    <p class="v-note" id="slabNote">The Gen Stone 3D visualiser renders 77 slab designs in browser room scenes to support early layout reviews with clients. It is not a colour-accurate specification tool or a replacement for physical slab checks. Screen colours vary, so confirm the finish and order a free sample from Cranbourne West or Derrimut.</p>
+    <div class="v-share" id="shareBox"><textarea id="shareText" readonly></textarea></div>
+    <a class="v-cta" id="sampleLink" href="/gen-stone-preview/gen-stone-preview/samples/">Request a free sample of this slab</a>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from '../assets/js/OrbitControls.js';
+import { buildRoom } from '../assets/js/scene-builders.js';
+import { GLTFLoader } from '../assets/js/GLTFLoader.js';
+import { RGBELoader } from '../assets/js/RGBELoader.js';
+
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+if (params.get('embed')) document.body.classList.add('embed');
+
+const FINISHES = ['Polished', 'Honed', 'Leathered'];
+const state = { scene: 'kitchen', variant: null, slab: null, finish: 'Polished', scenes: [], slabs: [], data: null };
+
+let renderer, scene, camera, controls, sun, hemi, roomGroup, envTex, pmrem, composer = null, gtao = null;
+let needsRender = true;
+let stoneMat = null, roomKey = '';
+
+function remapStoneUV(root) {
+  const SLAB_W = 3.2, SLAB_H = 1.6;
+  root.traverse((o) => {
+    if (!o.isMesh || !o.geometry) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    if (!mats.some((m) => m && m.userData && m.userData.stone)) return;
+    const g = o.geometry, uv = g.attributes.uv, nr = g.attributes.normal;
+    if (!uv || !nr) return;
+    g.computeBoundingBox();
+    const s = g.boundingBox.getSize(new THREE.Vector3());
+    for (let i = 0; i < uv.count; i++) {
+      const nx = Math.abs(nr.getX(i)), ny = Math.abs(nr.getY(i)), nz = Math.abs(nr.getZ(i));
+      let fw, fh;
+      if (nx >= ny && nx >= nz) { fw = s.z; fh = s.y; }
+      else if (ny >= nx && ny >= nz) { fw = s.x; fh = s.z; }
+      else { fw = s.x; fh = s.y; }
+      uv.setXY(i, uv.getX(i) * (fw / SLAB_W), uv.getY(i) * (fh / SLAB_H));
+    }
+    uv.needsUpdate = true;
+  });
+}
+
+function renderNow() { if (roomGroup) { renderer.render(scene, camera); window.__visStage = 'done'; } }
+const texCache = new Map();
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
+
+function initGL() {
+  const canvas = $('#gl');
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color('#161614');
+  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.07;
+  controls.minDistance = 1.2; controls.maxDistance = 11; controls.maxPolarAngle = 1.53;
+  controls.enablePan = false;
+  pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  hemi = new THREE.HemisphereLight(0xffffff, 0x2a2620, 0.5); scene.add(hemi);
+  sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -6; sun.shadow.camera.right = 6; sun.shadow.camera.top = 6; sun.shadow.camera.bottom = -6;
+  sun.shadow.bias = -0.0004;
+  scene.add(sun); scene.add(sun.target);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(-4, 3, 3); scene.add(fill);
+  resize();
+  window.addEventListener('resize', resize);
+  controls.addEventListener('change', () => { needsRender = true; });
+  renderer.setAnimationLoop(() => {
+    const moving = controls.update();
+    if (needsRender || moving) { needsRender = false; renderNow(); }
+  });
+}
+function resize() {
+  const el = document.querySelector('.v-stage');
+  const w = el.clientWidth, h = el.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  needsRender = true;
+}
+
+function loadTex(url) {
+  if (texCache.has(url)) return texCache.get(url);
+  const p = (async () => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('tex fetch ' + r.status);
+    const blob = await r.blob();
+    const bmp = await createImageBitmap(blob);
+    const scale = Math.min(1, 1500 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    const x = c.getContext('2d'); x.drawImage(bmp, 0, 0, c.width, c.height);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.image.__tag = url.split('/').pop();
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.center.set(0.5, 0.5); t.repeat.set(1.0, 1.0);
+    window.__visStage = 'tex-ok';
+    return t;
+  })();
+  texCache.set(url, p);
+  return p;
+}
+
+function std(color, rough = 0.8, metal = 0) { return new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: rough, metalness: metal }); }
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+function woodTex(base) {
+  return canvasTex(512, 512, (x, w, h) => {
+    x.fillStyle = base; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) {
+      const y = Math.random() * h;
+      x.strokeStyle = 'rgba(0,0,0,' + (0.02 + Math.random() * 0.09) + ')';
+      x.lineWidth = 0.6 + Math.random() * 1.8; x.beginPath(); x.moveTo(0, y);
+      x.bezierCurveTo(w * 0.3, y + (Math.random() - 0.5) * 14, w * 0.7, y + (Math.random() - 0.5) * 14, w, y);
+      x.stroke();
+    }
+    for (let i = 0; i < 1400; i++) { x.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.04) + ')'; x.fillRect(Math.random() * w, Math.random() * h, 2, 1); }
+  });
+}
+function plasterTex(base) {
+  return canvasTex(256, 256, (x, w, h) => { x.fillStyle = base; x.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { x.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.03) + ')'; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
+}
+function floorTex(base) {
+  return canvasTex(512, 512, (x, w, h) => {
+    x.fillStyle = base; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 8; i++) { const y = i * h / 8; x.fillStyle = 'rgba(0,0,0,' + (0.05 + (i % 2) * 0.05) + ')'; x.fillRect(0, y, w, 2); }
+    for (let i = 0; i < 2400; i++) { x.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.05) + ')'; x.fillRect(Math.random() * w, Math.random() * h, 2, 1); }
+  });
+}
+
+function box(w, h, d, mat, x, y, z, shadow = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; return m;
+}
+function cyl(r1, r2, h, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 32), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
+}
+
+
+// ---------- real assets: HDRI environment, PBR surfaces, GLTF furniture ----------
+const TEXDEF = { plank: ['wood_floor', 2.4, 2.4], wood: ['oak_veneer_01', 1, 1], plaster: ['plastered_wall', 2, 2] };
+const MODELS = {};
+const SETS = {};
+const MODELDEF = {
+  stool: ['bar_chair_round_01/bar_chair_round_01_1k.gltf', 0.78],
+  plant: ['anthurium_botany_01/anthurium_botany_01_1k.gltf', 0.46],
+  vase: ['antique_ceramic_vase_01/antique_ceramic_vase_01_1k.gltf', 0.3]
+};
+let envWarm = null, envDay = null;
+
+const tl = new THREE.TextureLoader();
+const rgbe = new RGBELoader();
+const gl = new GLTFLoader();
+const MODEL_USE = { kitchen: ['stool', 'vase'], dining: ['vase'], bathroom: [], living: ['plant'], commercial: ['stool', 'plant'] };
+const _jobs = {};
+function once(key, fn) { if (!_jobs[key]) _jobs[key] = Promise.resolve().then(fn); return _jobs[key]; }
+function loadEnv(kind) {
+  return once('env:' + kind, async () => {
+    const file = kind === 'warm' ? 'small_empty_house_1k.hdr' : 'small_empty_room_4_1k.hdr';
+    const h = await rgbe.loadAsync('../assets/hdri/' + file);
+    h.mapping = THREE.EquirectangularReflectionMapping;
+    const t = pmrem.fromEquirectangular(h).texture; h.dispose();
+    if (kind === 'warm') envWarm = t; else envDay = t;
+    return t;
+  });
+}
+function loadModel(k) {
+  return once('model:' + k, async () => {
+    const g = await gl.loadAsync('../assets/models/' + MODELDEF[k][0]);
+    MODELS[k] = g.scene; return g.scene;
+  }).catch((e) => { console.warn('model', k, e); return null; });
+}
+function loadSceneModels(sceneId) {
+  return Promise.all((MODEL_USE[sceneId] || []).map(loadModel));
+}
+async function loadAssets() {
+  const jobs = [loadEnv('day').catch((e) => console.warn('hdr', e))];
+  for (const [k, [id, rx, ry]] of Object.entries(TEXDEF)) {
+    jobs.push(once('tex:' + k, async () => {
+      const [d, n, r] = await Promise.all([
+        tl.loadAsync('../assets/tex/' + id + '_Diffuse.jpg'),
+        tl.loadAsync('../assets/tex/' + id + '_nor_gl.jpg'),
+        tl.loadAsync('../assets/tex/' + id + '_Rough.jpg')
+      ]);
+      d.colorSpace = THREE.SRGBColorSpace;
+      for (const x of [d, n, r]) { x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; }
+      SETS[k] = { d, n, r, rx, ry };
+    }).catch((e) => console.warn('tex', k, e)));
+  }
+  await Promise.all(jobs);
+}
+
+function pbrMat(kind, tint, repMul = 1) {
+  const s = SETS[kind];
+  if (!s) return new THREE.MeshStandardMaterial({ color: tint || '#cccccc', roughness: 0.8 });
+  const map = s.d, nm = s.n, rm = s.r;
+  const c = new THREE.Color(tint || '#ffffff').lerp(new THREE.Color('#ffffff'), kind === 'plank' ? 0.58 : 0.62);
+  const m = new THREE.MeshStandardMaterial({ map, normalMap: nm, roughnessMap: rm, roughness: 1, metalness: 0, color: c, envMapIntensity: 0.55 });
+  m.normalScale.set(0.9, 0.9);
+  return m;
+}
+
+function furn(kind, x, y, z, ry, h) {
+  const src = MODELS[kind];
+  if (!src) return null;
+  const g = src.clone(true);
+  const targetH = h || MODELDEF[kind][1];
+  let b = new THREE.Box3().setFromObject(g);
+  const s = targetH / Math.max(0.001, b.max.y - b.min.y);
+  g.scale.setScalar(s);
+  b = new THREE.Box3().setFromObject(g);
+  const c = b.getCenter(new THREE.Vector3());
+  g.position.x -= c.x; g.position.z -= c.z; g.position.y -= b.min.y;
+  const w = new THREE.Group(); w.add(g);
+  w.position.set(x, y, z); w.rotation.y = ry;
+  w.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return w;
+}
+
+function slabMat(tex, finish) {
+  const rough = finish === 'Polished' ? 0.05 : finish === 'Honed' ? 0.32 : 0.6;
+  const cc = finish === 'Polished' ? 0.85 : finish === 'Honed' ? 0.25 : 0.05;
+  const m = new THREE.MeshPhysicalMaterial({
+    map: tex, roughness: rough, metalness: 0.0, clearcoat: cc,
+    clearcoatRoughness: finish === 'Polished' ? 0.02 : 0.3, envMapIntensity: 1.6
+  });
+  m.userData.stone = true;
+  return m;
+}
+function slabBox(w, h, d, tex, finish, x, y, z) {
+  const mat = slabMat(tex, finish);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
+}
+
+function pointsToStone(root) {
+  root.traverse((o) => { if (o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => { if (m && m.userData && m.userData.stone) { /* already shares stoneMat */ } }); } });
+}
+function disposeGroup(obj) {
+  obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => { if (m.map && !state._texKeep) { /* keep cached textures */ } m.dispose(); }); } });
+}
+
+async function rebuild() {
+  window.__visStage = 'rebuild-start';
+  const cfg = currentCfg();
+  if (!cfg || !state.slab) return;
+  window.__visStage = 'loadtex';
+  const tex = await loadTex(state.slab.img).catch(() => null);
+  window.__visStage = 'tex:' + (tex ? 'ok' : 'null');
+  if (!tex) { toast('Texture failed to load'); return; }
+  const key = state.scene + '|' + state.variant;
+  if (roomGroup && stoneMat && key === roomKey) {
+    stoneMat.map = tex;
+    stoneMat.roughness = state.finish === 'Polished' ? 0.05 : state.finish === 'Honed' ? 0.32 : 0.6;
+    stoneMat.clearcoat = state.finish === 'Polished' ? 0.85 : state.finish === 'Honed' ? 0.25 : 0.05;
+    stoneMat.clearcoatRoughness = state.finish === 'Polished' ? 0.02 : 0.3;
+    stoneMat.needsUpdate = true;
+    pointsToStone(roomGroup);
+    updateLabels(cfg); updateUrl();
+    needsRender = true; window.__visStage = 'done';
+    return;
+  }
+  const warmNow = /evening|charcoal|amber|terracotta|ink|deep/i.test(cfg.id + ' ' + cfg.name);
+  await Promise.all([loadEnv(warmNow ? 'warm' : 'day').catch(() => null), loadSceneModels(state.scene)]);
+  if (roomGroup) { scene.remove(roomGroup); disposeGroup(roomGroup); }
+  stoneMat = slabMat(tex, state.finish);
+  const hlpTex = {};
+  const helpers = {
+    box: (w, h, d, m, x, y, z) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); me.position.set(x, y, z); return me; },
+    cyl: (r1, r2, h, m, x, y, z) => { const me = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 24), m); me.position.set(x, y, z); return me; },
+    tex: (color, kind) => { const key = kind + color; if (hlpTex[key]) return hlpTex[key]; let tt; if (kind === 'wood') tt = woodTex(color); else if (kind === 'plank') tt = floorTex(color); else tt = plasterTex(color); hlpTex[key] = tt; return tt; },
+    pbr: (color, kind) => pbrMat(kind === 'plank' ? 'plank' : kind === 'wood' ? 'wood' : 'plaster', color),
+    furn: (kind, x, y, z, ry, h) => furn(kind, x, y, z, ry, h),
+    rbox: (w, h, d, r, m, x, y, z) => {
+      const ww = w / 2, hh = h / 2, rr = Math.min(r, ww, hh);
+      const sh = new THREE.Shape();
+      sh.moveTo(-ww + rr, -hh); sh.lineTo(ww - rr, -hh); sh.quadraticCurveTo(ww, -hh, ww, -hh + rr);
+      sh.lineTo(ww, hh - rr); sh.quadraticCurveTo(ww, hh, ww - rr, hh); sh.lineTo(-ww + rr, hh);
+      sh.quadraticCurveTo(-ww, hh, -ww, hh - rr); sh.lineTo(-ww, -hh + rr); sh.quadraticCurveTo(-ww, -hh, -ww + rr, -hh);
+      const bv = Math.min(0.012, d * 0.25);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelSize: bv, bevelThickness: bv, bevelSegments: 2, curveSegments: 6 });
+      g.translate(0, 0, -d / 2);
+      const me = new THREE.Mesh(g, m); me.position.set(x, y, z); return me;
+    }
+  };
+  roomGroup = buildRoom(THREE, state.scene, cfg, stoneMat, helpers);
+  remapStoneUV(roomGroup);
+  roomKey = key;
+
+  window.__visStage = 'room-built';
+  scene.add(roomGroup);
+  const warm = /evening|charcoal|amber|terracotta|ink|deep/i.test(cfg.id + ' ' + cfg.name);
+  scene.environment = (warm ? envWarm : envDay) || envDay || envWarm || null;
+  scene.background.set(cfg.background);
+  scene.fog = new THREE.Fog(cfg.background, 9, 22);
+  hemi.color.set(cfg.lightTemp); hemi.intensity = 0.12;
+  sun.color.set(cfg.lightTemp); sun.intensity = cfg.lightIntensity * 0.95;
+  sun.position.set(3.4, 5.2, 3.6); sun.target.position.set(0, 0.8, 0); sun.target.updateMatrixWorld();
+  camera.position.set(cfg.camera.x, cfg.camera.y * 0.88, cfg.camera.z);
+  controls.target.set(cfg.target.x, cfg.target.y, cfg.target.z);
+  controls.update();
+  renderer.toneMappingExposure = 0.42 + (cfg.lightIntensity - 2.2) * 0.03;
+  updateLabels(cfg);
+  updateUrl();
+  needsRender = true;
+  window.__visStage = 'done';
+}
+
+function currentScene() { return state.scenes.find((s) => s.id === state.scene) || state.scenes[0]; }
+function currentCfg() { const s = currentScene(); return s.variants.find((v) => v.id === state.variant) || s.variants[0]; }
+
+function updateLabels(cfg) {
+  const s = currentScene();
+  $('#sceneEyebrow').textContent = 'Gen Stone · 3D visualiser · ' + state.slab.code;
+  $('#sceneTitle').textContent = s.name + ' — ' + cfg.name;
+  $('#sceneSub').textContent = state.slab.code + ' ' + state.slab.name + ' · ' + state.finish + ' · ' + state.slab.material;
+  document.title = state.slab.code + ' ' + state.slab.name + ' in ' + s.name + ' | Gen Stone 3D Visualiser';
+  $('#sampleLink').href = '../samples/?slab=' + encodeURIComponent(state.slab.code);
+  const _sb = $('#sampleBtn'); if (_sb) _sb.href = $('#sampleLink').href;
+  document.querySelectorAll('#finishChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.v === state.finish));
+  document.querySelectorAll('#sceneChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.v === state.scene));
+  document.querySelectorAll('#variantChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.v === state.variant));
+  document.querySelectorAll('#slabGrid .slab').forEach((c) => c.classList.toggle('on', c.dataset.v === state.slab.code));
+}
+
+function updateUrl() {
+  const p = new URLSearchParams();
+  p.set('scene', state.scene); p.set('variant', state.variant); p.set('slab', state.slab.code); p.set('finish', state.finish);
+  if (params.get('embed')) p.set('embed', '1');
+  history.replaceState(null, '', location.pathname + '?' + p.toString());
+}
+
+function renderSceneChips() {
+  $('#sceneChips').innerHTML = state.scenes.map((s) => '<button class="chip' + (s.id === state.scene ? ' on' : '') + '" data-v="' + s.id + '" type="button">' + s.name + '</button>').join('');
+  document.querySelectorAll('#sceneChips .chip').forEach((b) => b.onclick = () => {
+    state.scene = b.dataset.v; state.variant = currentScene().variants[0].id; renderSceneChips(); renderVariantChips(); rebuild();
+  });
+}
+function renderVariantChips() {
+  const s = currentScene();
+  $('#variantChips').innerHTML = s.variants.map((v) => '<button class="chip' + (v.id === state.variant ? ' on' : '') + '" data-v="' + v.id + '" type="button">' + v.name + '</button>').join('');
+  document.querySelectorAll('#variantChips .chip').forEach((b) => b.onclick = () => { state.variant = b.dataset.v; renderVariantChips(); rebuild(); });
+}
+function renderFinishChips() {
+  $('#finishChips').innerHTML = FINISHES.map((f) => '<button class="chip' + (f === state.finish ? ' on' : '') + '" data-v="' + f + '" type="button">' + f + '</button>').join('');
+  document.querySelectorAll('#finishChips .chip').forEach((b) => b.onclick = () => { state.finish = b.dataset.v; rebuild(); });
+}
+let matFilter = '';
+function renderSlabGrid() {
+  const q = ($('#slabSearch').value || '').toLowerCase().trim();
+  const list = state.slabs.filter((s) => (!matFilter || s.material === matFilter) && (!q || (s.code + ' ' + s.name + ' ' + s.collection).toLowerCase().includes(q)));
+  $('#slabGrid').innerHTML = list.map((s) => '<button class="slab' + (s.code === state.slab.code ? ' on' : '') + '" data-v="' + s.code + '" type="button" aria-selected="' + (s.code === state.slab.code) + '"><img src="' + (s.thumb || s.img) + '" alt="' + s.code + ' ' + s.name + '" loading="lazy" decoding="async"><span class="slab-body"><span class="slab-code">' + s.code + '</span><span class="slab-name">' + s.name + '</span></span></button>').join('');
+  const _c = $('#slabCount'); if (_c) _c.textContent = list.length + ' of ' + state.slabs.length;
+  const _sel = document.querySelector('#slabGrid .slab.on'); if (_sel && _sel.scrollIntoView) _sel.scrollIntoView({ block: 'nearest' });
+  document.querySelectorAll('#slabGrid .slab').forEach((b) => b.onclick = () => {
+    const s = state.slabs.find((x) => x.code === b.dataset.v); if (!s) return;
+    state.slab = s; state.finish = FINISHES.includes(s.finish) ? s.finish : state.finish; renderSlabGrid(); rebuild();
+  });
+}
+
+function bindActions() {
+  $('#btnShot').onclick = () => {
+    renderNow();
+    const a = document.createElement('a');
+    a.download = 'genstone-' + state.slab.code + '-' + state.scene + '-' + state.finish.toLowerCase() + '.png';
+    a.href = renderer.domElement.toDataURL('image/png');
+    a.click(); toast('Image saved');
+  };
+  $('#btnShare').onclick = async () => {
+    const url = location.href;
+    const d = { title: state.slab.code + ' ' + state.slab.name, text: 'See ' + state.slab.code + ' ' + state.slab.name + ' in 3D on Gen Stone', url };
+    if (navigator.share) { try { await navigator.share(d); return; } catch (e) { } }
+    try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (e) { }
+    $('#shareBox').style.display = 'block'; $('#shareText').value = url; $('#shareText').select();
+  };
+  $('#btnEmbed').onclick = async () => {
+    const embed = '<iframe src="' + location.origin + location.pathname + '?' + new URLSearchParams({ scene: state.scene, variant: state.variant, slab: state.slab.code, finish: state.finish, embed: '1' }).toString() + '" title="Gen Stone 3D slab preview" width="100%" height="720" style="border:0" loading="lazy"></iframe>';
+    $('#shareBox').style.display = 'block'; $('#shareText').value = embed; $('#shareText').select();
+    try { await navigator.clipboard.writeText(embed); toast('Embed code copied'); } catch (e) { toast('Copy the embed code below'); }
+  };
+  $('#slabSearch').oninput = renderSlabGrid;
+  $('#materialChips').innerHTML = ['', 'Zero Silica', 'Porcelain'].map((m) => '<button class="chip' + (m === '' ? ' on' : '') + '" data-v="' + m + '" type="button">' + (m || 'All') + '</button>').join('');
+  document.querySelectorAll('#materialChips .chip').forEach((b) => b.onclick = () => {
+    matFilter = b.dataset.v; document.querySelectorAll('#materialChips .chip').forEach((c) => c.classList.toggle('on', c === b)); renderSlabGrid();
+  });
+}
+
+async function boot() {
+  initGL(); bindActions(); renderFinishChips();
+  const [scenesData, slabs] = await Promise.all([
+    fetch('scenes.json').then((r) => r.json()),
+    fetch('slabs.json').then((r) => r.json())
+  ]);
+  state.scenes = scenesData.scenes; state.slabs = slabs;
+  const qScene = params.get('scene'), qVar = params.get('variant'), qSlab = params.get('slab'), qFinish = params.get('finish');
+  if (qScene && state.scenes.some((s) => s.id === qScene)) state.scene = qScene;
+  state.variant = currentScene().variants[0].id;
+  if (qVar && currentScene().variants.some((v) => v.id === qVar)) state.variant = qVar;
+  state.slab = state.slabs.find((s) => s.code.toLowerCase() === (qSlab || '').toLowerCase()) || state.slabs.find((s) => s.code === 'GS306') || state.slabs[0];
+  if (qFinish && FINISHES.includes(qFinish)) state.finish = qFinish; else state.finish = FINISHES.includes(state.slab.finish) ? state.slab.finish : 'Polished';
+  renderSceneChips(); renderVariantChips(); renderSlabGrid(); renderFinishChips();
+  await loadAssets();
+  await rebuild();
+}
+boot().catch((e) => { window.__visStage = 'ERR ' + (e && e.stack || e); console.error(e); $('#sceneTitle').textContent = '3D preview unavailable'; $('#sceneSub').textContent = 'This browser could not start WebGL.'; });
+</script>
+</body>
+</html>
