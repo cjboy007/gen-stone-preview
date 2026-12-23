@@ -98,8 +98,19 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.12, 3, 5.8, wallMat, -4.2, 1.5, 0);
     addBox(8.4, 0.1, 0.03, trimMat, 0, 0.05, -2.83);
     addBox(0.03, 0.1, 5.8, trimMat, -4.13, 0.05, 0);
-    const windowMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: cfg.lightTemp, emissiveIntensity: 0.5 });
-    addPlane(2.2, 1.9, windowMat, -4.125, 1.75, 0.25, Math.PI / 2);
+    const wc = document.createElement('canvas'); wc.width = 256; wc.height = 256;
+    const wx = wc.getContext('2d');
+    const wgrad = wx.createLinearGradient(0, 0, 0, 256);
+    wgrad.addColorStop(0, '#7fb2e2'); wgrad.addColorStop(0.55, '#c9e0f2'); wgrad.addColorStop(1, '#e7e5d6');
+    wx.fillStyle = wgrad; wx.fillRect(0, 0, 256, 256);
+    wx.fillStyle = 'rgba(68,98,64,0.78)';
+    for (let i = 0; i < 46; i++) { wx.beginPath(); wx.arc(Math.random() * 256, 162 + Math.random() * 40, 14 + Math.random() * 22, 0, Math.PI * 2); wx.fill(); }
+    wx.fillStyle = 'rgba(96,124,86,0.7)';
+    for (let i = 0; i < 34; i++) { wx.beginPath(); wx.arc(Math.random() * 256, 186 + Math.random() * 36, 10 + Math.random() * 16, 0, Math.PI * 2); wx.fill(); }
+    const skyTex = new THREE.CanvasTexture(wc); skyTex.colorSpace = THREE.SRGBColorSpace;
+    addPlane(2.2, 1.9, new THREE.MeshBasicMaterial({ map: skyTex, toneMapped: false }), -4.12, 1.75, 0.25, Math.PI / 2);
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.10, envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: 0.03, depthWrite: false });
+    addPlane(2.2, 1.9, glassMat, -4.115, 1.75, 0.25, Math.PI / 2);
     addBox(0.06, 0.06, 2.3, darkMat, -4.1, 2.7, 0.25);
     addBox(0.06, 0.06, 2.3, darkMat, -4.1, 0.8, 0.25);
     addBox(0.06, 1.96, 0.05, darkMat, -4.1, 1.75, -0.9);
@@ -157,6 +168,11 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
       const vs = helpers.furn('vase', -1.1, 0.94, -0.22, 0.8, 0.32); if (vs) group.add(vs);
     }
     pottedPlant(-1.72, -2.5, 0.6, 0.42, 1.22);
+    if (helpers.furn) {
+      const bd = helpers.furn('board', 0.78, 0.941, 0.12, 0.35, 0.022); if (bd) group.add(bd);
+      const kt = helpers.furn('kettle', -1.45, 1.221, -2.35, -0.4, 0.24); if (kt) group.add(kt);
+      const bw = helpers.furn('bowl', 0.5, 0.941, -0.02, 0, 0.095); if (bw) group.add(bw);
+    }
   }
 
   function dining() {
@@ -191,6 +207,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
       const vs = helpers.furn('vase', 0.78, 0.8, -2.42, 0.3, 0.34); if (vs) group.add(vs);
     }
     pottedPlant(-0.86, -2.42, 0.4, 0.45, 0.795);
+    if (helpers.furn) { const wb = helpers.furn('wine', 0.05, 0.781, -0.15, 0.4, 0.3); if (wb) group.add(wb); }
   }
 
   function bathroom() {
@@ -220,6 +237,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.05, 0.1, 0.05, metalMat, -2.03, 1.1, -2.55);
     addBox(0.05, 0.1, 0.05, metalMat, -1.37, 1.1, -2.55);
     addBox(0.34, 0.5, 0.06, linenMat, -1.75, 0.9, -2.53);
+    if (helpers.furn) { const cp = helpers.furn('cpot', -0.78, 0.891, -2.44, 0.2, 0.15); if (cp) group.add(cp); }
   }
 
   function living() {
@@ -249,6 +267,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addCyl(0.11, 0.08, 0.07, ceramicMat, 0.28, 0.44, -0.52);
     addBox(1.4, 0.8, 0.04, darkMat, 0, 1.5, -2.78);
     addBox(1.28, 0.68, 0.02, new THREE.MeshStandardMaterial({ color: 0x23262a, roughness: 0.35 }), 0, 1.5, -2.75);
+    if (helpers.furn) { const cv = helpers.furn('cvase', -0.5, 0.406, -0.55, 0.3, 0.2); if (cv) group.add(cv); }
   }
 
   function commercial() {
@@ -271,6 +290,10 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     pottedPlant(-3.2, -1.35, 0.7, 0.8);
     const glassMat = new THREE.MeshStandardMaterial({ color: 0xdfe7e6, metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.45 });
     for (const x of [-0.35, -0.1, 0.15]) addCyl(0.035, 0.028, 0.12, glassMat, x, 1.14, -0.35);
+    if (helpers.furn) {
+      const cp = helpers.furn('cpot', 0.65, 1.081, -0.38, -0.2, 0.17); if (cp) group.add(cp);
+      const bw = helpers.furn('bowl', -0.1, 1.081, -0.45, 0, 0.1); if (bw) group.add(bw);
+    }
   }
 
   baseRoom();

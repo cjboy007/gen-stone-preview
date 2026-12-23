@@ -309,7 +309,7 @@ function initGL() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   scene = new THREE.Scene();
   scene.background = new THREE.Color('#161614');
-  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
+  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 45);
   controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.07;
   controls.minDistance = 1.2; controls.maxDistance = 11; controls.maxPolarAngle = 1.53;
@@ -411,7 +411,13 @@ const SETS = {};
 const MODELDEF = {
   stool: ['bar_chair_round_01/bar_chair_round_01_opt.gltf', 0.78],
   plant: ['anthurium_botany_01/anthurium_botany_01_opt.gltf', 0.46],
-  vase: ['antique_ceramic_vase_01/antique_ceramic_vase_01_opt.gltf', 0.3]
+  vase: ['antique_ceramic_vase_01/antique_ceramic_vase_01_opt.gltf', 0.3],
+  board: ['wooden_cutting_board/wooden_cutting_board_opt.gltf', 0.022],
+  wine: ['wine_bottles_01/wine_bottles_01_opt.gltf', 0.3],
+  kettle: ['vintage_electric_kettle/vintage_electric_kettle_opt.gltf', 0.24],
+  bowl: ['wooden_bowl_01/wooden_bowl_01_opt.gltf', 0.095],
+  cvase: ['ceramic_vase_03/ceramic_vase_03_opt.gltf', 0.2],
+  cpot: ['ceramic_pot/ceramic_pot_opt.gltf', 0.15]
 };
 let envWarm = null, envDay = null;
 
@@ -419,7 +425,7 @@ const tl = new THREE.TextureLoader();
 const rgbe = new RGBELoader();
 const gl = new GLTFLoader();
 gl.setMeshoptDecoder(MeshoptDecoder);
-const MODEL_USE = { kitchen: ['stool', 'vase', 'plant'], dining: ['vase', 'plant'], bathroom: [], living: ['plant'], commercial: ['stool', 'plant'] };
+const MODEL_USE = { kitchen: ['stool', 'vase', 'plant', 'board', 'kettle', 'bowl'], dining: ['vase', 'plant', 'wine'], bathroom: ['cpot'], living: ['plant', 'cvase'], commercial: ['stool', 'plant', 'cpot', 'bowl'] };
 const _jobs = {};
 function once(key, fn) { if (!_jobs[key]) _jobs[key] = Promise.resolve().then(fn); return _jobs[key]; }
 function loadEnv(kind) {
@@ -662,6 +668,7 @@ async function rebuild() {
   requestAnimationFrame(() => requestAnimationFrame(hideLoader));
   window.__visStage = 'done';
   setTimeout(preloadSlabTex, 1200);
+  setTimeout(upgradeSlabHi, 1600);
 }
 
 function currentScene() { return state.scenes.find((s) => s.id === state.scene) || state.scenes[0]; }
@@ -732,6 +739,20 @@ function preloadSlabTex() {
   const q = state.slabs.slice(); let i = 0;
   const next = () => { if (i >= q.length) return; const s = q[i++]; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 30); im.src = s.img; };
   next();
+}
+let _hiSlabKey = '';
+function upgradeSlabHi() {
+  const cur = state.slab; if (!cur || !stoneMat || previewCode) return;
+  if (cur.img.indexOf('/vis/') < 0 || cur.img.indexOf('/vis/hi/') >= 0) return;
+  if (_hiSlabKey === cur.code + '|' + cur.img) return;
+  _hiSlabKey = cur.code + '|' + cur.img;
+  const key = cur.code;
+  tl.load(cur.img.replace('/vis/', '/vis/hi/'), (t) => {
+    if (!stoneMat || state.slab.code !== key || previewCode) return;
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    stoneMat.map = t; stoneMat.needsUpdate = true; needsRender = true; window.__visHi = true;
+  }, undefined, () => { _hiSlabKey = ''; });
 }
 let previewCode = null;
 async function previewSlab(code) {
