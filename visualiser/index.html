@@ -153,9 +153,9 @@ body.embed .v-badge{max-width:min(360px,70%)}
 </head>
 <body>
 <header class="v-head">
-  <a class="v-brand" href="/"><img class="v-logo" src="../assets/img/logo-genstone-light.png" alt="Gen Stone"><span>Slab visualiser</span></a>
+  <a class="v-brand" href="/gen-stone-preview/"><img class="v-logo" src="../assets/img/logo-genstone-light.png" alt="Gen Stone"><span>Slab visualiser</span></a>
   <nav aria-label="Primary">
-    <a href="/">Home</a><a href="/products/">Products</a><a href="/collections/">Collections</a><a href="/samples/">Free Samples</a><a href="/contact/">Contact</a>
+    <a href="/gen-stone-preview/">Home</a><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/samples/">Free Samples</a><a href="/gen-stone-preview/contact/">Contact</a>
   </nav>
 </header>
 <main class="v-app">
@@ -173,7 +173,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
       <p id="sceneSub"></p>
     </div>
     <div class="v-actions">
-      <a class="btn btn-primary" id="sampleBtn" href="/samples/">Order a free sample</a>
+      <a class="btn btn-primary" id="sampleBtn" href="/gen-stone-preview/samples/">Order a free sample</a>
       <button class="btn btn-secondary" id="btnShot" type="button">Save image</button>
       <button class="btn btn-secondary" id="btnShare" type="button">Share link</button>
       <button class="btn btn-ghost" id="btnEmbed" type="button">Embed</button>
@@ -182,17 +182,17 @@ body.embed .v-badge{max-width:min(360px,70%)}
   </section>
   <aside class="v-panel">
     <div class="panel-sticky">
-      <h3 class="panel-label">Scene</h3>
+      <p class="panel-label">Scene</p>
       <div class="tabs" id="sceneChips"></div>
-      <h3 class="panel-label" style="margin-top:12px">Finish</h3>
+      <p class="panel-label" style="margin-top:12px">Finish</p>
       <div class="segmented" id="finishChips"></div>
     </div>
     <div class="panel-section">
-      <h3 class="panel-label">Layout</h3>
+      <p class="panel-label">Layout</p>
       <div class="chips" id="variantChips"></div>
     </div>
     <div class="slab-toolbar">
-      <h3 class="panel-label">Slab <small id="slabCount"></small></h3>
+      <p class="panel-label">Slab <small id="slabCount"></small></p>
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
         <input class="v-search" id="slabSearch" type="search" placeholder="Search code or name" aria-label="Search slabs">
@@ -202,7 +202,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
     <div class="slab-grid" id="slabGrid"></div>
     <p class="v-note" id="slabNote">The Gen Stone 3D visualiser renders 77 slab designs in browser room scenes to support early layout reviews with clients. It is not a colour-accurate specification tool or a replacement for physical slab checks. Screen colours vary, so confirm the finish and order a free sample from Cranbourne West or Derrimut.</p>
     <div class="v-share" id="shareBox"><textarea id="shareText" readonly></textarea></div>
-    <a class="v-cta" id="sampleLink" href="/samples/">Request a free sample of this slab</a>
+    <a class="v-cta" id="sampleLink" href="/gen-stone-preview/samples/">Request a free sample of this slab</a>
   </aside>
 </main>
 <div class="toast" id="toast"></div>
@@ -613,7 +613,9 @@ function renderSlabGrid() {
   const list = state.slabs.filter((s) => (!matFilter || s.material === matFilter) && (!q || (s.code + ' ' + s.name + ' ' + s.collection).toLowerCase().includes(q)));
   $('#slabGrid').innerHTML = list.map((s) => '<button class="slab' + (s.code === state.slab.code ? ' on' : '') + '" data-v="' + s.code + '" type="button" title="' + s.code + ' ' + s.name + '" aria-pressed="' + (s.code === state.slab.code) + '"><img src="' + (s.thumb || s.img) + '" alt="' + s.code + ' ' + s.name + '" loading="lazy" decoding="async"><span class="slab-body"><span class="slab-code">' + s.code + '</span><span class="slab-name">' + s.name + '</span></span></button>').join('');
   const _c = $('#slabCount'); if (_c) _c.textContent = list.length + ' of ' + state.slabs.length;
-  const _sel = document.querySelector('#slabGrid .slab.on'); if (_sel && _sel.scrollIntoView) _sel.scrollIntoView({ block: 'nearest' });
+  const _panel = document.querySelector('.v-panel');
+  const _sel = document.querySelector('#slabGrid .slab.on');
+  if (_sel && _panel && _panel.scrollHeight > _panel.clientHeight + 4) _sel.scrollIntoView({ block: 'nearest' });
   document.querySelectorAll('#slabGrid .slab').forEach((b) => {
     b.onclick = () => {
       const s = state.slabs.find((x) => x.code === b.dataset.v); if (!s) return;
