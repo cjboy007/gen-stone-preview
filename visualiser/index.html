@@ -262,7 +262,7 @@ function hideLoader() { if (loaderEl) loaderEl.classList.add('is-done'); }
 const params = new URLSearchParams(location.search);
 if (params.get('embed')) document.body.classList.add('embed');
 
-const FINISHES = ['Polished', 'Honed', 'Leathered'];
+const FINISHES = ['Polished', 'Honed', 'Matte'];
 const state = { scene: 'kitchen', variant: null, slab: null, finish: 'Polished', scenes: [], slabs: [], data: null };
 
 let renderer, scene, camera, controls, sun, hemi, roomGroup, envTex, pmrem, composer = null, gtao = null;
@@ -747,7 +747,7 @@ async function boot() {
   await loadAssets();
   await rebuild();
 }
-boot().catch((e) => { window.__visStage = 'ERR ' + (e && e.stack || e); console.error(e); $('#sceneTitle').textContent = '3D preview unavailable'; $('#sceneSub').textContent = 'This browser could not start WebGL.'; if (loaderTitle) loaderTitle.textContent = '3D preview unavailable'; if (loaderSub) loaderSub.textContent = 'Call (03) 9701 0984 for slab images and samples'; });
+boot().catch((e) => { window.__visStage = 'ERR ' + (e && e.stack || e); console.error(e); $('#sceneTitle').textContent = '3D preview unavailable'; $('#sceneSub').textContent = 'This browser could not start WebGL.'; if (loaderTitle) loaderTitle.textContent = '3D preview unavailable'; if (loaderSub) loaderSub.textContent = 'Call +61 3 9701 0984 for slab images and samples'; });
 </script>
 </body>
 </html>
