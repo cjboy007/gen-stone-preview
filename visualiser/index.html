@@ -6,6 +6,8 @@
 <title>3D Slab Visualiser – See Zero-Silica & Porcelain Slabs in a Room | Gen Stone</title>
 <meta name="description" content="Preview Gen Stone zero-silica and porcelain slabs in room scenes. Screen colours vary, so request a free sample before ordering.">
 <link rel="canonical" href="https://cjboy007.github.io/gen-stone-preview/visualiser/">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta name="robots" content="index,follow">
 <style>
 :root{
@@ -73,6 +75,8 @@ a{color:var(--bronze-t);text-decoration:none}
 .chip{min-height:40px;padding:8px 12px;border-radius:6px;text-align:left;background:var(--surface);border:1px solid var(--line-2);font:500 13px/1.25 var(--sans);color:var(--ink-2);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .chip:hover{background:var(--surface-h);border-color:var(--orange);color:var(--ink)}
 .chip.on{background:var(--tint);border-color:var(--bronze);color:var(--ink);font-weight:600}
+#sceneChips .chip.on{background:#ea551d;border-color:#ea551d;color:#0d0d0c}
+#sceneChips .chip.on:hover{background:#ea551d;border-color:#ea551d;color:#0d0d0c}
 
 /* segmented */
 .segmented{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
@@ -93,7 +97,7 @@ a{color:var(--bronze-t);text-decoration:none}
 .slab:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5);background:var(--surface-h)}
 .slab img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .25s;background:#111}
 .slab:hover img{transform:scale(1.05);filter:brightness(1.08)}
-.slab-body{padding:9px 10px 10px}
+.slab-body{padding:12px 13px 14px}
 .slab-code{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.02em;color:var(--bronze-t)}
 .slab-name{display:block;margin-top:3px;font:500 12px/1.3 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slab.on{border-color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze)}
@@ -111,6 +115,16 @@ a{color:var(--bronze-t);text-decoration:none}
 .toast.on{opacity:1}
 :is(.btn,.chip,.v-search,.slab,.v-cta):focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #46a882}
 
+/* loading overlay */
+.v-loader{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0 24px;text-align:center;background:radial-gradient(120% 120% at 50% 38%,#181a19 0%,#0a0a09 72%);transition:opacity .45s ease;pointer-events:none}
+.v-loader.is-done{opacity:0;visibility:hidden}
+.v-loader-mark{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line-2);border-radius:50%;font:500 18px/1 var(--serif);letter-spacing:.04em;color:var(--ink)}
+.v-loader-title{font:400 clamp(18px,2vw,21px)/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:6px 0 0}
+.v-loader-sub{font:500 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0;max-width:34ch}
+.v-loader-bar{position:relative;display:block;width:min(180px,52vw);height:1px;margin-top:6px;background:var(--line);overflow:hidden}
+.v-loader-bar i{position:absolute;top:0;left:0;height:100%;width:38%;background:var(--bronze-t);animation:vload 1.15s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes vload{0%{transform:translateX(-110%)}100%{transform:translateX(370%)}}
+@media (prefers-reduced-motion:reduce){.v-loader-bar i{animation:none;width:100%;opacity:.65}}
 body.embed .v-head{display:none}
 body.embed .v-app{height:100vh}
 body.embed .v-badge h1{font-size:22px}
@@ -133,27 +147,33 @@ body.embed .v-badge{max-width:min(360px,70%)}
 .v-cta{margin-left:16px;margin-right:16px}
 }
 </style>
-<script type="importmap">{"imports":{"three":"../assets/js/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"../assets/js/three.module.min.js"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "WebApplication", "name": "Gen Stone 3D Slab Visualiser", "url": "https://cjboy007.github.io/gen-stone-preview/visualiser/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "description": "Real-time 3D preview of Gen Stone zero-silica and porcelain slabs in kitchen, dining, bathroom, living and commercial scenes."}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "WebApplication", "name": "Gen Stone 3D Slab Visualiser", "url": "https://cjboy007.github.io/gen-stone-preview/visualiser/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "description": "Real-time 3D preview of Gen Stone zero-silica and porcelain slabs in kitchen, dining, bathroom, living and commercial scenes."}]}</script>
 </head>
 <body>
 <header class="v-head">
-  <a class="v-brand" href="/gen-stone-preview/"><img class="v-logo" src="../assets/img/logo-genstone-light.png" alt="Gen Stone"><span>Slab visualiser</span></a>
+  <a class="v-brand" href="/"><img class="v-logo" src="../assets/img/logo-genstone-light.png" alt="Gen Stone"><span>Slab visualiser</span></a>
   <nav aria-label="Primary">
-    <a href="/gen-stone-preview/">Home</a><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/samples/">Free Samples</a><a href="/gen-stone-preview/contact/">Contact</a>
+    <a href="/">Home</a><a href="/products/">Products</a><a href="/collections/">Collections</a><a href="/samples/">Free Samples</a><a href="/contact/">Contact</a>
   </nav>
 </header>
 <main class="v-app">
   <section class="v-stage" aria-label="3D preview">
     <canvas id="gl"></canvas>
+    <div class="v-loader" id="vLoader" role="status" aria-live="polite">
+      <span class="v-loader-mark" aria-hidden="true">GS</span>
+      <p class="v-loader-title" id="vLoaderTitle">Preparing your 3D preview</p>
+      <p class="v-loader-sub" id="vLoaderSub">Loading room, lighting and slab</p>
+      <span class="v-loader-bar" aria-hidden="true"><i></i></span>
+    </div>
     <div class="v-badge">
       <p class="eyebrow" id="sceneEyebrow">Melbourne · Gen Stone · Real-time 3D</p>
       <h1 id="sceneTitle">Slab visualiser</h1>
       <p id="sceneSub"></p>
     </div>
     <div class="v-actions">
-      <a class="btn btn-primary" id="sampleBtn" href="/gen-stone-preview/samples/">Order a free sample</a>
+      <a class="btn btn-primary" id="sampleBtn" href="/samples/">Order a free sample</a>
       <button class="btn btn-secondary" id="btnShot" type="button">Save image</button>
       <button class="btn btn-secondary" id="btnShare" type="button">Share link</button>
       <button class="btn btn-ghost" id="btnEmbed" type="button">Embed</button>
@@ -182,7 +202,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
     <div class="slab-grid" id="slabGrid"></div>
     <p class="v-note" id="slabNote">The Gen Stone 3D visualiser renders 77 slab designs in browser room scenes to support early layout reviews with clients. It is not a colour-accurate specification tool or a replacement for physical slab checks. Screen colours vary, so confirm the finish and order a free sample from Cranbourne West or Derrimut.</p>
     <div class="v-share" id="shareBox"><textarea id="shareText" readonly></textarea></div>
-    <a class="v-cta" id="sampleLink" href="/gen-stone-preview/samples/">Request a free sample of this slab</a>
+    <a class="v-cta" id="sampleLink" href="/samples/">Request a free sample of this slab</a>
   </aside>
 </main>
 <div class="toast" id="toast"></div>
@@ -194,6 +214,9 @@ import { GLTFLoader } from '../assets/js/GLTFLoader.js';
 import { RGBELoader } from '../assets/js/RGBELoader.js';
 
 const $ = (s) => document.querySelector(s);
+const loaderEl = $('#vLoader'), loaderSub = $('#vLoaderSub'), loaderTitle = $('#vLoaderTitle');
+function showLoader(sub) { if (!loaderEl) return; if (sub) loaderSub.textContent = sub; loaderEl.classList.remove('is-done'); }
+function hideLoader() { if (loaderEl) loaderEl.classList.add('is-done'); }
 const params = new URLSearchParams(location.search);
 if (params.get('embed')) document.body.classList.add('embed');
 
@@ -451,11 +474,13 @@ async function rebuild() {
   window.__visStage = 'rebuild-start';
   const cfg = currentCfg();
   if (!cfg || !state.slab) return;
+  const key = state.scene + '|' + state.variant;
+  const needRoom = !(roomGroup && stoneMat && key === roomKey);
+  if (needRoom) showLoader('Loading ' + currentScene().name + ' · ' + cfg.name);
   window.__visStage = 'loadtex';
   const tex = await loadTex(state.slab.img).catch(() => null);
   window.__visStage = 'tex:' + (tex ? 'ok' : 'null');
-  if (!tex) { toast('Texture failed to load'); return; }
-  const key = state.scene + '|' + state.variant;
+  if (!tex) { toast('Texture failed to load'); hideLoader(); return; }
   if (roomGroup && stoneMat && key === roomKey) {
     stoneMat.map = tex;
     stoneMat.roughness = state.finish === 'Polished' ? 0.05 : state.finish === 'Honed' ? 0.32 : 0.6;
@@ -510,6 +535,7 @@ async function rebuild() {
   updateLabels(cfg);
   updateUrl();
   needsRender = true;
+  requestAnimationFrame(() => requestAnimationFrame(hideLoader));
   window.__visStage = 'done';
   setTimeout(preloadSlabTex, 1200);
 }
@@ -585,7 +611,7 @@ let matFilter = '';
 function renderSlabGrid() {
   const q = ($('#slabSearch').value || '').toLowerCase().trim();
   const list = state.slabs.filter((s) => (!matFilter || s.material === matFilter) && (!q || (s.code + ' ' + s.name + ' ' + s.collection).toLowerCase().includes(q)));
-  $('#slabGrid').innerHTML = list.map((s) => '<button class="slab' + (s.code === state.slab.code ? ' on' : '') + '" data-v="' + s.code + '" type="button" title="' + s.code + ' ' + s.name + '" aria-selected="' + (s.code === state.slab.code) + '"><img src="' + (s.thumb || s.img) + '" alt="' + s.code + ' ' + s.name + '" loading="lazy" decoding="async"><span class="slab-body"><span class="slab-code">' + s.code + '</span><span class="slab-name">' + s.name + '</span></span></button>').join('');
+  $('#slabGrid').innerHTML = list.map((s) => '<button class="slab' + (s.code === state.slab.code ? ' on' : '') + '" data-v="' + s.code + '" type="button" title="' + s.code + ' ' + s.name + '" aria-pressed="' + (s.code === state.slab.code) + '"><img src="' + (s.thumb || s.img) + '" alt="' + s.code + ' ' + s.name + '" loading="lazy" decoding="async"><span class="slab-body"><span class="slab-code">' + s.code + '</span><span class="slab-name">' + s.name + '</span></span></button>').join('');
   const _c = $('#slabCount'); if (_c) _c.textContent = list.length + ' of ' + state.slabs.length;
   const _sel = document.querySelector('#slabGrid .slab.on'); if (_sel && _sel.scrollIntoView) _sel.scrollIntoView({ block: 'nearest' });
   document.querySelectorAll('#slabGrid .slab').forEach((b) => {
@@ -645,7 +671,7 @@ async function boot() {
   await loadAssets();
   await rebuild();
 }
-boot().catch((e) => { window.__visStage = 'ERR ' + (e && e.stack || e); console.error(e); $('#sceneTitle').textContent = '3D preview unavailable'; $('#sceneSub').textContent = 'This browser could not start WebGL.'; });
+boot().catch((e) => { window.__visStage = 'ERR ' + (e && e.stack || e); console.error(e); $('#sceneTitle').textContent = '3D preview unavailable'; $('#sceneSub').textContent = 'This browser could not start WebGL.'; if (loaderTitle) loaderTitle.textContent = '3D preview unavailable'; if (loaderSub) loaderSub.textContent = 'Call (03) 9701 0984 for slab images and samples'; });
 </script>
 </body>
 </html>
