@@ -60,11 +60,20 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   function pendant(x, z, y = 2.45) {
     const top = 2.98;
     const cord = Math.max(0.05, top - y);
-    addCyl(0.007, 0.007, cord, darkMat, x, y + cord / 2, z);
-    addCyl(0.05, 0.05, 0.025, metalMat, x, top, z);
-    addCyl(0.17, 0.06, 0.14, metalMat, x, y, z);
-    addCyl(0.05, 0.05, 0.06, emissiveMat, x, y - 0.09, z);
-    addLight('point', cfg.lightTemp, 0.5, 2.6, x, y - 0.12, z);
+    addCyl(0.006, 0.006, cord, darkMat, x, y + cord / 2, z);
+    addCyl(0.05, 0.068, 0.03, metalMat, x, top + 0.005, z);
+    const shadeOut = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.19, 0.17, 40, 1, true),
+      new THREE.MeshStandardMaterial({ color: cfg.metal, metalness: 0.82, roughness: 0.3, side: THREE.DoubleSide }));
+    shadeOut.position.set(x, y, z); group.add(shadeOut);
+    const innerMat = emissiveMat.clone(); innerMat.side = THREE.BackSide; innerMat.emissiveIntensity = 1.0;
+    const shadeIn = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.185, 0.165, 40, 1, true), innerMat);
+    shadeIn.position.set(x, y, z); group.add(shadeIn);
+    const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff4e2, emissive: cfg.lightTemp, emissiveIntensity: 3.2, roughness: 0.4 });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.034, 20, 14), bulbMat);
+    bulb.position.set(x, y - 0.045, z); group.add(bulb);
+    const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.05, 20), darkMat);
+    socket.position.set(x, y + 0.075, z); group.add(socket);
+    addLight('point', cfg.lightTemp, 0.45, 2.6, x, y - 0.1, z);
   }
 
 
@@ -111,9 +120,25 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
       addBox(0.012, 0.68, 0.02, darkMat, x, 0.48, -0.555);
       addBox(0.24, 0.025, 0.035, metalMat, x + 0.25, 0.53, -0.59);
     }
-    addBox(0.72, 0.025, 0.42, darkMat, -0.55, 0.945, 0.05);
-    addCyl(0.025, 0.025, 0.32, brassMat, -0.55, 1.12, 0.05);
-    addCyl(0.025, 0.09, 0.06, brassMat, -0.55, 1.28, 0.05);
+    // undermount sink: recessed basin + thin brushed rim
+    addBox(0.72, 0.014, 0.42, darkMat, -0.55, 0.934, 0.05);
+    addBox(0.66, 0.008, 0.36, new THREE.MeshStandardMaterial({ color: 0x0d0f10, metalness: 0.45, roughness: 0.22 }), -0.55, 0.9415, 0.05);
+    addBox(0.76, 0.008, 0.022, metalMat, -0.55, 0.9455, -0.162);
+    addBox(0.76, 0.008, 0.022, metalMat, -0.55, 0.9455, 0.262);
+    addBox(0.022, 0.008, 0.446, metalMat, -0.919, 0.9455, 0.05);
+    addBox(0.022, 0.008, 0.446, metalMat, -0.181, 0.9455, 0.05);
+    // gooseneck tap
+    addCyl(0.034, 0.038, 0.018, brassMat, -0.55, 0.951, 0.285);
+    addCyl(0.015, 0.015, 0.13, brassMat, -0.55, 1.02, 0.285);
+    const tapCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.55, 1.085, 0.285), new THREE.Vector3(-0.55, 1.30, 0.285),
+      new THREE.Vector3(-0.55, 1.38, 0.22), new THREE.Vector3(-0.55, 1.335, 0.10), new THREE.Vector3(-0.55, 1.22, 0.055)
+    ]);
+    const spout = new THREE.Mesh(new THREE.TubeGeometry(tapCurve, 36, 0.0125, 12, false), brassMat);
+    group.add(spout);
+    const tip = addCyl(0.0125, 0.0135, 0.035, brassMat, -0.55, 1.20, 0.055);
+    const lever = addBox(0.016, 0.016, 0.1, brassMat, -0.628, 1.02, 0.265);
+    lever.rotation.y = -0.5;
     addBox(3.8, 0.06, 0.62, cabinetMat, 0, 0.88, -2.35);
     addBox(3.85, 0.04, 0.68, stoneMat, 0, 1.2, -2.35);
     addBox(3.85, 0.34, 0.08, cabinetMat, 0, 1.06, -2.02);

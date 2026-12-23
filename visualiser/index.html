@@ -254,6 +254,8 @@ import { OrbitControls } from '../assets/js/OrbitControls.js';
 import { buildRoom } from '../assets/js/scene-builders.js';
 import { GLTFLoader } from '../assets/js/GLTFLoader.js';
 import { RGBELoader } from '../assets/js/RGBELoader.js';
+import { RoundedBoxGeometry } from '../assets/js/RoundedBoxGeometry.js';
+import { MeshoptDecoder } from '../assets/js/meshopt_decoder.module.js';
 
 const $ = (s) => document.querySelector(s);
 const loaderEl = $('#vLoader'), loaderSub = $('#vLoaderSub'), loaderTitle = $('#vLoaderTitle');
@@ -407,15 +409,16 @@ const TEXDEF = { plank: ['wood_floor', 2.4, 2.4], wood: ['oak_veneer_01', 1, 1],
 const MODELS = {};
 const SETS = {};
 const MODELDEF = {
-  stool: ['bar_chair_round_01/bar_chair_round_01_1k.gltf', 0.78],
-  plant: ['anthurium_botany_01/anthurium_botany_01_1k.gltf', 0.46],
-  vase: ['antique_ceramic_vase_01/antique_ceramic_vase_01_1k.gltf', 0.3]
+  stool: ['bar_chair_round_01/bar_chair_round_01_opt.gltf', 0.78],
+  plant: ['anthurium_botany_01/anthurium_botany_01_opt.gltf', 0.46],
+  vase: ['antique_ceramic_vase_01/antique_ceramic_vase_01_opt.gltf', 0.3]
 };
 let envWarm = null, envDay = null;
 
 const tl = new THREE.TextureLoader();
 const rgbe = new RGBELoader();
 const gl = new GLTFLoader();
+gl.setMeshoptDecoder(MeshoptDecoder);
 const MODEL_USE = { kitchen: ['stool', 'vase', 'plant'], dining: ['vase', 'plant'], bathroom: [], living: ['plant'], commercial: ['stool', 'plant'] };
 const _jobs = {};
 function once(key, fn) { if (!_jobs[key]) _jobs[key] = Promise.resolve().then(fn); return _jobs[key]; }
@@ -497,12 +500,36 @@ function furn(kind, x, y, z, ry, h) {
   return w;
 }
 
+let _microN = null;
+function microNormalTex() {
+  if (_microN) return _microN;
+  const w = 256, hgt = new Float32Array(w * w);
+  for (let i = 0; i < hgt.length; i++) hgt[i] = Math.random();
+  const c = document.createElement('canvas'); c.width = c.height = w;
+  const x = c.getContext('2d'), im = x.createImageData(w, w);
+  for (let yy = 0; yy < w; yy++) for (let xx = 0; xx < w; xx++) {
+    const i = yy * w + xx;
+    const dx = hgt[yy * w + ((xx + 1) % w)] - hgt[yy * w + ((xx + w - 1) % w)];
+    const dy = hgt[((yy + 1) % w) * w + xx] - hgt[((yy + w - 1) % w) * w + xx];
+    const nx = -dx * 1.4, ny = -dy * 1.4, nz = 1;
+    const l = Math.hypot(nx, ny, nz);
+    im.data[i * 4] = (nx / l * 0.5 + 0.5) * 255;
+    im.data[i * 4 + 1] = (ny / l * 0.5 + 0.5) * 255;
+    im.data[i * 4 + 2] = (nz / l * 0.5 + 0.5) * 255;
+    im.data[i * 4 + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 6);
+  _microN = t; return t;
+}
 function slabMat(tex, finish) {
   const rough = finish === 'Polished' ? 0.05 : finish === 'Honed' ? 0.32 : 0.6;
   const cc = finish === 'Polished' ? 0.85 : finish === 'Honed' ? 0.25 : 0.05;
   const m = new THREE.MeshPhysicalMaterial({
     map: tex, roughness: rough, metalness: 0.0, clearcoat: cc,
-    clearcoatRoughness: finish === 'Polished' ? 0.02 : 0.3, envMapIntensity: 1.6
+    clearcoatRoughness: finish === 'Polished' ? 0.02 : 0.3, envMapIntensity: 1.6,
+    normalMap: microNormalTex(), normalScale: new THREE.Vector2(0.05, 0.05)
   });
   m.userData.stone = true;
   return m;
@@ -518,6 +545,43 @@ function pointsToStone(root) {
 }
 function disposeGroup(obj) {
   obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => { if (m.map && !state._texKeep) { /* keep cached textures */ } m.dispose(); }); } });
+}
+
+let _aoIndex = null;
+async function applyBakedAO(root, sceneId) {
+  try {
+    if (!_aoIndex) {
+      const r = await fetch('../assets/ao/index.json');
+      if (!r.ok) return;
+      _aoIndex = await r.json();
+    }
+    const info = _aoIndex[sceneId];
+    if (!info) return;
+    const tex = await new THREE.TextureLoader().loadAsync('../assets/ao/' + info.file);
+    tex.colorSpace = THREE.NoColorSpace; tex.channel = 1;
+    tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    const cols = info.cols, rows = info.rows, inset = 0.05;
+    const mats = new Set(); let tri = 0;
+    root.traverse((o) => {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes.uv) return;
+      let g = o.geometry;
+      if (g.index) { g = g.toNonIndexed(); o.geometry = g; }
+      const pos = g.attributes.position;
+      const uv1 = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i += 3) {
+        const c = tri % cols, rr = Math.floor(tri / cols); tri++;
+        const u0 = c / cols, v0 = rr / rows, cu = 1 / cols, cv = 1 / rows;
+        const us = [inset, 1 - inset, inset], vs = [inset, inset, 1 - inset];
+        for (let k = 0; k < 3; k++) { uv1[(i + k) * 2] = u0 + us[k] * cu; uv1[(i + k) * 2 + 1] = v0 + vs[k] * cv; }
+      }
+      g.setAttribute('uv1', new THREE.BufferAttribute(uv1, 2));
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      ms.forEach((m) => { if (m) mats.add(m); });
+    });
+    mats.forEach((m) => { m.aoMap = tex; m.aoMapIntensity = 0.85; m.needsUpdate = true; });
+    window.__visAO = tri + '/' + (info.tris || 0);
+  } catch (e) { console.warn('ao', e); }
 }
 
 async function rebuild() {
@@ -548,7 +612,16 @@ async function rebuild() {
   stoneMat = slabMat(tex, state.finish);
   const hlpTex = {};
   const helpers = {
-    box: (w, h, d, m, x, y, z) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); me.position.set(x, y, z); return me; },
+    box: (w, h, d, m, x, y, z) => {
+      let g;
+      if (Math.max(w, h, d) < 3.2) {
+        g = new RoundedBoxGeometry(w, h, d, 2, Math.min(0.008, Math.min(w, h, d) * 0.22));
+      } else {
+        const seg = (len) => Math.max(1, Math.min(24, Math.round(len / 0.45)));
+        g = new THREE.BoxGeometry(w, h, d, seg(w), seg(h), seg(d));
+      }
+      const me = new THREE.Mesh(g, m); me.position.set(x, y, z); return me;
+    },
     cyl: (r1, r2, h, m, x, y, z) => { const me = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 24), m); me.position.set(x, y, z); return me; },
     tex: (color, kind) => { const key = kind + color; if (hlpTex[key]) return hlpTex[key]; let tt; if (kind === 'wood') tt = woodTex(color); else if (kind === 'plank') tt = floorTex(color); else tt = plasterTex(color); hlpTex[key] = tt; return tt; },
     pbr: (color, kind, rx, ry) => pbrMat(kind === 'plank' ? 'plank' : kind === 'wood' ? 'wood' : 'plaster', color, rx || 1, ry || 1),
@@ -567,6 +640,7 @@ async function rebuild() {
   };
   roomGroup = buildRoom(THREE, state.scene, cfg, stoneMat, helpers);
   remapStoneUV(roomGroup);
+  await applyBakedAO(roomGroup, state.scene);
   roomKey = key;
 
   window.__visStage = 'room-built';
