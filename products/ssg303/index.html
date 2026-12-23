@@ -1108,7 +1108,7 @@ p{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:22px;margin:18px 0}
 .card{background:var(--bg-card);border:1px solid var(--rule);overflow:hidden}
 .card a{display:block}
-.card img{width:100%;aspect-ratio:2/1;object-fit:contain;background:var(--bg-elev)}
+.card img{width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--bg-elev)}
 .card .body{padding:14px 16px 16px}
 .card h3{font-family:var(--serif);font-size:1.02rem;margin:0 0 4px}
 .card .meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
@@ -1153,7 +1153,7 @@ li{color:var(--ink)}
 /* product page: slab image matches spec table height; scene gallery below */
 .split.product-split{align-items:stretch}
 .product-split .slab-figure{position:relative;background:transparent;border:0;overflow:hidden;min-height:0}
-.product-split .slab-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;border-radius:0;display:block}
+.product-split .slab-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;display:block}
 .product-actions{margin:18px 0 4px}
 .product-gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
 @media(max-width:860px){
@@ -1200,15 +1200,15 @@ li{color:var(--ink)}
 .sd-copy{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1px solid #302e2a;background:none;color:#9a958d;cursor:pointer}
 .sd-copy:hover{border-color: var(--bronze-light);color:var(--ink)}
 .sd-copy.is-done{border-color: var(--bronze-light);color: var(--bronze-light)}
-.sd-foot{padding:18px 28px 24px;background:#111110;border-top:1px solid #262523}
-.sd-foot-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.sd-foot{padding:20px 28px 26px;background:#111110;border-top:1px solid #262523;margin-top:auto}
+.sd-foot-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .sd-foot-head span:first-child{color:var(--ink-muted)}
 .sd-foot-head span:last-child{color: var(--bronze-light)}
-.sd-locs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sd-locs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .sd-locs a{display:block;text-decoration:none}
-.sd-loc{display:block;font-size:13px;color:#e8e4dd}
+.sd-loc{display:block;font-size:13px;line-height:1.35;color:#e8e4dd}
 .sd-locs a:hover .sd-loc{color: var(--bronze-light)}
-.sd-addr{display:block;font-size:12px;color:#8f8a82;margin-top:2px}
+.sd-addr{display:block;font-size:12px;line-height:1.45;color:#9a958d;margin-top:5px}
 .sample-dialog :focus-visible{outline:1px solid var(--bronze);outline-offset:-1px}
 @media(max-width:680px){
 .sample-dialog{width:100%;max-width:100%;max-height:90dvh;margin:auto auto 0;border-left:0;border-right:0;border-bottom:0}
@@ -1227,7 +1227,7 @@ li{color:var(--ink)}
 .sd-row .sd-k{grid-column:1 / -1}
 .sd-locs{grid-template-columns:1fr}
 }
-@media(max-width:420px){.sd-locs{gap:14px}}
+@media(max-width:420px){.sd-locs{gap:18px}}
 @media(prefers-reduced-motion:reduce){.sample-dialog{animation:none}}
 
 /* cookie consent bar (only rendered when GA4 is configured) */
@@ -1253,7 +1253,7 @@ li{color:var(--ink)}
 <h1>SSG303 Citine White</h1>
 <p class="lede">Porcelain slab · Grandeur Collection · 3200 × 1600 × 12 mm</p>
 <div class="split product-split">
-<div class="slab-figure"><img src="/gen-stone-preview/assets/img/c49c6bc5-ssg03-citine-white-1.jpg" alt="SSG303 Citine White Porcelain slab" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+<div class="slab-figure"><img src="/gen-stone-preview/assets/img/c49c6bc5-ssg03-citine-white-1.jpg" alt="SSG303 Citine White Porcelain slab" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div><table><tr><th>Model</th><td>SSG303</td></tr><tr><th>Collection</th><td>Grandeur</td></tr><tr><th>Material</th><td>Porcelain</td></tr><tr><th>Size</th><td>3200 × 1600 × 12 mm</td></tr><tr><th>Thickness</th><td>12 mm</td></tr><tr><th>Finish</th><td>Matt</td></tr><tr><th>Book matched</th><td>Yes</td></tr><tr><th>Whiteness</th><td>68° White</td></tr><tr><th>Body</th><td>Full Body</td></tr><tr><th>Applications</th><td>Kitchen benchtops, vanity tops, splashbacks, wall cladding</td></tr><tr><th>Warranty</th><td>Ask the team about porcelain warranty terms</td></tr></table></div></div>
 <p class="product-actions"><button type="button" class="btn btn-primary" data-sample-open>Request a free sample</button> <a class="btn btn-ghost" href="/gen-stone-preview/visualiser/?slab=SSG303">View in 3D</a> <a href="mailto:enquiries@genstone.com.au?subject=Enquiry%3A%20SSG303%20Citine%20White&body=Hello%20Gen%20Stone%2C%20I%20would%20like%20to%20check%20stock%20and%20pricing%20for%20SSG303%20Citine%20White.%0A%0AName%3A%0ACompany%3A%0APostcode%3A%0AQuantity%20/%20slab%20size%3A%0APreferred%20showroom%3A%20Cranbourne%20West%20/%20Derrimut%0A" style="margin-left:12px">Check stock or price</a></p>
 <dialog id="sample-dialog" class="sample-dialog" aria-labelledby="sample-dialog-title">
