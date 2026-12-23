@@ -187,9 +187,6 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     sofa.position.set(0, 0, 0.78); group.add(sofa);
     addBox(1.25, 0.05, 0.72, stoneMat, 0, 0.38, -0.55);
     addBox(0.9, 0.34, 0.5, cabinetMat, 0, 0.19, -0.55);
-    if (helpers.furn) {
-      const pl = helpers.furn('plant', -3.3, 0, 1.7, 0.5, 0.9); if (pl) group.add(pl);
-    }
     addBox(1.7, 0.38, 0.42, cabinetMat, 0, 0.22, -2.48);
     addBox(1.8, 0.06, 0.48, stoneMat, 0, 0.44, -2.48);
     addCyl(0.012, 0.012, 1.55, brassMat, -2.0, 0.78, 0.6);
@@ -217,7 +214,6 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     }
     for (const x of [-1, 0, 1]) pendant(x, -0.55, 2.38);
     for (const x of [-1.2, 0, 1.2]) stool(x, 0.35, Math.PI);
-    if (helpers.furn) { const pl = helpers.furn('plant', -3.1, 0, 1.4, 0.4, 0.95); if (pl) group.add(pl); }
   }
 
   baseRoom();

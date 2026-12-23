@@ -247,6 +247,8 @@ function initGL() {
   controls.enableDamping = true; controls.dampingFactor = 0.07;
   controls.minDistance = 1.2; controls.maxDistance = 11; controls.maxPolarAngle = 1.53;
   controls.enablePan = false;
+  controls.zoomToCursor = true;
+  window.__visCam = () => ({ dist: +camera.position.distanceTo(controls.target).toFixed(3), target: controls.target.toArray().map(v => +v.toFixed(3)), cam: camera.position.toArray().map(v => +v.toFixed(3)) });
   pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
   hemi = new THREE.HemisphereLight(0xffffff, 0x2a2620, 0.5); scene.add(hemi);
