@@ -192,7 +192,7 @@
     }
 
     .primary-nav a:hover {
-      color: var(--ink);
+      color: var(--accent-orange);
     }
 
     /* Buttons */
@@ -245,8 +245,8 @@
     }
 
     .btn-ghost:hover {
-      border-color: var(--bronze-light);
-      color: var(--bronze-light);
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
     }
 
     /* Hero */
@@ -568,6 +568,11 @@
       transform: none;
     }
 
+    .col-link:hover .col-meta,
+    .col-link:focus-visible .col-meta {
+      color: var(--accent-orange);
+    }
+
     .plate-main img {
       transition: opacity 0.25s ease;
     }
@@ -830,8 +835,8 @@
     }
 
     .news-links a:hover {
-      color: var(--ink);
-      border-color: var(--ink);
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
     }
 
     /* Showrooms & Contact CTA */
@@ -925,7 +930,7 @@
     }
 
     .contact-direct a:hover {
-      color: var(--bronze-light);
+      color: var(--accent-orange);
     }
 
     /* Footer */
@@ -1116,7 +1121,7 @@
 .page{padding:6px 0 72px}
 .crumb{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin:26px 0 14px}
 .crumb a{color:var(--ink-muted)}
-.crumb a:hover{color:var(--bronze-light)}
+.crumb a:hover{color:var(--accent-orange)}
 main h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.08;margin:0 0 14px}
 main h2{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.2;margin:44px 0 14px}
 main h3{font-size:1.12rem;line-height:1.3;margin:22px 0 8px}
@@ -1152,7 +1157,7 @@ ul,ol{color:var(--ink)}
 li{color:var(--ink)}
 .footer-links{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-top:10px}
 .footer-links a{color:var(--ink-muted);margin-right:12px}
-.footer-links a:hover{color:var(--bronze-light)}
+.footer-links a:hover{color:var(--accent-orange)}
 .mobilebar{display:none}
 @media(max-width:860px){
   .split{grid-template-columns:1fr}
@@ -1160,23 +1165,31 @@ li{color:var(--ink)}
   .mobilebar a{flex:1;text-align:center;padding:11px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
   .mobilebar .call{border:1px solid var(--bronze);color:var(--bronze-light)}
   .mobilebar .samp{background:var(--bronze);color:var(--ink)}
-  body{padding-bottom:62px}
+  body{padding-bottom:84px}
 }
 
     .warehouse-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
     .warehouse-serv{font-size:.84rem;color:var(--ink-muted);margin:0}
     .warehouse-dir{align-self:flex-start;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-light);border-bottom:1px solid var(--bronze);padding-bottom:2px}
-    .warehouse-dir:hover{color:var(--ink)}
+    .warehouse-dir:hover{color:var(--accent-orange)}
 
 /* product page: slab image matches spec table height; scene gallery below */
 .split.product-split{align-items:stretch}
 .product-split .slab-figure{position:relative;background:transparent;border:0;overflow:hidden;min-height:0}
 .product-split .slab-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;display:block}
 .product-actions{margin:18px 0 4px}
-.product-gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+.product-gallery{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.pg-thumb{width:128px;aspect-ratio:16/10;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--bg-card);overflow:hidden;cursor:pointer;transition:border-color .18s ease,transform .18s ease}
+.pg-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.78;transition:opacity .18s ease,transform .25s ease}
+.pg-thumb:hover{border-color:var(--accent-orange)}
+.pg-thumb:hover img{opacity:1;transform:scale(1.04)}
+.pg-thumb.on{border-color:var(--accent-orange);box-shadow:inset 0 0 0 1px var(--accent-orange)}
+.pg-thumb.on img{opacity:1}
+.pg-main{transition:opacity .15s ease}
 @media(max-width:860px){
   .product-split .slab-figure img{max-height:340px}
-  .product-gallery{grid-template-columns:1fr}
+  .product-gallery{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .pg-thumb{flex:0 0 112px;scroll-snap-align:start}
 }
 .product-split table{margin:0}
 
@@ -1208,15 +1221,15 @@ li{color:var(--ink)}
 .sd-row.is-primary{background:#171b19;box-shadow:inset 2px 0 0 var(--accent-orange)}
 .sd-row.is-primary:hover{background:#201e1b}
 .sd-row:hover{background:#1a1917}
-.sd-row:hover .sd-k{color: var(--bronze-light)}
+.sd-row:hover .sd-k{color: var(--accent-orange)}
 .sd-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
 .sd-row.is-primary .sd-k{color: var(--bronze-light)}
 .sd-v{display:block;font-size:15px;line-height:1.3;color:var(--ink);text-decoration:none}
 .sd-sub{display:block;font-size:12px;line-height:1.4;color:#8f8a82;margin-top:3px}
 .sd-arrow{font-size:14px;color:var(--ink-soft);transition:transform .16s ease,color .16s ease}
-.sd-row:hover .sd-arrow{color: var(--bronze-light);transform:translateX(3px)}
+.sd-row:hover .sd-arrow{color: var(--accent-orange);transform:translateX(3px)}
 .sd-copy{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1px solid #302e2a;background:none;color:#9a958d;cursor:pointer}
-.sd-copy:hover{border-color: var(--bronze-light);color:var(--ink)}
+.sd-copy:hover{border-color: var(--accent-orange);color:var(--ink)}
 .sd-copy.is-done{border-color: var(--bronze-light);color: var(--bronze-light)}
 .sd-foot{padding:20px 28px 26px;background:#111110;border-top:1px solid #262523;margin-top:auto}
 .sd-foot-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
@@ -1225,7 +1238,7 @@ li{color:var(--ink)}
 .sd-locs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .sd-locs a{display:block;text-decoration:none}
 .sd-loc{display:block;font-size:13px;line-height:1.35;color:#e8e4dd}
-.sd-locs a:hover .sd-loc{color: var(--bronze-light)}
+.sd-locs a:hover .sd-loc{color: var(--accent-orange)}
 .sd-addr{display:block;font-size:12px;line-height:1.45;color:#9a958d;margin-top:5px}
 .sample-dialog :focus-visible{outline:1px solid var(--bronze);outline-offset:-1px}
 @media(max-width:680px){
@@ -1262,6 +1275,18 @@ li{color:var(--ink)}
 .visit-cta p{margin:0;color:var(--ink-muted);font-size:.95rem;line-height:1.55}
 .visit-cta .btn{flex:0 0 auto;white-space:nowrap}
 @media(max-width:720px){.visit-cta{flex-direction:column;align-items:flex-start;gap:18px}.visit-cta .btn{width:100%}}
+
+/* global hover language: brand orange */
+main a:hover{color:var(--accent-orange)}
+.docs a:hover{color:var(--accent-orange)}
+td a:hover{color:var(--accent-orange)}
+.card{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.card img{transition:transform .28s ease}
+.card:hover{border-color:var(--accent-orange);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.card:hover img{transform:scale(1.04)}
+.card:hover h3{color:var(--accent-orange)}
+.card:hover .meta{color:var(--accent-orange)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px solid var(--accent-orange);border-color:var(--accent-orange)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": 77, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SSCL101 Pearl White", "url": "https://cjboy007.github.io/gen-stone-preview/products/sscl101/"}, {"@type": "ListItem", "position": 2, "name": "SSCL102 Jura Grey", "url": "https://cjboy007.github.io/gen-stone-preview/products/sscl102/"}, {"@type": "ListItem", "position": 3, "name": "SSCL103 Rock Cement", "url": "https://cjboy007.github.io/gen-stone-preview/products/sscl103/"}, {"@type": "ListItem", "position": 4, "name": "SSCL104 Forest Rock", "url": "https://cjboy007.github.io/gen-stone-preview/products/sscl104/"}, {"@type": "ListItem", "position": 5, "name": "GS201 Carrara", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs201/"}, {"@type": "ListItem", "position": 6, "name": "GS202 Marmo", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs202/"}, {"@type": "ListItem", "position": 7, "name": "GS203 Alaska", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs203/"}, {"@type": "ListItem", "position": 8, "name": "GS204 Sand White", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs204/"}, {"@type": "ListItem", "position": 9, "name": "GS205 White Onyx", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs205/"}, {"@type": "ListItem", "position": 10, "name": "GS206 Carrara Super", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs206/"}, {"@type": "ListItem", "position": 11, "name": "GS211 Ultra White", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs211/"}, {"@type": "ListItem", "position": 12, "name": "GS401 Metallic Blanco", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs401/"}, {"@type": "ListItem", "position": 13, "name": "GS402 Royal Haze", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs402/"}, {"@type": "ListItem", "position": 14, "name": "GS403 Urban Concrete", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs403/"}, {"@type": "ListItem", "position": 15, "name": "GS404 Cosmic Concrete", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs404/"}, {"@type": "ListItem", "position": 16, "name": "GS405 Grey Concrete", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs405/"}, {"@type": "ListItem", "position": 17, "name": "GS407 Calacatta Monet", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs407/"}, {"@type": "ListItem", "position": 18, "name": "GS408 Imperial White", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs408/"}, {"@type": "ListItem", "position": 19, "name": "GS409 Bianco Eclipsia", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs409/"}, {"@type": "ListItem", "position": 20, "name": "GS416 Calacatta Royal", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs416/"}, {"@type": "ListItem", "position": 21, "name": "GS417 Royal Gold", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs417/"}, {"@type": "ListItem", "position": 22, "name": "GS418 White Jade", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs418/"}, {"@type": "ListItem", "position": 23, "name": "GS419 Alabaster Oro", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs419/"}, {"@type": "ListItem", "position": 24, "name": "GS420 Laurent Marron", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs420/"}, {"@type": "ListItem", "position": 25, "name": "GS101 Ocean White", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs101/"}, {"@type": "ListItem", "position": 26, "name": "GS102 Luna White", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs102/"}, {"@type": "ListItem", "position": 27, "name": "GS103 White Galaxy", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs103/"}, {"@type": "ListItem", "position": 28, "name": "GS105 Crystal White", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs105/"}, {"@type": "ListItem", "position": 29, "name": "GS111 Light Grey", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs111/"}, {"@type": "ListItem", "position": 30, "name": "GS112 Urban Grey", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs112/"}, {"@type": "ListItem", "position": 31, "name": "GS601 Amazonite", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs601/"}, {"@type": "ListItem", "position": 32, "name": "GS602 Season Pink", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs602/"}, {"@type": "ListItem", "position": 33, "name": "GS603 Himalayan Onyx", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs603/"}, {"@type": "ListItem", "position": 34, "name": "SSG301 Emperor Gold", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssg301/"}, {"@type": "ListItem", "position": 35, "name": "SSG302 Calacatta Fendi", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssg302/"}, {"@type": "ListItem", "position": 36, "name": "SSG303 Citine White", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssg303/"}, {"@type": "ListItem", "position": 37, "name": "SSG304 Amazon Emerald", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssg304/"}, {"@type": "ListItem", "position": 38, "name": "SSG305 Ethereal Grey", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssg305/"}, {"@type": "ListItem", "position": 39, "name": "SSG306 Fantasy White", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssg306/"}, {"@type": "ListItem", "position": 40, "name": "GS501 Arabescato Vagli", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs501/"}, {"@type": "ListItem", "position": 41, "name": "GS502 Aurora Gold", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs502/"}, {"@type": "ListItem", "position": 42, "name": "GS503 Taj Mahal", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs503/"}, {"@type": "ListItem", "position": 43, "name": "GS504 Arabescato Corchia", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs504/"}, {"@type": "ListItem", "position": 44, "name": "GS505 Calacatta Viola", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs505/"}, {"@type": "ListItem", "position": 45, "name": "GS507 Calacatta Oro", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs507/"}, {"@type": "ListItem", "position": 46, "name": "GS508 Metallic Lava", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs508/"}, {"@type": "ListItem", "position": 47, "name": "GS510 Calacatta Phoenix", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs510/"}, {"@type": "ListItem", "position": 48, "name": "GS511 Brazilian Emerald", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs511/"}, {"@type": "ListItem", "position": 49, "name": "GS512 Taj Mirage", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs512/"}, {"@type": "ListItem", "position": 50, "name": "GS513 Lumera Onyx", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs513/"}, {"@type": "ListItem", "position": 51, "name": "GS515 Chantilly Gold", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs515/"}, {"@type": "ListItem", "position": 52, "name": "GS516 Calacatta Grigio", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs516/"}, {"@type": "ListItem", "position": 53, "name": "GS517 Cristallo Pink", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs517/"}, {"@type": "ListItem", "position": 54, "name": "GS518 Lilac Marble", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs518/"}, {"@type": "ListItem", "position": 55, "name": "GS519 Laurent Veil", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs519/"}, {"@type": "ListItem", "position": 56, "name": "SSOP501 Arabescato Corchia", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssop501/"}, {"@type": "ListItem", "position": 57, "name": "SSOP502 Calacatta Bulgari", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssop502/"}, {"@type": "ListItem", "position": 58, "name": "SSOP503 Calacatta Michelangelo", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssop503/"}, {"@type": "ListItem", "position": 59, "name": "SSOP504 Volaka White", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssop504/"}, {"@type": "ListItem", "position": 60, "name": "SSOP505 Vience White", "url": "https://cjboy007.github.io/gen-stone-preview/products/ssop505/"}, {"@type": "ListItem", "position": 61, "name": "GS301 Statuario Extra", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs301/"}, {"@type": "ListItem", "position": 62, "name": "GS302 Blanco Statuario", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs302/"}, {"@type": "ListItem", "position": 63, "name": "GS303 Bianco Venato", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs303/"}, {"@type": "ListItem", "position": 64, "name": "GS305 Calacatta Laza", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs305/"}, {"@type": "ListItem", "position": 65, "name": "GS306 Statuario", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs306/"}, {"@type": "ListItem", "position": 66, "name": "GS307 Bianco Canyon", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs307/"}, {"@type": "ListItem", "position": 67, "name": "GS308 Calacatta Gold", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs308/"}, {"@type": "ListItem", "position": 68, "name": "GS310 Plain Black", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs310/"}, {"@type": "ListItem", "position": 69, "name": "GS311 Calacatta Topaz", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs311/"}, {"@type": "ListItem", "position": 70, "name": "SST401 Royal Galaxy", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst401/"}, {"@type": "ListItem", "position": 71, "name": "SST402 Rafal Gold", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst402/"}, {"@type": "ListItem", "position": 72, "name": "SST403 Storm Black", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst403/"}, {"@type": "ListItem", "position": 73, "name": "SST404 Taj Mahal", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst404/"}, {"@type": "ListItem", "position": 74, "name": "SST405 Loess", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst405/"}, {"@type": "ListItem", "position": 75, "name": "SST406 Sand Grey", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst406/"}, {"@type": "ListItem", "position": 76, "name": "SST407 Stellar Black", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst407/"}, {"@type": "ListItem", "position": 77, "name": "SST408 Cosmos Grey", "url": "https://cjboy007.github.io/gen-stone-preview/products/sst408/"}]}</script>
 </head><body>

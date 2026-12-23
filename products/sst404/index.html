@@ -192,7 +192,7 @@
     }
 
     .primary-nav a:hover {
-      color: var(--ink);
+      color: var(--accent-orange);
     }
 
     /* Buttons */
@@ -245,8 +245,8 @@
     }
 
     .btn-ghost:hover {
-      border-color: var(--bronze-light);
-      color: var(--bronze-light);
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
     }
 
     /* Hero */
@@ -568,6 +568,11 @@
       transform: none;
     }
 
+    .col-link:hover .col-meta,
+    .col-link:focus-visible .col-meta {
+      color: var(--accent-orange);
+    }
+
     .plate-main img {
       transition: opacity 0.25s ease;
     }
@@ -830,8 +835,8 @@
     }
 
     .news-links a:hover {
-      color: var(--ink);
-      border-color: var(--ink);
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
     }
 
     /* Showrooms & Contact CTA */
@@ -925,7 +930,7 @@
     }
 
     .contact-direct a:hover {
-      color: var(--bronze-light);
+      color: var(--accent-orange);
     }
 
     /* Footer */
@@ -1116,7 +1121,7 @@
 .page{padding:6px 0 72px}
 .crumb{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin:26px 0 14px}
 .crumb a{color:var(--ink-muted)}
-.crumb a:hover{color:var(--bronze-light)}
+.crumb a:hover{color:var(--accent-orange)}
 main h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.08;margin:0 0 14px}
 main h2{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.2;margin:44px 0 14px}
 main h3{font-size:1.12rem;line-height:1.3;margin:22px 0 8px}
@@ -1152,7 +1157,7 @@ ul,ol{color:var(--ink)}
 li{color:var(--ink)}
 .footer-links{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-top:10px}
 .footer-links a{color:var(--ink-muted);margin-right:12px}
-.footer-links a:hover{color:var(--bronze-light)}
+.footer-links a:hover{color:var(--accent-orange)}
 .mobilebar{display:none}
 @media(max-width:860px){
   .split{grid-template-columns:1fr}
@@ -1160,23 +1165,31 @@ li{color:var(--ink)}
   .mobilebar a{flex:1;text-align:center;padding:11px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
   .mobilebar .call{border:1px solid var(--bronze);color:var(--bronze-light)}
   .mobilebar .samp{background:var(--bronze);color:var(--ink)}
-  body{padding-bottom:62px}
+  body{padding-bottom:84px}
 }
 
     .warehouse-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
     .warehouse-serv{font-size:.84rem;color:var(--ink-muted);margin:0}
     .warehouse-dir{align-self:flex-start;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-light);border-bottom:1px solid var(--bronze);padding-bottom:2px}
-    .warehouse-dir:hover{color:var(--ink)}
+    .warehouse-dir:hover{color:var(--accent-orange)}
 
 /* product page: slab image matches spec table height; scene gallery below */
 .split.product-split{align-items:stretch}
 .product-split .slab-figure{position:relative;background:transparent;border:0;overflow:hidden;min-height:0}
 .product-split .slab-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;display:block}
 .product-actions{margin:18px 0 4px}
-.product-gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+.product-gallery{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.pg-thumb{width:128px;aspect-ratio:16/10;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--bg-card);overflow:hidden;cursor:pointer;transition:border-color .18s ease,transform .18s ease}
+.pg-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.78;transition:opacity .18s ease,transform .25s ease}
+.pg-thumb:hover{border-color:var(--accent-orange)}
+.pg-thumb:hover img{opacity:1;transform:scale(1.04)}
+.pg-thumb.on{border-color:var(--accent-orange);box-shadow:inset 0 0 0 1px var(--accent-orange)}
+.pg-thumb.on img{opacity:1}
+.pg-main{transition:opacity .15s ease}
 @media(max-width:860px){
   .product-split .slab-figure img{max-height:340px}
-  .product-gallery{grid-template-columns:1fr}
+  .product-gallery{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .pg-thumb{flex:0 0 112px;scroll-snap-align:start}
 }
 .product-split table{margin:0}
 
@@ -1208,15 +1221,15 @@ li{color:var(--ink)}
 .sd-row.is-primary{background:#171b19;box-shadow:inset 2px 0 0 var(--accent-orange)}
 .sd-row.is-primary:hover{background:#201e1b}
 .sd-row:hover{background:#1a1917}
-.sd-row:hover .sd-k{color: var(--bronze-light)}
+.sd-row:hover .sd-k{color: var(--accent-orange)}
 .sd-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
 .sd-row.is-primary .sd-k{color: var(--bronze-light)}
 .sd-v{display:block;font-size:15px;line-height:1.3;color:var(--ink);text-decoration:none}
 .sd-sub{display:block;font-size:12px;line-height:1.4;color:#8f8a82;margin-top:3px}
 .sd-arrow{font-size:14px;color:var(--ink-soft);transition:transform .16s ease,color .16s ease}
-.sd-row:hover .sd-arrow{color: var(--bronze-light);transform:translateX(3px)}
+.sd-row:hover .sd-arrow{color: var(--accent-orange);transform:translateX(3px)}
 .sd-copy{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1px solid #302e2a;background:none;color:#9a958d;cursor:pointer}
-.sd-copy:hover{border-color: var(--bronze-light);color:var(--ink)}
+.sd-copy:hover{border-color: var(--accent-orange);color:var(--ink)}
 .sd-copy.is-done{border-color: var(--bronze-light);color: var(--bronze-light)}
 .sd-foot{padding:20px 28px 26px;background:#111110;border-top:1px solid #262523;margin-top:auto}
 .sd-foot-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
@@ -1225,7 +1238,7 @@ li{color:var(--ink)}
 .sd-locs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .sd-locs a{display:block;text-decoration:none}
 .sd-loc{display:block;font-size:13px;line-height:1.35;color:#e8e4dd}
-.sd-locs a:hover .sd-loc{color: var(--bronze-light)}
+.sd-locs a:hover .sd-loc{color: var(--accent-orange)}
 .sd-addr{display:block;font-size:12px;line-height:1.45;color:#9a958d;margin-top:5px}
 .sample-dialog :focus-visible{outline:1px solid var(--bronze);outline-offset:-1px}
 @media(max-width:680px){
@@ -1262,6 +1275,18 @@ li{color:var(--ink)}
 .visit-cta p{margin:0;color:var(--ink-muted);font-size:.95rem;line-height:1.55}
 .visit-cta .btn{flex:0 0 auto;white-space:nowrap}
 @media(max-width:720px){.visit-cta{flex-direction:column;align-items:flex-start;gap:18px}.visit-cta .btn{width:100%}}
+
+/* global hover language: brand orange */
+main a:hover{color:var(--accent-orange)}
+.docs a:hover{color:var(--accent-orange)}
+td a:hover{color:var(--accent-orange)}
+.card{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.card img{transition:transform .28s ease}
+.card:hover{border-color:var(--accent-orange);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.card:hover img{transform:scale(1.04)}
+.card:hover h3{color:var(--accent-orange)}
+.card:hover .meta{color:var(--accent-orange)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px solid var(--accent-orange);border-color:var(--accent-orange)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "Product", "name": "SST404 Taj Mahal", "sku": "SST404", "brand": {"@type": "Brand", "name": "Gen Stone"}, "category": "Porcelain slab", "material": "Porcelain", "description": "SST404 Taj Mahal is a porcelain slab from the Tempest Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 12 mm with a matt finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.", "image": ["https://cjboy007.github.io/gen-stone-preview/assets/img/996fa7d0-e258-sst404-taj-mahal.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/82ec86b3-n7110-sst404-taj-mahal-feature-wall.jpg"], "additionalProperty": [{"@type": "PropertyValue", "propertyID": "Collection", "value": "Tempest"}, {"@type": "PropertyValue", "propertyID": "Size", "value": "3200 × 1600 × 12 mm"}, {"@type": "PropertyValue", "propertyID": "Thickness", "value": "12 mm"}, {"@type": "PropertyValue", "propertyID": "Finish", "value": "Matt"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cjboy007.github.io/gen-stone-preview/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://cjboy007.github.io/gen-stone-preview/products/"}, {"@type": "ListItem", "position": 3, "name": "Tempest Collection", "item": "https://cjboy007.github.io/gen-stone-preview/collections/tempest/"}, {"@type": "ListItem", "position": 4, "name": "SST404 Taj Mahal", "item": "https://cjboy007.github.io/gen-stone-preview/products/sst404/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SST404 Taj Mahal?", "acceptedAnswer": {"@type": "Answer", "text": "SST404 Taj Mahal is a porcelain slab from the Tempest Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 12 mm format."}}, {"@type": "Question", "name": "Where can I see SST404 in person?", "acceptedAnswer": {"@type": "Answer", "text": "At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting."}}]}]}</script>
 </head><body>
@@ -1277,8 +1302,9 @@ li{color:var(--ink)}
 <h1>SST404 Taj Mahal</h1>
 <p class="lede">Porcelain slab · Tempest Collection · 3200 × 1600 × 12 mm</p>
 <div class="split product-split">
-<div class="slab-figure"><img src="/gen-stone-preview/assets/img/996fa7d0-e258-sst404-taj-mahal.jpg" alt="SST404 Taj Mahal Porcelain slab" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div class="slab-figure"><img class="pg-main" src="/gen-stone-preview/assets/img/996fa7d0-e258-sst404-taj-mahal.jpg" alt="SST404 Taj Mahal Porcelain slab" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div><table><tr><th>Model</th><td>SST404</td></tr><tr><th>Collection</th><td>Tempest</td></tr><tr><th>Material</th><td>Porcelain</td></tr><tr><th>Size</th><td>3200 × 1600 × 12 mm</td></tr><tr><th>Thickness</th><td>12 mm</td></tr><tr><th>Finish</th><td>Matt</td></tr><tr><th>Applications</th><td>Kitchen benchtops, vanity tops, splashbacks, wall cladding</td></tr><tr><th>Warranty</th><td>Ask the team about porcelain warranty terms</td></tr></table></div></div>
+<div class="product-gallery" role="group" aria-label="Product images"><button type="button" class="pg-thumb on" data-src="/gen-stone-preview/assets/img/996fa7d0-e258-sst404-taj-mahal.jpg" aria-label="Show image 1 of SST404"><img src="/gen-stone-preview/assets/img/996fa7d0-e258-sst404-taj-mahal.jpg" alt="SST404 Taj Mahal view 1" loading="lazy"></button><button type="button" class="pg-thumb" data-src="/gen-stone-preview/assets/img/82ec86b3-n7110-sst404-taj-mahal-feature-wall.jpg" aria-label="Show image 2 of SST404"><img src="/gen-stone-preview/assets/img/82ec86b3-n7110-sst404-taj-mahal-feature-wall.jpg" alt="SST404 Taj Mahal view 2" loading="lazy"></button></div>
 <p class="product-actions"><button type="button" class="btn btn-primary" data-sample-open>Request a free sample</button> <a class="btn btn-ghost" href="/gen-stone-preview/visualiser/?slab=SST404">View in 3D</a> <a href="mailto:enquiries@genstone.com.au?subject=Enquiry%3A%20SST404%20Taj%20Mahal&body=Hello%20Gen%20Stone%2C%20I%20would%20like%20to%20check%20stock%20and%20pricing%20for%20SST404%20Taj%20Mahal.%0A%0AName%3A%0ACompany%3A%0APostcode%3A%0AQuantity%20/%20slab%20size%3A%0APreferred%20showroom%3A%20Cranbourne%20West%20/%20Derrimut%0A" style="margin-left:12px">Check stock or price</a></p>
 <dialog id="sample-dialog" class="sample-dialog" aria-labelledby="sample-dialog-title">
 <div class="sd-grid">
@@ -1315,7 +1341,7 @@ li{color:var(--ink)}
 </div>
 </dialog>
 <p class="small">Or call +61 3 9701 0984, Mon–Sat 9am–5pm. Pick up or view at Cranbourne West or Derrimut.</p>
-<div class="grid product-gallery"><img src="/gen-stone-preview/assets/img/82ec86b3-n7110-sst404-taj-mahal-feature-wall.jpg" alt="SST404 Taj Mahal detail" style="width:100%;border-radius:6px;display:block"></div>
+<script>(()=>{const m=document.querySelector(".pg-main");document.querySelectorAll(".pg-thumb").forEach(b=>b.addEventListener("click",()=>{if(!m)return;m.src=b.dataset.src;m.style.opacity="0";requestAnimationFrame(()=>{m.style.opacity="1";});document.querySelectorAll(".pg-thumb").forEach(x=>x.classList.toggle("on",x===b));}));})();</script>
 <p>SST404 Taj Mahal is a porcelain slab from the Tempest Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 12 mm with a matt finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.</p>
 <h2>Where it is used</h2>
 <p><a href="/gen-stone-preview/applications/kitchen-benchtops/">Kitchen benchtops</a> · <a href="/gen-stone-preview/applications/bathroom-vanity-tops/">Vanity tops</a> · <a href="/gen-stone-preview/applications/splashbacks/">Splashbacks</a> · <a href="/gen-stone-preview/applications/feature-walls/">Feature walls</a>. Read the <a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain guide</a>.</p>
