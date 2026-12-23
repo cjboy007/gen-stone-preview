@@ -212,8 +212,16 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       padding: 15px 24px;
-      border: 1px solid transparent;
+      border: 1px solid var(--bronze-light);
+      background: var(--bronze);
+      color: var(--ink);
+      font-weight: 600;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--bronze-hover);
+      border-color: var(--bronze-hover);
     }
 
     .btn-primary {
@@ -535,18 +543,18 @@
 
     .col-link:hover .col-name,
     .col-link:focus-visible .col-name {
-      color: var(--bronze-light);
+      color: var(--accent-orange, #ea551d);
     }
 
     .col-link:hover .col-swatch,
     .col-link:focus-visible .col-swatch {
-      border-color: var(--bronze-light);
+      border-color: var(--accent-orange, #ea551d);
     }
 
     .col-arrow {
       display: inline-block;
       margin-left: 6px;
-      color: var(--bronze-light);
+      color: var(--accent-orange, #ea551d);
       opacity: 0;
       transform: translateX(-4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1246,6 +1254,12 @@ li{color:var(--ink)}
 .cookie-bar .cookie-actions{margin-left:auto;display:flex;gap:8px;flex:0 0 auto}
 .cookie-bar .btn{padding:8px 14px;font-size:.68rem}
 @media(max-width:860px){.cookie-bar{bottom:74px;left:10px;right:10px}}
+
+.visit-cta{display:flex;justify-content:space-between;align-items:center;gap:28px;border:1px solid var(--rule);background:var(--bg-elev);padding:26px 28px;margin:30px 0 10px}
+.visit-cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.15;margin:6px 0 10px}
+.visit-cta p{margin:0;color:var(--ink-muted);font-size:.95rem;line-height:1.55}
+.visit-cta .btn{flex:0 0 auto;white-space:nowrap}
+@media(max-width:720px){.visit-cta{flex-direction:column;align-items:flex-start;gap:18px}.visit-cta .btn{width:100%}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "CollectionPage", "name": "Exotic Collection", "description": "Includes Amazonite, Season Pink, Himalayan Onyx.", "url": "https://cjboy007.github.io/gen-stone-preview/collections/exotic/"}, {"@type": "ItemList", "numberOfItems": 3, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GS601 Amazonite", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs601/"}, {"@type": "ListItem", "position": 2, "name": "GS602 Season Pink", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs602/"}, {"@type": "ListItem", "position": 3, "name": "GS603 Himalayan Onyx", "url": "https://cjboy007.github.io/gen-stone-preview/products/gs603/"}]}]}</script>
 </head><body>
@@ -1256,7 +1270,39 @@ li{color:var(--ink)}
 <nav class="primary-nav" aria-label="Primary"><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/visualiser/">3D Visualiser</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Materials</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/contact/">Contact</a></nav>
 </div>
 </header>
-<main class="page"><div class="wrap"><div class="crumb"><a href="/gen-stone-preview/">Home</a> › <a href="/gen-stone-preview/collections/">Collections</a> › Exotic</div><h1>Exotic Collection</h1><p class="lede">3 Zero silica slab designs in 3200 × 1600 mm format.</p><p>Includes Amazonite, Season Pink, Himalayan Onyx.</p><p><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">About zero silica slabs</a> · <a href="/gen-stone-preview/samples/">Request a free sample</a></p><div class="grid"><div class="card" data-m="Zero Silica" data-c="Exotic" data-f="Polished" data-k="gs601 amazonite"><a href="/gen-stone-preview/products/gs601/"><img src="/gen-stone-preview/assets/img/464e5e06-q1-gs603-amazonite.jpg" alt="GS601 Amazonite Zero Silica slab"><div class="body"><h3>GS601 Amazonite</h3><div class="meta">GS601 · 3200 × 1600 × 20 mm</div></div></a></div><div class="card" data-m="Zero Silica" data-c="Exotic" data-f="Polished" data-k="gs602 season pink"><a href="/gen-stone-preview/products/gs602/"><img src="/gen-stone-preview/assets/img/9dd6b8a6-d6981-gs602-season-pink.jpg" alt="GS602 Season Pink Zero Silica slab"><div class="body"><h3>GS602 Season Pink</h3><div class="meta">GS602 · 3200 × 1600 × 20 mm</div></div></a></div><div class="card" data-m="Zero Silica" data-c="Exotic" data-f="Polished" data-k="gs603 himalayan onyx"><a href="/gen-stone-preview/products/gs603/"><img src="/gen-stone-preview/assets/img/4fa2385a-g576-gs603-himalayan-onyx.jpg" alt="GS603 Himalayan Onyx Zero Silica slab"><div class="body"><h3>GS603 Himalayan Onyx</h3><div class="meta">GS603 · 3200 × 1600 × 20 mm</div></div></a></div></div></div></main>
+<main class="page"><div class="wrap"><div class="crumb"><a href="/gen-stone-preview/">Home</a> › <a href="/gen-stone-preview/collections/">Collections</a> › Exotic</div><h1>Exotic Collection</h1><p class="lede">3 Zero silica slab designs in 3200 × 1600 mm format.</p><p>Includes Amazonite, Season Pink, Himalayan Onyx.</p><p><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">About zero silica slabs</a> · <a href="/gen-stone-preview/samples/">Request a free sample</a></p><div class="grid"><div class="card" data-m="Zero Silica" data-c="Exotic" data-f="Polished" data-k="gs601 amazonite"><a href="/gen-stone-preview/products/gs601/"><img src="/gen-stone-preview/assets/img/464e5e06-q1-gs603-amazonite.jpg" alt="GS601 Amazonite Zero Silica slab"><div class="body"><h3>GS601 Amazonite</h3><div class="meta">GS601 · 3200 × 1600 × 20 mm</div></div></a></div><div class="card" data-m="Zero Silica" data-c="Exotic" data-f="Polished" data-k="gs602 season pink"><a href="/gen-stone-preview/products/gs602/"><img src="/gen-stone-preview/assets/img/9dd6b8a6-d6981-gs602-season-pink.jpg" alt="GS602 Season Pink Zero Silica slab"><div class="body"><h3>GS602 Season Pink</h3><div class="meta">GS602 · 3200 × 1600 × 20 mm</div></div></a></div><div class="card" data-m="Zero Silica" data-c="Exotic" data-f="Polished" data-k="gs603 himalayan onyx"><a href="/gen-stone-preview/products/gs603/"><img src="/gen-stone-preview/assets/img/4fa2385a-g576-gs603-himalayan-onyx.jpg" alt="GS603 Himalayan Onyx Zero Silica slab"><div class="body"><h3>GS603 Himalayan Onyx</h3><div class="meta">GS603 · 3200 × 1600 × 20 mm</div></div></a></div></div></div></main><dialog id="visit-dialog" class="sample-dialog" aria-labelledby="visit-dialog-title">
+<div class="sd-grid">
+<aside class="sd-rail">
+<img class="sd-thumb" src="/gen-stone-preview/assets/img/news-derrimut-showroom.jpg" alt="Slab displays inside the Gen Stone Derrimut showroom" loading="lazy">
+<div class="sd-rail-body">
+<p class="sd-sku">Melbourne showrooms</p>
+<h2 id="visit-dialog-title" class="sd-name">See slabs in person</h2>
+<dl class="sd-spec">
+<div><dt>Sites</dt><dd>2 &middot; Cranbourne West &amp; Derrimut</dd></div>
+<div><dt>Hours</dt><dd>Mon&ndash;Sat, 9am&ndash;5pm</dd></div>
+<div><dt>Trade desk</dt><dd>(03) 9701 0984</dd></div>
+<div><dt>Samples</dt><dd>Pick up at either showroom</dd></div>
+</dl>
+</div>
+</aside>
+<div class="sd-main">
+<div class="sd-top"><p class="sd-eyebrow">Showroom visit</p><button type="button" class="sd-close sample-close" aria-label="Close"><span class="sd-x">&times;</span><span class="sd-esc">Esc</span></button></div>
+<p class="sd-lead">Tell us which showroom, when you plan to come and which slabs you want to see.</p>
+<div class="sd-rows">
+<a class="sd-row is-primary" href="tel:+61397010984"><span class="sd-k">Call</span><span class="sd-v">(03) 9701 0984<span class="sd-sub">Trade desk &middot; check slabs are on display</span></span><span class="sd-arrow">&rarr;</span></a>
+<div class="sd-row"><span class="sd-k">Email</span><a class="sd-v" href="mailto:enquiries@genstone.com.au?subject=Showroom%20visit%20request&body=Hello%20Gen%20Stone%2C%0A%0AI%20would%20like%20to%20visit%20a%20showroom.%0A%0AShowroom%20%28Cranbourne%20West%20/%20Derrimut%29%3A%0ADate%20and%20time%3A%0ASlabs%20I%20want%20to%20see%3A%0AName%3A%0ACompany%3A%0APhone%3A%0A">enquiries@genstone.com.au<span class="sd-sub">Pre-filled with your showroom and time</span></a><button type="button" class="sd-copy" data-copy="enquiries@genstone.com.au">Copy</button></div>
+<a class="sd-row" href="/gen-stone-preview/contact/?need=visit"><span class="sd-k">Message</span><span class="sd-v">Send an enquiry<span class="sd-sub">Form pre-filled for a showroom visit</span></span><span class="sd-arrow">&rarr;</span></a>
+</div>
+<div class="sd-foot">
+<div class="sd-foot-head"><span>Melbourne showrooms</span><span>Mon&ndash;Sat, 9am&ndash;5pm</span></div>
+<div class="sd-locs">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=8+Hampden+Rd+Cranbourne+West+VIC+3977" target="_blank" rel="noopener"><span class="sd-loc">Cranbourne West &#8599;</span><span class="sd-addr">8 Hampden Rd, VIC 3977</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=8%2F104+Castro+Way+Derrimut+VIC+3026" target="_blank" rel="noopener"><span class="sd-loc">Derrimut &#8599;</span><span class="sd-addr">8/104 Castro Way, VIC 3026</span></a>
+</div>
+</div>
+</div>
+</div>
+</dialog>
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -1268,5 +1314,28 @@ li{color:var(--ink)}
 <div class="footer-base"><span>Gen Stone (Australia) Pty Ltd</span><span>Zero-Silica Engineered Stone &amp; Porcelain Slabs &middot; Victoria</span></div>
 </div>
 </footer>
-<div class="mobilebar"><a class="call" href="tel:+61397010984">Call</a><a class="samp" href="/gen-stone-preview/samples/">Free sample</a></div>
+<div class="mobilebar"><a class="call" href="tel:+61397010984">Call</a><a class="samp" href="/gen-stone-preview/samples/">Free sample</a></div><script>
+(() => {
+  const wire = (sel, id) => {
+    const d = document.getElementById(id);
+    if (!d) return;
+    const open = () => {
+      if (typeof d.showModal === 'function') { d.showModal(); document.documentElement.style.overflow = 'hidden'; }
+      else d.setAttribute('open', '');
+    };
+    document.querySelectorAll(sel).forEach(b => b.addEventListener('click', open));
+    d.querySelectorAll('.sample-close').forEach(c => c.addEventListener('click', () => d.close()));
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  };
+  wire('[data-sample-open]', 'sample-dialog');
+  wire('[data-visit-open]', 'visit-dialog');
+  document.querySelectorAll('.sd-copy').forEach(btn => btn.addEventListener('click', async (ev) => {
+    ev.preventDefault(); ev.stopPropagation();
+    try { await navigator.clipboard.writeText(btn.getAttribute('data-copy')); } catch (err) {}
+    btn.textContent = 'Copied'; btn.classList.add('is-done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1800);
+  }));
+})();
+</script>
 </body></html>
