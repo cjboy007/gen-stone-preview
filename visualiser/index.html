@@ -111,7 +111,7 @@ body.vis-ready .v-panel{visibility:visible}
 .v-search:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(63,168,125,.28)}
 #materialChips{margin-top:10px}
 .slab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 20px 110px}
-.slab{position:relative;padding:0;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font-family:var(--sans);transition:border-color .18s,transform .18s,box-shadow .18s,background .18s}
+.slab{position:relative;padding:0;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:center;color:var(--ink);font-family:var(--sans);transition:border-color .18s,transform .18s,box-shadow .18s,background .18s}
 .slab:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5);background:var(--surface-h)}
 .slab img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .25s;background:#111}
 .slab:hover img{transform:scale(1.05);filter:brightness(1.08)}
@@ -129,6 +129,10 @@ body.vis-ready .v-panel{visibility:visible}
 .v-share textarea{width:100%;min-height:76px;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;color:var(--ink);font:400 12px/1.4 var(--mono);padding:10px}
 .v-cta{display:flex;align-items:center;justify-content:center;min-height:46px;margin:6px 20px 18px;border-radius:6px;background:var(--bronze);color:var(--ink);font:700 14px/1 var(--sans);position:sticky;bottom:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .v-cta:hover{background:#ea551d;color:#0d0d0c}
+.v-mini{display:none;position:fixed;right:12px;top:12px;z-index:45;width:136px;padding:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#0d0d0c;box-shadow:0 12px 28px rgba(0,0,0,.55);cursor:pointer;font-family:var(--sans)}
+.v-mini canvas{display:block;width:100%;height:92px;background:#111}
+.v-mini span{display:block;padding:6px 6px;font:500 10px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+@media(max-width:960px){.v-mini.is-on{display:block}}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--bronze-hover, #1b6b4d);color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.04em;padding:11px 18px;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 :is(.btn,.chip,.v-search,.slab,.v-cta):focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #46a882}
@@ -247,6 +251,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
     <a class="v-cta" id="sampleLink" href="/gen-stone-preview/samples/">Request a free sample of this slab</a>
   </aside>
 </main>
+<button class="v-mini" id="vMini" type="button" aria-label="Back to 3D preview"><canvas id="glMini" width="272" height="184"></canvas><span>3D preview · tap to view</span></button>
 <div class="toast" id="toast"></div>
 <script type="module">
 import * as THREE from 'three';
@@ -293,7 +298,36 @@ function remapStoneUV(root) {
   });
 }
 
-function renderNow() { if (roomGroup) { renderer.render(scene, camera); window.__visStage = 'done'; } }
+function renderNow() { if (roomGroup) { renderer.render(scene, camera); window.__visStage = 'done'; drawMini(); } }
+let _miniOn = false;
+function drawMini() {
+  if (!_miniOn || !renderer) return;
+  const mc = document.getElementById('glMini'); if (!mc) return;
+  const x = mc.getContext('2d'); if (!x) return;
+  try { x.drawImage(renderer.domElement, 0, 0, mc.width, mc.height); } catch (e) {}
+}
+function initMini() {
+  const stage = document.querySelector('.v-stage');
+  const mini = document.getElementById('vMini');
+  if (!stage || !mini) return;
+  const upd = () => {
+    const mobile = window.matchMedia('(max-width:960px)').matches;
+    const r = stage.getBoundingClientRect();
+    const off = r.bottom < 80;
+    const on = mobile && off && !document.body.classList.contains('embed');
+    _miniOn = on; mini.classList.toggle('is-on', on);
+    if (on) drawMini();
+  };
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  setInterval(upd, 350);
+  mini.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => { if (window.scrollY > 8) window.scrollTo(0, 0); }, 600);
+  });
+  upd();
+}
+initMini();
 const texCache = new Map();
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
