@@ -9,13 +9,16 @@
 <style>
     :root {
       --bg: #0d0d0c;
-      --bg-elev: #141413;
-      --bg-card: #191816;
+      --bg-elev: #161817;
+      --bg-card: #1c1f1d;
       --ink: #f3efe8;
-      --ink-muted: #b9b2a8;
-      --ink-soft: #7b756c;
-      --bronze: #b88e5a;
-      --bronze-light: #d2ae7e;
+      --ink-muted: #c7c3ba;
+      --ink-soft: #949087;
+      --bronze: #01623F;          /* logo deep green: fills, solid buttons, borders */
+      --bronze-light: #58c48a;    /* readable green on dark: links, eyebrows, hover */
+      --bronze-hover: #1b6b4d;    /* hover fill for solid green buttons */
+      --accent-orange: #ea551d;   /* logo orange: small markers, ticks only */
+      --accent-orange-ink: #f07444;
       --rule: rgba(243, 239, 232, 0.14);
       --rule-strong: rgba(243, 239, 232, 0.28);
       --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -79,7 +82,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--bronze-light);
       margin: 0 0 14px;
       display: inline-flex;
       align-items: center;
@@ -158,16 +161,16 @@
       padding: 10px 16px;
       border: 1px solid var(--bronze);
       background: var(--bronze);
-      color: var(--bg);
+      color: var(--ink);
       font-weight: 600;
       transition: background 0.2s ease, color 0.2s ease;
       white-space: nowrap;
     }
 
     .nav-cta:hover {
-      background: var(--bronze-light);
-      border-color: var(--bronze-light);
-      color: var(--bg);
+      background: var(--bronze-hover);
+      border-color: var(--bronze-hover);
+      color: var(--ink);
     }
 
     .primary-nav {
@@ -215,14 +218,14 @@
 
     .btn-primary {
       background: var(--bronze);
-      color: var(--bg);
-      border-color: var(--bronze);
+      color: var(--ink);
+      border-color: var(--bronze-light);
       font-weight: 600;
     }
 
     .btn-primary:hover {
-      background: var(--bronze-light);
-      border-color: var(--bronze-light);
+      background: var(--bronze-hover);
+      border-color: var(--bronze-hover);
     }
 
     .btn-ghost {
@@ -232,7 +235,7 @@
     }
 
     .btn-ghost:hover {
-      border-color: var(--bronze);
+      border-color: var(--bronze-light);
       color: var(--bronze-light);
     }
 
@@ -356,7 +359,7 @@
     }
 
     .fact-num span {
-      color: var(--bronze);
+      color: var(--bronze-light);
     }
 
     .fact-label {
@@ -537,7 +540,7 @@
 
     .col-link:hover .col-swatch,
     .col-link:focus-visible .col-swatch {
-      border-color: var(--bronze);
+      border-color: var(--bronze-light);
     }
 
     .col-arrow {
@@ -627,7 +630,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--bronze-light);
     }
 
     .spec-val {
@@ -686,7 +689,7 @@
       content: "+";
       font-family: var(--mono);
       font-size: 1.2rem;
-      color: var(--bronze);
+      color: var(--bronze-light);
       flex-shrink: 0;
       transition: transform 0.2s ease;
     }
@@ -849,7 +852,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--bronze-light);
     }
 
     .warehouse-card h3 {
@@ -935,7 +938,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--bronze-light);
       margin: 0 0 12px;
       font-weight: 400;
     }
@@ -1138,7 +1141,7 @@ li{color:var(--ink)}
   .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--bg-elev);border-top:1px solid var(--rule);padding:8px;gap:8px;z-index:50}
   .mobilebar a{flex:1;text-align:center;padding:11px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
   .mobilebar .call{border:1px solid var(--bronze);color:var(--bronze-light)}
-  .mobilebar .samp{background:var(--bronze);color:var(--bg)}
+  .mobilebar .samp{background:var(--bronze);color:var(--ink)}
   body{padding-bottom:62px}
 }
 
@@ -1167,7 +1170,7 @@ li{color:var(--ink)}
 .sd-rail{background:#111110;border-right:1px solid #262523;display:flex;flex-direction:column;min-width:0}
 .sd-thumb{width:100%;height:224px;object-fit:cover;display:block;border-bottom:1px solid #262523}
 .sd-rail-body{padding:20px 24px 24px}
-.sd-sku{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin:0 0 6px}
+.sd-sku{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color: var(--bronze-light);margin:0 0 6px}
 .sd-name{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 18px}
 .sd-spec{margin:0}
 .sd-spec div{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:baseline;border-top:1px solid #22211f;padding:8px 0}
@@ -1184,27 +1187,27 @@ li{color:var(--ink)}
 .sd-rows{display:block}
 .sd-row{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:16px;padding:18px 28px;border-top:1px solid #262523;text-decoration:none;color:var(--ink);transition:background-color .16s ease,color .16s ease}
 .sd-row:last-child{border-bottom:1px solid #262523}
-.sd-row.is-primary{background:#1a1917;box-shadow:inset 2px 0 0 var(--bronze)}
+.sd-row.is-primary{background:#171b19;box-shadow:inset 2px 0 0 var(--accent-orange)}
 .sd-row.is-primary:hover{background:#201e1b}
 .sd-row:hover{background:#1a1917}
-.sd-row:hover .sd-k{color:var(--bronze)}
+.sd-row:hover .sd-k{color: var(--bronze-light)}
 .sd-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
-.sd-row.is-primary .sd-k{color:var(--bronze)}
+.sd-row.is-primary .sd-k{color: var(--bronze-light)}
 .sd-v{display:block;font-size:15px;line-height:1.3;color:var(--ink);text-decoration:none}
 .sd-sub{display:block;font-size:12px;line-height:1.4;color:#8f8a82;margin-top:3px}
 .sd-arrow{font-size:14px;color:var(--ink-soft);transition:transform .16s ease,color .16s ease}
-.sd-row:hover .sd-arrow{color:var(--bronze);transform:translateX(3px)}
+.sd-row:hover .sd-arrow{color: var(--bronze-light);transform:translateX(3px)}
 .sd-copy{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1px solid #302e2a;background:none;color:#9a958d;cursor:pointer}
-.sd-copy:hover{border-color:var(--bronze);color:var(--ink)}
-.sd-copy.is-done{border-color:var(--bronze);color:var(--bronze)}
+.sd-copy:hover{border-color: var(--bronze-light);color:var(--ink)}
+.sd-copy.is-done{border-color: var(--bronze-light);color: var(--bronze-light)}
 .sd-foot{padding:18px 28px 24px;background:#111110;border-top:1px solid #262523}
 .sd-foot-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .sd-foot-head span:first-child{color:var(--ink-muted)}
-.sd-foot-head span:last-child{color:var(--bronze)}
+.sd-foot-head span:last-child{color: var(--bronze-light)}
 .sd-locs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .sd-locs a{display:block;text-decoration:none}
 .sd-loc{display:block;font-size:13px;color:#e8e4dd}
-.sd-locs a:hover .sd-loc{color:var(--bronze)}
+.sd-locs a:hover .sd-loc{color: var(--bronze-light)}
 .sd-addr{display:block;font-size:12px;color:#8f8a82;margin-top:2px}
 .sample-dialog :focus-visible{outline:1px solid var(--bronze);outline-offset:-1px}
 @media(max-width:680px){
@@ -1274,7 +1277,6 @@ li{color:var(--ink)}
 <p class="sd-lead">Trade samples available for showroom pick-up or Melbourne delivery.</p>
 <div class="sd-rows">
 <a class="sd-row is-primary" href="tel:+61397010984"><span class="sd-k">Call</span><span class="sd-v">(03) 9701 0984<span class="sd-sub">Trade desk &middot; same-day sample check</span></span><span class="sd-arrow">&rarr;</span></a>
-
 <div class="sd-row"><span class="sd-k">Email</span><a class="sd-v" href="mailto:enquiries@genstone.com.au?subject=Sample%20request%3A%20SSCL102%20Jura%20Grey&body=Hello%20Gen%20Stone%2C%20I%20would%20like%20a%20free%20sample%20of%20SSCL102%20Jura%20Grey%20%28Porcelain%2C%20Classic%20Collection%2C%203200%20%C3%97%201600%20%C3%97%2012%20mm%2C%20Matt%20finish%29.%0A%0AName%3A%0ACompany%3A%0APostcode%3A%0AQuantity%3A%0APreferred%20showroom%3A%20Cranbourne%20West%20/%20Derrimut%0A">enquiries@genstone.com.au<span class="sd-sub">Pre-filled with SSCL102 Jura Grey</span></a><button type="button" class="sd-copy" data-copy="enquiries@genstone.com.au">Copy</button></div>
 <a class="sd-row" href="/gen-stone-preview/contact/?product=SSCL102"><span class="sd-k">Message</span><span class="sd-v">Send an enquiry<span class="sd-sub">Online form, slab pre-selected</span></span><span class="sd-arrow">&rarr;</span></a>
 </div>
