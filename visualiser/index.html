@@ -71,7 +71,7 @@ a{color:var(--bronze-t);text-decoration:none}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .chips .chip:last-child:nth-child(odd){grid-column:span 2}
 .chip{min-height:40px;padding:8px 12px;border-radius:6px;text-align:left;background:var(--surface);border:1px solid var(--line-2);font:500 13px/1.25 var(--sans);color:var(--ink-2);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.chip:hover{background:var(--surface-h);border-color:var(--line-3);color:var(--ink)}
+.chip:hover{background:var(--surface-h);border-color:var(--orange);color:var(--ink)}
 .chip.on{background:var(--tint);border-color:var(--bronze);color:var(--ink);font-weight:600}
 
 /* segmented */
@@ -90,7 +90,7 @@ a{color:var(--bronze-t);text-decoration:none}
 #materialChips{margin-top:10px}
 .slab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 20px 110px}
 .slab{position:relative;padding:0;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font-family:var(--sans);transition:border-color .18s,transform .18s,box-shadow .18s,background .18s}
-.slab:hover{border-color:var(--bronze);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5);background:var(--surface-h)}
+.slab:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 26px rgba(234,85,29,.28);background:var(--surface-h)}
 .slab img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .25s;background:#111}
 .slab:hover img{transform:scale(1.05);filter:brightness(1.08)}
 .slab-body{padding:9px 10px 10px}
@@ -99,7 +99,7 @@ a{color:var(--bronze-t);text-decoration:none}
 .slab.on{border-color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze)}
 .slab.on::after{content:"✓";position:absolute;right:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#0d0d0c;font:700 11px/18px var(--sans);text-align:center}
 .slab.on .slab-name{color:var(--ink)}
-.slab:hover .slab-code{color:var(--ink)}
+.slab:hover .slab-code{color:var(--orange)}
 
 /* notes, share, cta */
 .v-note{font:400 13px/1.45 var(--sans);color:var(--ink-3);margin:0;padding:12px 20px 4px}
@@ -553,6 +553,26 @@ function renderFinishChips() {
   $('#finishChips').innerHTML = FINISHES.map((f) => '<button class="chip' + (f === state.finish ? ' on' : '') + '" data-v="' + f + '" type="button">' + f + '</button>').join('');
   document.querySelectorAll('#finishChips .chip').forEach((b) => b.onclick = () => { state.finish = b.dataset.v; rebuild(); });
 }
+let previewCode = null;
+async function previewSlab(code) {
+  if (!stoneMat || code === state.slab.code) return;
+  const s = state.slabs.find((x) => x.code === code); if (!s) return;
+  previewCode = code;
+  const tex = await loadTex(s.img).catch(() => null);
+  if (!tex || previewCode !== code || !stoneMat) return;
+  stoneMat.map = tex; stoneMat.needsUpdate = true;
+  $('#sceneEyebrow').textContent = 'Gen Stone · 3D visualiser · ' + s.code;
+  $('#sceneSub').textContent = s.code + ' ' + s.name + ' · ' + state.finish + ' · ' + s.material;
+  needsRender = true;
+}
+async function endPreview() {
+  if (!previewCode) return;
+  previewCode = null;
+  const tex = await loadTex(state.slab.img).catch(() => null);
+  if (previewCode || !tex || !stoneMat) return;
+  stoneMat.map = tex; stoneMat.needsUpdate = true;
+  updateLabels(currentCfg()); needsRender = true;
+}
 let matFilter = '';
 function renderSlabGrid() {
   const q = ($('#slabSearch').value || '').toLowerCase().trim();
@@ -560,9 +580,16 @@ function renderSlabGrid() {
   $('#slabGrid').innerHTML = list.map((s) => '<button class="slab' + (s.code === state.slab.code ? ' on' : '') + '" data-v="' + s.code + '" type="button" title="' + s.code + ' ' + s.name + '" aria-selected="' + (s.code === state.slab.code) + '"><img src="' + (s.thumb || s.img) + '" alt="' + s.code + ' ' + s.name + '" loading="lazy" decoding="async"><span class="slab-body"><span class="slab-code">' + s.code + '</span><span class="slab-name">' + s.name + '</span></span></button>').join('');
   const _c = $('#slabCount'); if (_c) _c.textContent = list.length + ' of ' + state.slabs.length;
   const _sel = document.querySelector('#slabGrid .slab.on'); if (_sel && _sel.scrollIntoView) _sel.scrollIntoView({ block: 'nearest' });
-  document.querySelectorAll('#slabGrid .slab').forEach((b) => b.onclick = () => {
-    const s = state.slabs.find((x) => x.code === b.dataset.v); if (!s) return;
-    state.slab = s; state.finish = FINISHES.includes(s.finish) ? s.finish : state.finish; renderSlabGrid(); rebuild();
+  document.querySelectorAll('#slabGrid .slab').forEach((b) => {
+    b.onclick = () => {
+      const s = state.slabs.find((x) => x.code === b.dataset.v); if (!s) return;
+      previewCode = null;
+      state.slab = s; state.finish = FINISHES.includes(s.finish) ? s.finish : state.finish; renderSlabGrid(); rebuild();
+    };
+    b.onmouseenter = () => previewSlab(b.dataset.v);
+    b.onmouseleave = () => endPreview();
+    b.onfocus = () => previewSlab(b.dataset.v);
+    b.onblur = () => endPreview();
   });
 }
 
