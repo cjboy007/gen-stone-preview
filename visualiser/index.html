@@ -7,6 +7,7 @@
 <meta name="description" content="Preview Gen Stone zero-silica and porcelain slabs in room scenes. Screen colours vary, so request a free sample before ordering.">
 <link rel="canonical" href="https://cjboy007.github.io/gen-stone-preview/visualiser/">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="preload" as="image" href="../assets/img/vis/scene-kitchen-poster.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta name="robots" content="index,follow">
 <style>
@@ -33,8 +34,11 @@ a{color:var(--bronze-t);text-decoration:none}
 .v-head nav a:hover{color:var(--orange)}
 
 /* app frame */
+/* panel reveals once chips are rendered, so its height does not shift */
+.v-panel{visibility:hidden}
+body.vis-ready .v-panel{visibility:visible}
 .v-app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100vh - 56px);min-height:640px}
-.v-stage{position:relative;background:#0a0a09;overflow:hidden}
+.v-stage{position:relative;background:#0a0a09 url(../assets/img/vis/scene-kitchen-poster.webp) center/cover no-repeat;overflow:hidden}
 #gl{display:block;width:100%;height:100%;cursor:grab}
 #gl:active{cursor:grabbing}
 
@@ -116,9 +120,9 @@ a{color:var(--bronze-t);text-decoration:none}
 :is(.btn,.chip,.v-search,.slab,.v-cta):focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #46a882}
 
 /* loading overlay */
-.v-loader{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0 24px;text-align:center;background:radial-gradient(120% 120% at 50% 38%,#181a19 0%,#0a0a09 72%);transition:opacity .45s ease;pointer-events:none}
+.v-loader{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0 24px;text-align:center;background:rgba(10,10,9,.58);transition:opacity .45s ease;pointer-events:none}
 .v-loader.is-done{opacity:0;visibility:hidden}
-.v-loader-mark{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line-2);border-radius:50%;font:500 18px/1 var(--serif);letter-spacing:.04em;color:var(--ink)}
+.v-loader-mark{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line-2);border-radius:50%;font:500 18px/1 var(--serif);letter-spacing:.04em;color:var(--ink);background:rgba(13,13,12,.6)}
 .v-loader-title{font:400 clamp(18px,2vw,21px)/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:6px 0 0}
 .v-loader-sub{font:500 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0;max-width:34ch}
 .v-loader-bar{position:relative;display:block;width:min(180px,52vw);height:1px;margin-top:6px;background:var(--line);overflow:hidden}
@@ -256,7 +260,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 function initGL() {
   const canvas = $('#gl');
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -670,6 +674,7 @@ async function boot() {
   state.slab = state.slabs.find((s) => s.code.toLowerCase() === (qSlab || '').toLowerCase()) || state.slabs.find((s) => s.code === 'GS306') || state.slabs[0];
   if (qFinish && FINISHES.includes(qFinish)) state.finish = qFinish; else state.finish = FINISHES.includes(state.slab.finish) ? state.slab.finish : 'Polished';
   renderSceneChips(); renderVariantChips(); renderSlabGrid(); renderFinishChips();
+  document.body.classList.add('vis-ready');
   await loadAssets();
   await rebuild();
 }
