@@ -24,7 +24,7 @@ a{color:var(--bronze-t);text-decoration:none}
 /* header */
 .v-head{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:56px;padding:8px 22px;border-bottom:1px solid var(--line);background:var(--bg)}
 .v-brand{display:flex;flex-direction:column;line-height:1.1;color:var(--ink)}
-.v-brand b{font-family:var(--serif);font-weight:400;letter-spacing:.06em;font-size:18px}
+.v-logo{height:26px;width:auto;display:block}
 .v-brand span{font:500 11px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
 .v-head nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 .v-head nav a{font:500 12px/1.2 var(--sans);letter-spacing:.06em;color:var(--ink-2);padding:6px 0}
@@ -139,9 +139,9 @@ body.embed .v-badge{max-width:min(360px,70%)}
 </head>
 <body>
 <header class="v-head">
-  <a class="v-brand" href="/gen-stone-preview/gen-stone-preview/"><b>Gen Stone</b><span>Slab visualiser</span></a>
+  <a class="v-brand" href="/gen-stone-preview/"><img class="v-logo" src="../assets/img/logo-genstone-light.png" alt="Gen Stone"><span>Slab visualiser</span></a>
   <nav aria-label="Primary">
-    <a href="/gen-stone-preview/gen-stone-preview/">Home</a><a href="/gen-stone-preview/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/gen-stone-preview/samples/">Free Samples</a><a href="/gen-stone-preview/gen-stone-preview/contact/">Contact</a>
+    <a href="/gen-stone-preview/">Home</a><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/samples/">Free Samples</a><a href="/gen-stone-preview/contact/">Contact</a>
   </nav>
 </header>
 <main class="v-app">
@@ -153,7 +153,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
       <p id="sceneSub"></p>
     </div>
     <div class="v-actions">
-      <a class="btn btn-primary" id="sampleBtn" href="/gen-stone-preview/gen-stone-preview/samples/">Order a free sample</a>
+      <a class="btn btn-primary" id="sampleBtn" href="/gen-stone-preview/samples/">Order a free sample</a>
       <button class="btn btn-secondary" id="btnShot" type="button">Save image</button>
       <button class="btn btn-secondary" id="btnShare" type="button">Share link</button>
       <button class="btn btn-ghost" id="btnEmbed" type="button">Embed</button>
@@ -182,7 +182,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
     <div class="slab-grid" id="slabGrid"></div>
     <p class="v-note" id="slabNote">The Gen Stone 3D visualiser renders 77 slab designs in browser room scenes to support early layout reviews with clients. It is not a colour-accurate specification tool or a replacement for physical slab checks. Screen colours vary, so confirm the finish and order a free sample from Cranbourne West or Derrimut.</p>
     <div class="v-share" id="shareBox"><textarea id="shareText" readonly></textarea></div>
-    <a class="v-cta" id="sampleLink" href="/gen-stone-preview/gen-stone-preview/samples/">Request a free sample of this slab</a>
+    <a class="v-cta" id="sampleLink" href="/gen-stone-preview/samples/">Request a free sample of this slab</a>
   </aside>
 </main>
 <div class="toast" id="toast"></div>

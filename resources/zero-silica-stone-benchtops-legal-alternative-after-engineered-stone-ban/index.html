@@ -127,6 +127,12 @@
       line-height: 1.1;
     }
 
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
     .brand-name {
       font-family: var(--serif);
       font-size: 1.25rem;
@@ -503,12 +509,54 @@
     }
 
     .collection-list li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .col-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--rule);
+      padding: 10px 2px;
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .col-link:hover,
+    .col-link:focus-visible {
+      background: rgba(243, 239, 232, 0.045);
+      padding-left: 10px;
+      outline: none;
+    }
+
+    .col-link:hover .col-name,
+    .col-link:focus-visible .col-name {
+      color: var(--bronze-light);
+    }
+
+    .col-link:hover .col-swatch,
+    .col-link:focus-visible .col-swatch {
+      border-color: var(--bronze);
+    }
+
+    .col-arrow {
+      display: inline-block;
+      margin-left: 6px;
+      color: var(--bronze-light);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .col-link:hover .col-arrow,
+    .col-link:focus-visible .col-arrow {
+      opacity: 1;
+      transform: none;
+    }
+
+    .plate-main img {
+      transition: opacity 0.25s ease;
     }
 
     .col-item-main {
@@ -854,10 +902,13 @@
     }
 
     .contact-direct a {
-      font-family: var(--mono);
-      font-size: 0.88rem;
+      font-family: var(--sans);
+      font-size: 1rem;
       color: var(--ink);
       word-break: break-word;
+      text-decoration: underline;
+      text-decoration-color: rgba(243, 239, 232, 0.28);
+      text-underline-offset: 4px;
     }
 
     .contact-direct a:hover {
@@ -1054,7 +1105,7 @@ p{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:22px;margin:18px 0}
 .card{background:var(--bg-card);border:1px solid var(--rule);overflow:hidden}
 .card a{display:block}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card img{width:100%;aspect-ratio:2/1;object-fit:contain;background:var(--bg-elev)}
 .card .body{padding:14px 16px 16px}
 .card h3{font-family:var(--serif);font-size:1.02rem;margin:0 0 4px}
 .card .meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
@@ -1095,12 +1146,101 @@ li{color:var(--ink)}
     .warehouse-serv{font-size:.84rem;color:var(--ink-muted);margin:0}
     .warehouse-dir{align-self:flex-start;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-light);border-bottom:1px solid var(--bronze);padding-bottom:2px}
     .warehouse-dir:hover{color:var(--ink)}
+
+/* product page: slab image matches spec table height; scene gallery below */
+.split.product-split{align-items:stretch}
+.product-split .slab-figure{position:relative;background:transparent;border:0;overflow:hidden;min-height:0}
+.product-split .slab-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;border-radius:0;display:block}
+.product-actions{margin:18px 0 4px}
+.product-gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+@media(max-width:860px){
+  .product-split .slab-figure img{max-height:340px}
+  .product-gallery{grid-template-columns:1fr}
+}
+.product-split table{margin:0}
+
+/* sample request dialog */
+.sample-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #2e2c29;border-radius:0;background:#141413;color:var(--ink);width:min(760px,calc(100vw - 32px));max-height:min(640px,90dvh);overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.65);animation:sdIn .18s cubic-bezier(.22,1,.36,1)}
+.sample-dialog::backdrop{background:rgba(13,13,12,.82);backdrop-filter:blur(6px)}
+@keyframes sdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sd-grid{display:grid;grid-template-columns:248px 1fr;min-height:0}
+.sd-rail{background:#111110;border-right:1px solid #262523;display:flex;flex-direction:column;min-width:0}
+.sd-thumb{width:100%;height:224px;object-fit:cover;display:block;border-bottom:1px solid #262523}
+.sd-rail-body{padding:20px 24px 24px}
+.sd-sku{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin:0 0 6px}
+.sd-name{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 18px}
+.sd-spec{margin:0}
+.sd-spec div{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:baseline;border-top:1px solid #22211f;padding:8px 0}
+.sd-spec dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:400}
+.sd-spec dd{margin:0;font-size:12px;line-height:1.4;color:#d7d1c8}
+.sd-main{display:flex;flex-direction:column;min-width:0}
+.sd-top{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 0 0 28px;border-bottom:1px solid #262523}
+.sd-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+.sd-close{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;background:none;border:0;border-left:1px solid #262523;color:var(--ink-muted);cursor:pointer}
+.sd-x{font-size:20px;line-height:1}
+.sd-esc{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.sd-close:hover{color:var(--ink)}
+.sd-lead{margin:0;padding:20px 28px 16px;font-size:13px;line-height:1.5;color:var(--ink-muted)}
+.sd-rows{display:block}
+.sd-row{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:16px;padding:18px 28px;border-top:1px solid #262523;text-decoration:none;color:var(--ink);transition:background-color .16s ease,color .16s ease}
+.sd-row:last-child{border-bottom:1px solid #262523}
+.sd-row.is-primary{background:#1a1917;box-shadow:inset 2px 0 0 var(--bronze)}
+.sd-row.is-primary:hover{background:#201e1b}
+.sd-row:hover{background:#1a1917}
+.sd-row:hover .sd-k{color:var(--bronze)}
+.sd-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.sd-row.is-primary .sd-k{color:var(--bronze)}
+.sd-v{display:block;font-size:15px;line-height:1.3;color:var(--ink);text-decoration:none}
+.sd-sub{display:block;font-size:12px;line-height:1.4;color:#8f8a82;margin-top:3px}
+.sd-arrow{font-size:14px;color:var(--ink-soft);transition:transform .16s ease,color .16s ease}
+.sd-row:hover .sd-arrow{color:var(--bronze);transform:translateX(3px)}
+.sd-copy{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1px solid #302e2a;background:none;color:#9a958d;cursor:pointer}
+.sd-copy:hover{border-color:var(--bronze);color:var(--ink)}
+.sd-copy.is-done{border-color:var(--bronze);color:var(--bronze)}
+.sd-foot{padding:18px 28px 24px;background:#111110;border-top:1px solid #262523}
+.sd-foot-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.sd-foot-head span:first-child{color:var(--ink-muted)}
+.sd-foot-head span:last-child{color:var(--bronze)}
+.sd-locs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sd-locs a{display:block;text-decoration:none}
+.sd-loc{display:block;font-size:13px;color:#e8e4dd}
+.sd-locs a:hover .sd-loc{color:var(--bronze)}
+.sd-addr{display:block;font-size:12px;color:#8f8a82;margin-top:2px}
+.sample-dialog :focus-visible{outline:1px solid var(--bronze);outline-offset:-1px}
+@media(max-width:680px){
+.sample-dialog{width:100%;max-width:100%;max-height:90dvh;margin:auto auto 0;border-left:0;border-right:0;border-bottom:0}
+.sd-grid{grid-template-columns:1fr}
+.sd-rail{flex-direction:row;align-items:center;gap:14px;padding:16px 20px;border-right:0;border-bottom:1px solid #262523}
+.sd-thumb{width:56px;height:56px;flex:0 0 56px;border:0}
+.sd-rail-body{padding:0}
+.sd-sku{margin:0 0 2px}
+.sd-name{font-size:18px;margin:0}
+.sd-spec{display:none}
+.sd-top{padding-left:20px}
+.sd-close{padding:0 12px}
+.sd-close .sd-esc{display:none}
+.sd-lead{padding:16px 20px 14px}
+.sd-row{grid-template-columns:1fr auto;gap:2px 12px;padding:14px 20px}
+.sd-row .sd-k{grid-column:1 / -1}
+.sd-locs{grid-template-columns:1fr}
+}
+@media(max-width:420px){.sd-locs{gap:14px}}
+@media(prefers-reduced-motion:reduce){.sample-dialog{animation:none}}
+
+/* cookie consent bar (only rendered when GA4 is configured) */
+.cookie-bar{position:fixed;left:16px;right:16px;bottom:16px;max-width:600px;margin:0 auto;background:var(--bg-elev);border:1px solid var(--rule-strong);border-radius:8px;padding:16px 18px;z-index:60;box-shadow:0 14px 34px rgba(0,0,0,.55);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cookie-bar[hidden]{display:none}
+.cookie-bar p{margin:0;font-size:.88rem;color:var(--ink-muted);flex:1 1 320px}
+.cookie-bar p a{color:var(--bronze-light)}
+.cookie-bar .cookie-actions{margin-left:auto;display:flex;gap:8px;flex:0 0 auto}
+.cookie-bar .btn{padding:8px 14px;font-size:.68rem}
+@media(max-width:860px){.cookie-bar{bottom:74px;left:10px;right:10px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Zero Silica Stone Benchtops | Legal Alternative After Engineered Stone Ban", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Gen Stone"}, "publisher": {"@type": "Organization", "name": "Gen Stone (Australia) Pty Ltd"}, "mainEntityOfPage": "https://cjboy007.github.io/gen-stone-preview/resources/zero-silica-stone-benchtops-legal-alternative-after-engineered-stone-ban/"}</script>
 </head><body>
 <header class="site-header">
 <div class="wrap header-inner">
-<a class="brand" href="/gen-stone-preview/" aria-label="Gen Stone (Australia) Pty Ltd"><span class="brand-name">Gen Stone</span><span class="brand-sub">Melbourne &middot; Victoria</span></a>
+<a class="brand" href="/gen-stone-preview/" aria-label="Gen Stone (Australia) Pty Ltd"><img class="brand-logo" src="/gen-stone-preview/assets/img/logo-genstone-light.png" alt="Gen Stone" width="538" height="106"><span class="brand-sub">Melbourne &middot; Victoria</span></a>
 <a class="nav-cta" href="/gen-stone-preview/samples/">Request Samples</a>
 <nav class="primary-nav" aria-label="Primary"><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/visualiser/">3D Visualiser</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Materials</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/contact/">Contact</a></nav>
 </div>
@@ -1113,7 +1253,7 @@ li{color:var(--ink)}
 <div class="footer-col"><h4>Melbourne Warehouses</h4><p>Warehouse 1: 8 Hampden Rd, Cranbourne West VIC 3977</p><p>Warehouse 2: 8/104 Castro Way, Derrimut VIC 3026</p></div>
 <div class="footer-col"><h4>Contact &amp; Hours</h4><p><a href="tel:+61397010984">+61 3 9701 0984</a></p><p><a href="mailto:enquiries@genstone.com.au">enquiries@genstone.com.au</a></p><p>Mon&ndash;Sat, 9am&ndash;5pm</p></div>
 </div>
-<div class="footer-links"><a href="/gen-stone-preview/products/">All slabs</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Zero-silica stone</a><a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/samples/">Free samples</a><a href="/gen-stone-preview/resources/">Resources</a><a href="/gen-stone-preview/faq/">FAQ</a><a href="/gen-stone-preview/warranty/">Warranty</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/contact/">Contact</a></div>
+<div class="footer-links"><a href="/gen-stone-preview/products/">All slabs</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Zero-silica stone</a><a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/samples/">Free samples</a><a href="/gen-stone-preview/resources/">Resources</a><a href="/gen-stone-preview/faq/">FAQ</a><a href="/gen-stone-preview/warranty/">Warranty</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/contact/">Contact</a><a href="/gen-stone-preview/privacy/">Privacy</a></div>
 <div class="footer-base"><span>Gen Stone (Australia) Pty Ltd</span><span>Zero-Silica Engineered Stone &amp; Porcelain Slabs &middot; Victoria</span></div>
 </div>
 </footer>
