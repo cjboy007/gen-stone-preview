@@ -207,7 +207,10 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
       const vs = helpers.furn('vase', 0.78, 0.8, -2.42, 0.3, 0.34); if (vs) group.add(vs);
     }
     pottedPlant(-0.86, -2.42, 0.4, 0.45, 0.795);
-    if (helpers.furn) { const wb = helpers.furn('wine', 0.05, 0.781, -0.15, 0.4, 0.3); if (wb) group.add(wb); }
+    if (helpers.furn) {
+      const wb = helpers.furn('wine', 0.05, 0.781, -0.15, 0.4, 0.3); if (wb) group.add(wb);
+      const bw2 = helpers.furn('bowl', -0.55, 0.781, 0.18, 0.2, 0.1); if (bw2) group.add(bw2);
+    }
   }
 
   function bathroom() {
@@ -237,23 +240,34 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.05, 0.1, 0.05, metalMat, -2.03, 1.1, -2.55);
     addBox(0.05, 0.1, 0.05, metalMat, -1.37, 1.1, -2.55);
     addBox(0.34, 0.5, 0.06, linenMat, -1.75, 0.9, -2.53);
-    if (helpers.furn) { const cp = helpers.furn('cpot', -0.78, 0.891, -2.44, 0.2, 0.15); if (cp) group.add(cp); }
+    if (helpers.furn) {
+      const cp = helpers.furn('cpot', -0.78, 0.891, -2.44, 0.2, 0.15); if (cp) group.add(cp);
+      const cvs = helpers.furn('cvase', 0.78, 0.891, -2.46, 0.2, 0.19); if (cvs) group.add(cvs);
+    }
   }
 
   function living() {
     addBox(3.4, 0.012, 2.4, new THREE.MeshStandardMaterial({ color: 0x7a6f63, roughness: 0.98 }), 0, 0.008, 0.2);
     addBox(3.2, 1.75, 0.05, stoneMat, 0, 1.55, -2.84);
-    const sofa = new THREE.Group();
-    sofa.add(rbox(2.35, 0.26, 0.95, 0.05, upholsteryMat, 0, 0.3, 0));
-    for (const x of [-0.78, 0, 0.78]) {
-      sofa.add(rbox(0.74, 0.18, 0.9, 0.06, upholsteryMat, x, 0.5, 0.02));
-      sofa.add(rbox(0.72, 0.44, 0.2, 0.06, upholsteryMat, x, 0.72, 0.34));
+    let usedArm = false;
+    if (helpers.furn) {
+      const a1 = helpers.furn('armchair', -0.6, 0, 0.86, Math.PI, 0.76);
+      const a2 = helpers.furn('armchair', 0.6, 0, 0.86, Math.PI, 0.76);
+      if (a1 && a2) { group.add(a1); group.add(a2); usedArm = true; }
     }
-    for (const x of [-1.2, 1.2]) sofa.add(rbox(0.2, 0.5, 0.95, 0.06, upholsteryMat, x, 0.52, 0));
-    sofa.add(rbox(0.42, 0.32, 0.12, 0.05, linenMat, -0.78, 0.68, 0.12));
-    sofa.add(rbox(0.42, 0.32, 0.12, 0.05, new THREE.MeshStandardMaterial({ color: 0x5c5850, roughness: 0.95 }), 0.78, 0.68, 0.12));
-    for (const lx of [-1.05, 1.05]) for (const lz of [-0.38, 0.38]) sofa.add(helpers.cyl(0.025, 0.02, 0.14, darkMat, lx, -0.02, lz));
-    sofa.position.set(0, 0, 0.78); group.add(sofa);
+    if (!usedArm) {
+      const sofa = new THREE.Group();
+      sofa.add(rbox(2.35, 0.26, 0.95, 0.05, upholsteryMat, 0, 0.3, 0));
+      for (const x of [-0.78, 0, 0.78]) {
+        sofa.add(rbox(0.74, 0.18, 0.9, 0.06, upholsteryMat, x, 0.5, 0.02));
+        sofa.add(rbox(0.72, 0.44, 0.2, 0.06, upholsteryMat, x, 0.72, 0.34));
+      }
+      for (const x of [-1.2, 1.2]) sofa.add(rbox(0.2, 0.5, 0.95, 0.06, upholsteryMat, x, 0.52, 0));
+      sofa.add(rbox(0.42, 0.32, 0.12, 0.05, linenMat, -0.78, 0.68, 0.12));
+      sofa.add(rbox(0.42, 0.32, 0.12, 0.05, new THREE.MeshStandardMaterial({ color: 0x5c5850, roughness: 0.95 }), 0.78, 0.68, 0.12));
+      for (const lx of [-1.05, 1.05]) for (const lz of [-0.38, 0.38]) sofa.add(helpers.cyl(0.025, 0.02, 0.14, darkMat, lx, -0.02, lz));
+      sofa.position.set(0, 0, 0.78); group.add(sofa);
+    }
     addBox(1.25, 0.05, 0.72, stoneMat, 0, 0.38, -0.55);
     addBox(0.9, 0.34, 0.5, cabinetMat, 0, 0.19, -0.55);
     addBox(1.7, 0.38, 0.42, cabinetMat, 0, 0.22, -2.48);

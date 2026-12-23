@@ -417,7 +417,8 @@ const MODELDEF = {
   kettle: ['vintage_electric_kettle/vintage_electric_kettle_opt.gltf', 0.24],
   bowl: ['wooden_bowl_01/wooden_bowl_01_opt.gltf', 0.095],
   cvase: ['ceramic_vase_03/ceramic_vase_03_opt.gltf', 0.2],
-  cpot: ['ceramic_pot/ceramic_pot_opt.gltf', 0.15]
+  cpot: ['ceramic_pot/ceramic_pot_opt.gltf', 0.15],
+  armchair: ['modern_arm_chair_01/modern_arm_chair_01_opt.gltf', 0.76]
 };
 let envWarm = null, envDay = null;
 
@@ -425,7 +426,7 @@ const tl = new THREE.TextureLoader();
 const rgbe = new RGBELoader();
 const gl = new GLTFLoader();
 gl.setMeshoptDecoder(MeshoptDecoder);
-const MODEL_USE = { kitchen: ['stool', 'vase', 'plant', 'board', 'kettle', 'bowl'], dining: ['vase', 'plant', 'wine'], bathroom: ['cpot'], living: ['plant', 'cvase'], commercial: ['stool', 'plant', 'cpot', 'bowl'] };
+const MODEL_USE = { kitchen: ['stool', 'vase', 'plant', 'board', 'kettle', 'bowl'], dining: ['vase', 'plant', 'wine', 'bowl'], bathroom: ['cpot', 'cvase'], living: ['plant', 'cvase', 'armchair'], commercial: ['stool', 'plant', 'cpot', 'bowl'] };
 const _jobs = {};
 function once(key, fn) { if (!_jobs[key]) _jobs[key] = Promise.resolve().then(fn); return _jobs[key]; }
 function loadEnv(kind) {
