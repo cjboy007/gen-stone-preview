@@ -68,11 +68,11 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   }
 
 
-  function pottedPlant(x, z, ry = 0, scale = 1) {
+  function pottedPlant(x, z, ry = 0, scale = 1, baseY = 0) {
     const potMat = new THREE.MeshStandardMaterial({ color: 0xc7bcab, roughness: 0.72 });
-    addCyl(0.18 * scale, 0.14 * scale, 0.34 * scale, potMat, x, 0.17 * scale, z);
-    addCyl(0.165 * scale, 0.165 * scale, 0.02, new THREE.MeshStandardMaterial({ color: 0x2b241d, roughness: 1 }), x, 0.33 * scale, z);
-    if (helpers.furn) { const pl = helpers.furn('plant', x, 0.32 * scale, z, ry, 0.95 * scale); if (pl) group.add(pl); }
+    addCyl(0.18 * scale, 0.14 * scale, 0.34 * scale, potMat, x, baseY + 0.17 * scale, z);
+    addCyl(0.165 * scale, 0.165 * scale, 0.02, new THREE.MeshStandardMaterial({ color: 0x2b241d, roughness: 1 }), x, baseY + 0.33 * scale, z);
+    if (helpers.furn) { const pl = helpers.furn('plant', x, baseY + 0.32 * scale, z, ry, 0.9 * scale); if (pl) group.add(pl); }
   }
 
   function booksOn(x, y, z, ry = 0.2) {
@@ -131,6 +131,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     if (helpers.furn) {
       const vs = helpers.furn('vase', -1.1, 0.94, -0.22, 0.8, 0.32); if (vs) group.add(vs);
     }
+    pottedPlant(-1.72, -2.5, 0.6, 0.42, 1.22);
   }
 
   function dining() {
@@ -164,6 +165,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     if (helpers.furn) {
       const vs = helpers.furn('vase', 0.78, 0.8, -2.42, 0.3, 0.34); if (vs) group.add(vs);
     }
+    pottedPlant(-0.86, -2.42, 0.4, 0.45, 0.795);
   }
 
   function bathroom() {
@@ -217,7 +219,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addCyl(0.16, 0.16, 0.02, brassMat, -2.0, 0.01, 0.6);
     const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.26, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0xe8dcc6, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x2a1f10 }));
     shade.position.set(-2.0, 1.62, 0.6); group.add(shade);
-    pottedPlant(-3.15, -1.7, 0.5, 1.0);
+    pottedPlant(-3.15, -1.7, 0.5, 0.78);
     booksOn(-0.28, 0.405, -0.62, 0.25);
     addCyl(0.11, 0.08, 0.07, ceramicMat, 0.28, 0.44, -0.52);
     addBox(1.4, 0.8, 0.04, darkMat, 0, 1.5, -2.78);
@@ -241,7 +243,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     }
     for (const x of [-1, 0, 1]) pendant(x, -0.55, 2.38);
     for (const x of [-1.2, 0, 1.2]) stool(x, 0.35, Math.PI);
-    pottedPlant(-3.2, -1.35, 0.7, 1.05);
+    pottedPlant(-3.2, -1.35, 0.7, 0.8);
     const glassMat = new THREE.MeshStandardMaterial({ color: 0xdfe7e6, metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.45 });
     for (const x of [-0.35, -0.1, 0.15]) addCyl(0.035, 0.028, 0.12, glassMat, x, 1.14, -0.35);
   }

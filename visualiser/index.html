@@ -37,6 +37,20 @@ a{color:var(--bronze-t);text-decoration:none}
 /* panel reveals once chips are rendered, so its height does not shift */
 .v-panel{visibility:hidden}
 body.vis-ready .v-panel{visibility:visible}
+/* sticky control accordion (neon): Scene / Finish / Layout always reachable */
+.panel-sticky{z-index:20;padding:8px 12px 10px}
+.ctrl-stack{display:flex;flex-direction:column;gap:4px}
+.ctrl-row{border:1px solid var(--line);background:var(--surface)}
+.ctrl-trigger{width:100%;min-height:34px;padding:4px 10px;display:grid;grid-template-columns:64px 1fr 12px;align-items:center;gap:8px;background:transparent;border:0;color:var(--ink);font:500 12px/1.2 var(--sans);text-align:left;cursor:pointer}
+.ctrl-trigger:hover,.ctrl-trigger[aria-expanded="true"]{background:var(--panel);box-shadow:inset 2px 0 0 var(--bronze)}
+.ctrl-label{font:500 10px/1 var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.ctrl-value{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl-caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--ink-3);justify-self:end;transition:transform .15s}
+.ctrl-trigger[aria-expanded="true"] .ctrl-caret{transform:rotate(180deg);border-top-color:var(--bronze-t)}
+.ctrl-drawer{padding:8px;border-top:1px solid var(--line);background:var(--bg)}
+.ctrl-drawer .chips,.ctrl-drawer .tabs{gap:6px}
+.ctrl-trigger:focus-visible,.ctrl-drawer button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+@media(max-width:960px){.ctrl-trigger{min-height:44px;font-size:13px}.ctrl-drawer .chip{min-height:44px}.ctrl-drawer .chips{grid-template-columns:1fr}}
 .v-app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100vh - 56px);min-height:640px}
 .v-stage{position:relative;background:#0a0a09 url(../assets/img/vis/scene-kitchen-poster.webp) center/cover no-repeat;overflow:hidden}
 #gl{display:block;width:100%;height:100%;cursor:grab}
@@ -185,16 +199,40 @@ body.embed .v-badge{max-width:min(360px,70%)}
     <div class="v-hint">Drag to orbit · scroll to zoom</div>
   </section>
   <aside class="v-panel">
-    <div class="panel-sticky">
-      <p class="panel-label">Scene</p>
-      <div class="tabs" id="sceneChips"></div>
-      <p class="panel-label" style="margin-top:12px">Finish</p>
-      <div class="segmented" id="finishChips"></div>
-    </div>
-    <div class="panel-section">
-      <p class="panel-label">Layout</p>
-      <div class="chips" id="variantChips"></div>
-    </div>
+    <header class="panel-sticky" aria-label="Slab view controls">
+      <div class="ctrl-stack">
+        <div class="ctrl-row" data-ctrl="scene">
+          <button type="button" class="ctrl-trigger" id="sceneTrigger" aria-expanded="false" aria-controls="scenePanel">
+            <span class="ctrl-label">SCENE</span>
+            <span class="ctrl-value" data-active-value="scene">Kitchen</span>
+            <span class="ctrl-caret" aria-hidden="true"></span>
+          </button>
+          <div class="ctrl-drawer" id="scenePanel" hidden>
+            <div id="sceneChips" class="tabs chip-row" role="group" aria-label="Scene"></div>
+          </div>
+        </div>
+        <div class="ctrl-row" data-ctrl="finish">
+          <button type="button" class="ctrl-trigger" id="finishTrigger" aria-expanded="false" aria-controls="finishPanel">
+            <span class="ctrl-label">FINISH</span>
+            <span class="ctrl-value" data-active-value="finish">Polished</span>
+            <span class="ctrl-caret" aria-hidden="true"></span>
+          </button>
+          <div class="ctrl-drawer" id="finishPanel" hidden>
+            <div id="finishChips" class="segmented" role="group" aria-label="Finish"></div>
+          </div>
+        </div>
+        <div class="ctrl-row" data-ctrl="variant">
+          <button type="button" class="ctrl-trigger" id="variantTrigger" aria-expanded="false" aria-controls="variantPanel">
+            <span class="ctrl-label">LAYOUT</span>
+            <span class="ctrl-value" data-active-value="variant">Warm oak, morning</span>
+            <span class="ctrl-caret" aria-hidden="true"></span>
+          </button>
+          <div class="ctrl-drawer" id="variantPanel" hidden>
+            <div id="variantChips" class="chips" role="group" aria-label="Layout variant"></div>
+          </div>
+        </div>
+      </div>
+    </header>
     <div class="slab-toolbar">
       <p class="panel-label">Slab <small id="slabCount"></small></p>
       <div class="search-wrap">
@@ -378,7 +416,7 @@ let envWarm = null, envDay = null;
 const tl = new THREE.TextureLoader();
 const rgbe = new RGBELoader();
 const gl = new GLTFLoader();
-const MODEL_USE = { kitchen: ['stool', 'vase'], dining: ['vase'], bathroom: [], living: ['plant'], commercial: ['stool', 'plant'] };
+const MODEL_USE = { kitchen: ['stool', 'vase', 'plant'], dining: ['vase', 'plant'], bathroom: [], living: ['plant'], commercial: ['stool', 'plant'] };
 const _jobs = {};
 function once(key, fn) { if (!_jobs[key]) _jobs[key] = Promise.resolve().then(fn); return _jobs[key]; }
 function loadEnv(kind) {
@@ -394,7 +432,15 @@ function loadEnv(kind) {
 function loadModel(k) {
   return once('model:' + k, async () => {
     const g = await gl.loadAsync('../assets/models/' + MODELDEF[k][0]);
-    MODELS[k] = g.scene; return g.scene;
+    let root = g.scene;
+    if (k === 'plant') {
+      // the anthurium file is a 2x3 set of six plants; keep one, centred at the origin
+      const one = g.scene.getObjectByName('anthurium_botany_01_b') || g.scene.children[0];
+      one.position.set(0, 0, 0);
+      root = new THREE.Group();
+      root.add(one);
+    }
+    MODELS[k] = root; return root;
   }).catch((e) => { console.warn('model', k, e); return null; });
 }
 function loadSceneModels(sceneId) {
@@ -547,6 +593,25 @@ async function rebuild() {
 function currentScene() { return state.scenes.find((s) => s.id === state.scene) || state.scenes[0]; }
 function currentCfg() { const s = currentScene(); return s.variants.find((v) => v.id === state.variant) || s.variants[0]; }
 
+const SCENE_SHORT = { kitchen: 'Kitchen', dining: 'Dining', bathroom: 'Bathroom', living: 'Living', commercial: 'Commercial' };
+function closeCtrls() {
+  document.querySelectorAll('.ctrl-trigger[aria-expanded="true"]').forEach((t) => {
+    t.setAttribute('aria-expanded', 'false');
+    const p = document.getElementById(t.getAttribute('aria-controls')); if (p) p.hidden = true;
+  });
+}
+function initCtrls() {
+  document.querySelectorAll('.ctrl-trigger').forEach((t) => {
+    t.addEventListener('click', () => {
+      const open = t.getAttribute('aria-expanded') === 'true';
+      closeCtrls();
+      if (!open) { t.setAttribute('aria-expanded', 'true'); const p = document.getElementById(t.getAttribute('aria-controls')); if (p) p.hidden = false; }
+    });
+  });
+  document.querySelector('.v-panel').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { const open = document.querySelector('.ctrl-trigger[aria-expanded="true"]'); if (open) { closeCtrls(); open.focus(); } }
+  });
+}
 function updateLabels(cfg) {
   const s = currentScene();
   $('#sceneEyebrow').textContent = 'Gen Stone · 3D visualiser · ' + state.slab.code;
@@ -555,10 +620,13 @@ function updateLabels(cfg) {
   document.title = state.slab.code + ' ' + state.slab.name + ' in ' + s.name + ' | Gen Stone 3D Visualiser';
   $('#sampleLink').href = '../samples/?slab=' + encodeURIComponent(state.slab.code);
   const _sb = $('#sampleBtn'); if (_sb) _sb.href = $('#sampleLink').href;
-  document.querySelectorAll('#finishChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.v === state.finish));
-  document.querySelectorAll('#sceneChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.v === state.scene));
-  document.querySelectorAll('#variantChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.v === state.variant));
+  document.querySelectorAll('#finishChips .chip').forEach((c) => { const on = c.dataset.v === state.finish; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('#sceneChips .chip').forEach((c) => { const on = c.dataset.v === state.scene; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('#variantChips .chip').forEach((c) => { const on = c.dataset.v === state.variant; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.querySelectorAll('#slabGrid .slab').forEach((c) => c.classList.toggle('on', c.dataset.v === state.slab.code));
+  const sv = document.querySelector('[data-active-value="scene"]'); if (sv) sv.textContent = SCENE_SHORT[state.scene] || s.name;
+  const fv = document.querySelector('[data-active-value="finish"]'); if (fv) fv.textContent = state.finish;
+  const lv = document.querySelector('[data-active-value="variant"]'); if (lv) lv.textContent = cfg.name;
 }
 
 function updateUrl() {
@@ -569,20 +637,20 @@ function updateUrl() {
 }
 
 function renderSceneChips() {
-  const SHORT = { kitchen: 'Kitchen', dining: 'Dining', bathroom: 'Bathroom', living: 'Living', commercial: 'Commercial' };
-  $('#sceneChips').innerHTML = state.scenes.map((s) => '<button class="chip' + (s.id === state.scene ? ' on' : '') + '" data-v="' + s.id + '" type="button" title="' + s.name + '">' + (SHORT[s.id] || s.name) + '</button>').join('');
+  const SHORT = SCENE_SHORT;
+  $('#sceneChips').innerHTML = state.scenes.map((s) => '<button class="chip' + (s.id === state.scene ? ' on' : '') + '" data-v="' + s.id + '" type="button" aria-pressed="' + (s.id === state.scene) + '" title="' + s.name + '">' + (SHORT[s.id] || s.name) + '</button>').join('');
   document.querySelectorAll('#sceneChips .chip').forEach((b) => b.onclick = () => {
-    state.scene = b.dataset.v; state.variant = currentScene().variants[0].id; renderSceneChips(); renderVariantChips(); rebuild();
+    state.scene = b.dataset.v; state.variant = currentScene().variants[0].id; renderSceneChips(); renderVariantChips(); rebuild(); closeCtrls();
   });
 }
 function renderVariantChips() {
   const s = currentScene();
-  $('#variantChips').innerHTML = s.variants.map((v) => '<button class="chip' + (v.id === state.variant ? ' on' : '') + '" data-v="' + v.id + '" type="button">' + v.name + '</button>').join('');
-  document.querySelectorAll('#variantChips .chip').forEach((b) => b.onclick = () => { state.variant = b.dataset.v; renderVariantChips(); rebuild(); });
+  $('#variantChips').innerHTML = s.variants.map((v) => '<button class="chip' + (v.id === state.variant ? ' on' : '') + '" data-v="' + v.id + '" type="button" aria-pressed="' + (v.id === state.variant) + '">' + v.name + '</button>').join('');
+  document.querySelectorAll('#variantChips .chip').forEach((b) => b.onclick = () => { state.variant = b.dataset.v; renderVariantChips(); rebuild(); closeCtrls(); });
 }
 function renderFinishChips() {
-  $('#finishChips').innerHTML = FINISHES.map((f) => '<button class="chip' + (f === state.finish ? ' on' : '') + '" data-v="' + f + '" type="button">' + f + '</button>').join('');
-  document.querySelectorAll('#finishChips .chip').forEach((b) => b.onclick = () => { state.finish = b.dataset.v; rebuild(); });
+  $('#finishChips').innerHTML = FINISHES.map((f) => '<button class="chip' + (f === state.finish ? ' on' : '') + '" data-v="' + f + '" type="button" aria-pressed="' + (f === state.finish) + '">' + f + '</button>').join('');
+  document.querySelectorAll('#finishChips .chip').forEach((b) => b.onclick = () => { state.finish = b.dataset.v; rebuild(); closeCtrls(); });
 }
 let _preloaded = false;
 function preloadSlabTex() {
@@ -634,6 +702,7 @@ function renderSlabGrid() {
 }
 
 function bindActions() {
+  initCtrls();
   $('#btnShot').onclick = () => {
     renderNow();
     const a = document.createElement('a');
