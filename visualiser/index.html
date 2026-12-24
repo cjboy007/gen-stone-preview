@@ -195,7 +195,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
 </style>
 <script type="importmap">{"imports":{"three":"../assets/js/three.module.min.js"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "WebApplication", "name": "Gen Stone 3D Slab Visualiser", "url": "https://cjboy007.github.io/gen-stone-preview/visualiser/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "description": "Real-time 3D preview of Gen Stone zero-silica and porcelain slabs in kitchen, dining, bathroom, shower, living and commercial scenes."}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "WebApplication", "name": "Gen Stone 3D Slab Visualiser", "url": "https://cjboy007.github.io/gen-stone-preview/visualiser/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "description": "Real-time 3D preview of Gen Stone zero-silica and porcelain slabs in kitchen, dining, bathroom, shower, living and commercial scenes."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"], "areaServed": {"@type": "State", "name": "Victoria"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}], "location": [{"@type": "Place", "name": "Gen Stone Cranbourne West", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}}, {"@type": "Place", "name": "Gen Stone Derrimut", "address": {"@type": "PostalAddress", "streetAddress": "8/104 Castro Way", "addressLocality": "Derrimut", "addressRegion": "VIC", "postalCode": "3026", "addressCountry": "AU"}}]}, {"@type": "WebApplication", "name": "Gen Stone 3D Slab Visualiser", "url": "https://cjboy007.github.io/gen-stone-preview/visualiser/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "description": "Real-time 3D preview of Gen Stone zero-silica and porcelain slabs in kitchen, dining, bathroom, shower, living and commercial scenes."}]}</script>
 </head>
 <body>
 <header class="v-head">
@@ -372,13 +372,13 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 function initGL() {
   const canvas = $('#gl');
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOWDEV, preserveDrawingBuffer: true, alpha: true });
   renderer.setPixelRatio(targetPixelRatio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = LOWDEV ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   scene = new THREE.Scene();
   scene.background = new THREE.Color('#161614');
@@ -395,7 +395,7 @@ function initGL() {
   hemi = new THREE.HemisphereLight(0xffffff, 0x2a2620, 0.5); scene.add(hemi);
   sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(LOWDEV ? 512 : 1024, LOWDEV ? 512 : 1024);
   sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -4;
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias = -0.0002;
@@ -411,10 +411,12 @@ function initGL() {
     if (needsRender || moving) { needsRender = false; renderNow(); }
   });
 }
+const LOWDEV = !!((navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
 let _shellRatio = false;
 function targetPixelRatio() {
   const small = window.matchMedia('(max-width:960px)').matches;
   const base = Math.min(window.devicePixelRatio || 1, small ? 1 : 1.25);
+  if (LOWDEV) return _shellRatio ? 0.5 : Math.min(base, 0.85);
   return _shellRatio ? Math.max(0.5, base * 0.6) : base;
 }
 function resize() {
@@ -775,6 +777,7 @@ function scaleEnv(k) {
 }
 
 function refreshMirror() {
+  if (LOWDEV) return;
   let m = null;
   if (roomGroup) roomGroup.traverse((o) => { if (o.isMesh && o.userData && o.userData.mirror) m = o; });
   if (!m) return;
