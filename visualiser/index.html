@@ -252,12 +252,12 @@ body.embed .v-badge{max-width:min(360px,70%)}
         </div>
         <div class="ctrl-row" data-ctrl="variant">
           <button type="button" class="ctrl-trigger" id="variantTrigger" aria-expanded="false" aria-controls="variantPanel">
-            <span class="ctrl-label">LAYOUT</span>
+            <span class="ctrl-label">LIGHT</span>
             <span class="ctrl-value" data-active-value="variant">Warm oak, morning</span>
             <span class="ctrl-caret" aria-hidden="true"></span>
           </button>
           <div class="ctrl-drawer" id="variantPanel" hidden>
-            <div id="variantChips" class="chips" role="group" aria-label="Layout variant"></div>
+            <div id="variantChips" class="chips" role="group" aria-label="Lighting"></div>
           </div>
         </div>
       </div>
@@ -309,7 +309,7 @@ if (params.get('embed')) document.body.classList.add('embed');
 const FINISHES = ['Polished', 'Honed', 'Matte'];
 const state = { scene: 'kitchen', variant: null, slab: null, finish: 'Polished', scenes: [], slabs: [], data: null };
 
-let renderer, scene, camera, controls, sun, hemi, roomGroup, envTex, pmrem, composer = null, gtao = null;
+let renderer, scene, camera, controls, sun, hemi, fillLight, roomGroup, envTex, pmrem, composer = null, gtao = null;
 let needsRender = true;
 let stoneMat = null, roomKey = '';
 
@@ -401,7 +401,7 @@ function initGL() {
   sun.shadow.normalBias = 0.022;
   sun.shadow.radius = 2.5;
   scene.add(sun); scene.add(sun.target);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(-4, 3, 3); scene.add(fill);
+  fillLight = new THREE.DirectionalLight(0xffffff, 0.45); fillLight.position.set(-4, 3, 3); scene.add(fillLight);
   resize();
   window.addEventListener('resize', resize);
   controls.addEventListener('change', () => { needsRender = true; });
@@ -744,15 +744,25 @@ async function assembleRoom(cfg, withAO) {
   return g;
 }
 
+function timeOf(cfg) {
+  const t = String((cfg && cfg.time) || '').toLowerCase();
+  if (t === 'day' || t === 'golden' || t === 'evening') return t;
+  return /evening|charcoal|amber|terracotta|ink|deep/i.test((cfg && (cfg.id + ' ' + cfg.name)) || '') ? 'evening' : 'day';
+}
+
 function applySceneLook(cfg, setCamera) {
-  const warm = /evening|charcoal|amber|terracotta|ink|deep/i.test(cfg.id + ' ' + cfg.name);
-  scene.environment = (warm ? envWarm : envDay) || envDay || envWarm || null;
+  const tl = timeOf(cfg);
+  const evening = tl === 'evening', golden = tl === 'golden';
+  scene.environment = ((evening || golden) ? envWarm : envDay) || envDay || envWarm || null;
   scene.background.set(cfg.background);
-  scene.fog = new THREE.Fog(cfg.background, 9, 22);
-  hemi.color.set(cfg.lightTemp); hemi.intensity = 0.12;
-  sun.color.set(cfg.lightTemp); sun.intensity = cfg.lightIntensity * 0.95;
-  sun.position.set(3.4, 5.2, 3.6); sun.target.position.set(0, 0.8, 0); sun.target.updateMatrixWorld();
-  renderer.toneMappingExposure = 0.42 + (cfg.lightIntensity - 2.2) * 0.03;
+  scene.fog = new THREE.Fog(cfg.background, evening ? 7 : 9, evening ? 18 : 22);
+  hemi.color.set(cfg.lightTemp); hemi.intensity = evening ? 0.03 : golden ? 0.08 : 0.12;
+  sun.color.set(evening ? '#FFB268' : golden ? '#FFD2A0' : cfg.lightTemp);
+  sun.intensity = cfg.lightIntensity * (evening ? 0.06 : golden ? 0.62 : 0.95);
+  sun.position.set(golden ? -2.6 : 3.4, evening ? 2.6 : golden ? 3.5 : 5.2, golden ? 3.0 : 3.6);
+  sun.target.position.set(0, 0.8, 0); sun.target.updateMatrixWorld();
+  if (fillLight) fillLight.intensity = evening ? 0.05 : golden ? 0.26 : 0.45;
+  renderer.toneMappingExposure = evening ? 0.54 : golden ? 0.47 : 0.42 + (cfg.lightIntensity - 2.2) * 0.03;
   if (setCamera) {
     camera.position.set(cfg.camera.x, cfg.camera.y * 0.88, cfg.camera.z);
     controls.target.set(cfg.target.x, cfg.target.y, cfg.target.z);
@@ -789,7 +799,7 @@ async function rebuild() {
   const fullP = loadTex(s0.img).catch(() => null);
   const quick = (s0.thumb ? await loadTex(s0.thumb).catch(() => null) : null) || flatTex();
   if (seq !== _seq) return;
-  const warm = /evening|charcoal|amber|terracotta|ink|deep/i.test(cfg.id + ' ' + cfg.name);
+  const warm = timeOf(cfg) !== 'day';
 
   // stage 1: room shell with flat surfaces, no props and no AO, so the scene paints early
   ensureStoneMat(quick);

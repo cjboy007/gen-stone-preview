@@ -6,15 +6,16 @@
    "tagline": "Stone at the centre of the home",
    "variants": [
     {
-     "id": "kitchen-warm-oak",
-     "name": "Warm oak, morning",
+     "id": "kitchen-day",
+     "name": "Daylight",
+     "time": "day",
      "wall": "#E8E1D6",
      "cabinet": "#A87952",
      "cabinetRoughness": 0.55,
      "floor": "#B9A58D",
      "metal": "#A98763",
      "lightIntensity": 2.6,
-     "lightTemp": "#FFF1DC",
+     "lightTemp": "#FFF6EA",
      "background": "#D8D0C4",
      "camera": {
       "x": 3.4,
@@ -28,64 +29,21 @@
      }
     },
     {
-     "id": "kitchen-charcoal-contrast",
-     "name": "Charcoal contrast",
-     "wall": "#D3D0CA",
-     "cabinet": "#3F4442",
-     "cabinetRoughness": 0.62,
-     "floor": "#827B71",
-     "metal": "#4E5552",
-     "lightIntensity": 2.2,
-     "lightTemp": "#E8F0F5",
-     "background": "#BFC1BD",
-     "camera": {
-      "x": 3.8,
-      "y": 2.05,
-      "z": 3.7
-     },
-     "target": {
-      "x": 0,
-      "y": 0.92,
-      "z": 0
-     }
-    },
-    {
-     "id": "kitchen-coastal-sage",
-     "name": "Coastal sage",
-     "wall": "#E4E8E0",
-     "cabinet": "#89958B",
-     "cabinetRoughness": 0.5,
-     "floor": "#C7B99F",
-     "metal": "#B1A38E",
-     "lightIntensity": 2.9,
-     "lightTemp": "#FFF8E9",
-     "background": "#D6DDD6",
-     "camera": {
-      "x": 3.1,
-      "y": 2.45,
-      "z": 4.45
-     },
-     "target": {
-      "x": 0,
-      "y": 0.92,
-      "z": 0
-     }
-    },
-    {
-     "id": "kitchen-soft-stone",
-     "name": "Soft stone, daylight",
-     "wall": "#D8D5CE",
-     "cabinet": "#C1B7A8",
-     "cabinetRoughness": 0.58,
-     "floor": "#9C978B",
-     "metal": "#77736A",
+     "id": "kitchen-golden",
+     "name": "Golden hour",
+     "time": "golden",
+     "wall": "#E8E1D6",
+     "cabinet": "#A87952",
+     "cabinetRoughness": 0.55,
+     "floor": "#B9A58D",
+     "metal": "#A98763",
      "lightIntensity": 2.45,
-     "lightTemp": "#F5F1E8",
-     "background": "#C9C7C0",
+     "lightTemp": "#FFC98C",
+     "background": "#D1C1AD",
      "camera": {
-      "x": 4.05,
-      "y": 2.2,
-      "z": 3.45
+      "x": 3.4,
+      "y": 2.3,
+      "z": 4.2
      },
      "target": {
       "x": 0,
@@ -94,20 +52,21 @@
      }
     },
     {
-     "id": "kitchen-deep-blue",
-     "name": "Deep blue, evening",
-     "wall": "#C8CBC9",
-     "cabinet": "#354B55",
-     "cabinetRoughness": 0.6,
-     "floor": "#6C716F",
-     "metal": "#9B866E",
-     "lightIntensity": 1.8,
-     "lightTemp": "#FFE2C0",
-     "background": "#7D8584",
+     "id": "kitchen-evening",
+     "name": "Evening",
+     "time": "evening",
+     "wall": "#E8E1D6",
+     "cabinet": "#A87952",
+     "cabinetRoughness": 0.55,
+     "floor": "#B9A58D",
+     "metal": "#A98763",
+     "lightIntensity": 2.0,
+     "lightTemp": "#FFB066",
+     "background": "#1E1B18",
      "camera": {
-      "x": 3.55,
-      "y": 1.9,
-      "z": 4.35
+      "x": 3.4,
+      "y": 2.3,
+      "z": 4.2
      },
      "target": {
       "x": 0,
@@ -123,15 +82,16 @@
    "tagline": "A considered setting for every gathering",
    "variants": [
     {
-     "id": "dining-natural-walnut",
-     "name": "Natural walnut",
+     "id": "dining-day",
+     "name": "Daylight",
+     "time": "day",
      "wall": "#E5DED3",
      "cabinet": "#76553F",
      "cabinetRoughness": 0.57,
      "floor": "#A99077",
      "metal": "#8B6E53",
      "lightIntensity": 2.35,
-     "lightTemp": "#FFF0D8",
+     "lightTemp": "#FFF6EA",
      "background": "#D5CBC0",
      "camera": {
       "x": 3.2,
@@ -145,20 +105,21 @@
      }
     },
     {
-     "id": "dining-contemporary-grey",
-     "name": "Contemporary grey",
-     "wall": "#D6D8D5",
-     "cabinet": "#686D6A",
-     "cabinetRoughness": 0.64,
-     "floor": "#888B86",
-     "metal": "#515654",
-     "lightIntensity": 2.05,
-     "lightTemp": "#EAF1F4",
-     "background": "#BFC4C1",
+     "id": "dining-golden",
+     "name": "Golden hour",
+     "time": "golden",
+     "wall": "#E5DED3",
+     "cabinet": "#76553F",
+     "cabinetRoughness": 0.57,
+     "floor": "#A99077",
+     "metal": "#8B6E53",
+     "lightIntensity": 2.2,
+     "lightTemp": "#FFC98C",
+     "background": "#CFBDAA",
      "camera": {
-      "x": 3.75,
-      "y": 1.85,
-      "z": 3.25
+      "x": 3.2,
+      "y": 2.15,
+      "z": 3.6
      },
      "target": {
       "x": 0,
@@ -167,20 +128,21 @@
      }
     },
     {
-     "id": "dining-olive-and-brass",
-     "name": "Olive and brass",
-     "wall": "#DDDCD0",
-     "cabinet": "#6E7057",
-     "cabinetRoughness": 0.52,
-     "floor": "#B5A187",
-     "metal": "#A98A58",
-     "lightIntensity": 2.7,
-     "lightTemp": "#FFF3DE",
-     "background": "#C8C8B9",
+     "id": "dining-evening",
+     "name": "Evening",
+     "time": "evening",
+     "wall": "#E5DED3",
+     "cabinet": "#76553F",
+     "cabinetRoughness": 0.57,
+     "floor": "#A99077",
+     "metal": "#8B6E53",
+     "lightIntensity": 1.75,
+     "lightTemp": "#FFB066",
+     "background": "#1E1B18",
      "camera": {
-      "x": 2.9,
-      "y": 2.35,
-      "z": 4.05
+      "x": 3.2,
+      "y": 2.15,
+      "z": 3.6
      },
      "target": {
       "x": 0,
@@ -196,15 +158,16 @@
    "tagline": "Calm surfaces for daily rituals",
    "variants": [
     {
-     "id": "bathroom-sand-and-oak",
-     "name": "Sand and oak",
+     "id": "bathroom-day",
+     "name": "Daylight",
+     "time": "day",
      "wall": "#E6DED2",
      "cabinet": "#B38D68",
      "cabinetRoughness": 0.54,
      "floor": "#C1B09A",
      "metal": "#A6805A",
      "lightIntensity": 2.55,
-     "lightTemp": "#FFF0D8",
+     "lightTemp": "#FFF6EA",
      "background": "#D8CEC0",
      "camera": {
       "x": 1.35,
@@ -218,46 +181,48 @@
      }
     },
     {
-     "id": "bathroom-ink-and-marble",
-     "name": "Ink and marble",
-     "wall": "#D4D7D5",
-     "cabinet": "#30383A",
-     "cabinetRoughness": 0.63,
-     "floor": "#747A79",
-     "metal": "#68716F",
-     "lightIntensity": 2.15,
-     "lightTemp": "#E7F0F4",
-     "background": "#AEB6B4",
+     "id": "bathroom-golden",
+     "name": "Golden hour",
+     "time": "golden",
+     "wall": "#E6DED2",
+     "cabinet": "#B38D68",
+     "cabinetRoughness": 0.54,
+     "floor": "#C1B09A",
+     "metal": "#A6805A",
+     "lightIntensity": 2.4,
+     "lightTemp": "#FFC98C",
+     "background": "#D1BFAA",
      "camera": {
-      "x": -1.3,
-      "y": 1.68,
-      "z": -0.15
-     },
-     "target": {
-      "x": 0.05,
-      "y": 1.05,
-      "z": -2.5
-     }
-    },
-    {
-     "id": "bathroom-eucalyptus",
-     "name": "Eucalyptus calm",
-     "wall": "#DCE5DF",
-     "cabinet": "#819287",
-     "cabinetRoughness": 0.5,
-     "floor": "#A5AAA0",
-     "metal": "#8C9B92",
-     "lightIntensity": 2.85,
-     "lightTemp": "#F8F4E8",
-     "background": "#C7D2CA",
-     "camera": {
-      "x": 0.55,
-      "y": 1.95,
-      "z": -0.6
+      "x": 1.35,
+      "y": 1.82,
+      "z": -0.35
      },
      "target": {
       "x": 0,
-      "y": 1.1,
+      "y": 1.08,
+      "z": -2.55
+     }
+    },
+    {
+     "id": "bathroom-evening",
+     "name": "Evening",
+     "time": "evening",
+     "wall": "#E6DED2",
+     "cabinet": "#B38D68",
+     "cabinetRoughness": 0.54,
+     "floor": "#C1B09A",
+     "metal": "#A6805A",
+     "lightIntensity": 1.95,
+     "lightTemp": "#FFB066",
+     "background": "#1E1B18",
+     "camera": {
+      "x": 1.35,
+      "y": 1.82,
+      "z": -0.35
+     },
+     "target": {
+      "x": 0,
+      "y": 1.08,
       "z": -2.55
      }
     }
@@ -269,15 +234,16 @@
    "tagline": "Full-height slab walls and floor",
    "variants": [
     {
-     "id": "shower-brass-limestone",
-     "name": "Brass and limestone",
+     "id": "shower-day",
+     "name": "Daylight",
+     "time": "day",
      "wall": "#E6E0D5",
      "cabinet": "#B79A78",
      "cabinetRoughness": 0.55,
      "floor": "#8F8B80",
      "metal": "#B08A50",
      "lightIntensity": 2.6,
-     "lightTemp": "#FFF3E2",
+     "lightTemp": "#FFF6EA",
      "background": "#D6CFC3",
      "camera": {
       "x": 1.1,
@@ -291,45 +257,47 @@
      }
     },
     {
-     "id": "shower-ink-and-nickel",
-     "name": "Ink and brushed nickel",
-     "wall": "#3C4241",
-     "cabinet": "#4B4F4E",
-     "cabinetRoughness": 0.6,
-     "floor": "#575B59",
-     "metal": "#C2CACD",
-     "lightIntensity": 1.95,
-     "lightTemp": "#EAF1F5",
-     "background": "#6E7574",
+     "id": "shower-golden",
+     "name": "Golden hour",
+     "time": "golden",
+     "wall": "#E6E0D5",
+     "cabinet": "#B79A78",
+     "cabinetRoughness": 0.55,
+     "floor": "#8F8B80",
+     "metal": "#B08A50",
+     "lightIntensity": 2.45,
+     "lightTemp": "#FFC98C",
+     "background": "#D0C0AC",
      "camera": {
-      "x": -1.15,
-      "y": 1.9,
-      "z": 1.0
+      "x": 1.1,
+      "y": 2.0,
+      "z": 1.05
      },
      "target": {
-      "x": 0,
-      "y": 1.16,
+      "x": -0.05,
+      "y": 1.18,
       "z": -2.3
      }
     },
     {
-     "id": "shower-sage-and-stone",
-     "name": "Sage and natural stone",
-     "wall": "#CBD6C6",
-     "cabinet": "#9CA694",
-     "cabinetRoughness": 0.58,
-     "floor": "#A39E90",
-     "metal": "#8E7B5E",
-     "lightIntensity": 2.9,
-     "lightTemp": "#FBF7EA",
-     "background": "#D2D8D0",
+     "id": "shower-evening",
+     "name": "Evening",
+     "time": "evening",
+     "wall": "#E6E0D5",
+     "cabinet": "#B79A78",
+     "cabinetRoughness": 0.55,
+     "floor": "#8F8B80",
+     "metal": "#B08A50",
+     "lightIntensity": 2.0,
+     "lightTemp": "#FFB066",
+     "background": "#1E1B18",
      "camera": {
-      "x": 0.5,
-      "y": 2.05,
-      "z": 0.65
+      "x": 1.1,
+      "y": 2.0,
+      "z": 1.05
      },
      "target": {
-      "x": 0,
+      "x": -0.05,
       "y": 1.18,
       "z": -2.3
      }
@@ -342,15 +310,16 @@
    "tagline": "A strong backdrop for relaxed living",
    "variants": [
     {
-     "id": "living-warm-limestone",
-     "name": "Warm limestone",
+     "id": "living-day",
+     "name": "Daylight",
+     "time": "day",
      "wall": "#D8CDBD",
      "cabinet": "#8D6D52",
      "cabinetRoughness": 0.58,
      "floor": "#B6A28A",
      "metal": "#987B5E",
      "lightIntensity": 2.4,
-     "lightTemp": "#FFF0D5",
+     "lightTemp": "#FFF6EA",
      "background": "#C9BEB0",
      "camera": {
       "x": 3.2,
@@ -364,20 +333,21 @@
      }
     },
     {
-     "id": "living-graphite-modern",
-     "name": "Graphite modern",
-     "wall": "#B9BCBA",
-     "cabinet": "#3D4140",
-     "cabinetRoughness": 0.65,
-     "floor": "#777A77",
-     "metal": "#555B59",
-     "lightIntensity": 1.95,
-     "lightTemp": "#E5EDF1",
-     "background": "#929795",
+     "id": "living-golden",
+     "name": "Golden hour",
+     "time": "golden",
+     "wall": "#D8CDBD",
+     "cabinet": "#8D6D52",
+     "cabinetRoughness": 0.58,
+     "floor": "#B6A28A",
+     "metal": "#987B5E",
+     "lightIntensity": 2.25,
+     "lightTemp": "#FFC98C",
+     "background": "#C5B39E",
      "camera": {
-      "x": 3.7,
-      "y": 1.95,
-      "z": 3.5
+      "x": 3.2,
+      "y": 2.2,
+      "z": 4.0
      },
      "target": {
       "x": 0,
@@ -386,25 +356,26 @@
      }
     },
     {
-     "id": "living-sage-and-bronze",
-     "name": "Sage and bronze",
-     "wall": "#C9D0C8",
-     "cabinet": "#687568",
-     "cabinetRoughness": 0.53,
-     "floor": "#9B927F",
-     "metal": "#876C4E",
-     "lightIntensity": 2.75,
-     "lightTemp": "#FFF3DF",
-     "background": "#B7C1B7",
+     "id": "living-evening",
+     "name": "Evening",
+     "time": "evening",
+     "wall": "#D8CDBD",
+     "cabinet": "#8D6D52",
+     "cabinetRoughness": 0.58,
+     "floor": "#B6A28A",
+     "metal": "#987B5E",
+     "lightIntensity": 1.8,
+     "lightTemp": "#FFB066",
+     "background": "#1E1B18",
      "camera": {
-      "x": 2.95,
-      "y": 2.45,
-      "z": 2.15
+      "x": 3.2,
+      "y": 2.2,
+      "z": 4.0
      },
      "target": {
       "x": 0,
-      "y": 1.5,
-      "z": -1.6
+      "y": 0.95,
+      "z": -0.6
      }
     }
    ]
@@ -415,15 +386,16 @@
    "tagline": "A durable focal point for welcome",
    "variants": [
     {
-     "id": "commercial-hospitality-walnut",
-     "name": "Hospitality walnut",
+     "id": "commercial-day",
+     "name": "Daylight",
+     "time": "day",
      "wall": "#DDD5C9",
      "cabinet": "#684B38",
      "cabinetRoughness": 0.59,
      "floor": "#918273",
      "metal": "#987755",
      "lightIntensity": 2.5,
-     "lightTemp": "#FFF0D5",
+     "lightTemp": "#FFF6EA",
      "background": "#C7BBAE",
      "camera": {
       "x": 3.55,
@@ -437,20 +409,21 @@
      }
     },
     {
-     "id": "commercial-cool-stone",
-     "name": "Cool stone",
-     "wall": "#D2D7D6",
-     "cabinet": "#5B6261",
-     "cabinetRoughness": 0.64,
-     "floor": "#747A79",
-     "metal": "#536261",
-     "lightIntensity": 2.1,
-     "lightTemp": "#E8F1F5",
-     "background": "#AEB7B6",
+     "id": "commercial-golden",
+     "name": "Golden hour",
+     "time": "golden",
+     "wall": "#DDD5C9",
+     "cabinet": "#684B38",
+     "cabinetRoughness": 0.59,
+     "floor": "#918273",
+     "metal": "#987755",
+     "lightIntensity": 2.35,
+     "lightTemp": "#FFC98C",
+     "background": "#C4B09C",
      "camera": {
-      "x": 4.05,
-      "y": 1.95,
-      "z": 2.95
+      "x": 3.55,
+      "y": 2.3,
+      "z": 3.45
      },
      "target": {
       "x": 0,
@@ -459,20 +432,21 @@
      }
     },
     {
-     "id": "commercial-terracotta-brass",
-     "name": "Terracotta brass",
-     "wall": "#E0D2C6",
-     "cabinet": "#8A5142",
-     "cabinetRoughness": 0.55,
-     "floor": "#A78A73",
-     "metal": "#A27E50",
-     "lightIntensity": 2.85,
-     "lightTemp": "#FFF2D9",
-     "background": "#CDB9AA",
+     "id": "commercial-evening",
+     "name": "Evening",
+     "time": "evening",
+     "wall": "#DDD5C9",
+     "cabinet": "#684B38",
+     "cabinetRoughness": 0.59,
+     "floor": "#918273",
+     "metal": "#987755",
+     "lightIntensity": 1.9,
+     "lightTemp": "#FFB066",
+     "background": "#1E1B18",
      "camera": {
-      "x": 3.1,
-      "y": 2.5,
-      "z": 3.85
+      "x": 3.55,
+      "y": 2.3,
+      "z": 3.45
      },
      "target": {
       "x": 0,

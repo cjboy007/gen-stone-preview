@@ -8,7 +8,10 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   const linenMat = new THREE.MeshStandardMaterial({ color: 0xd9cfbd, roughness: 0.95 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0xe9e4da, roughness: 0.8 });
   const ceramicMat = new THREE.MeshStandardMaterial({ color: 0xe8e6e0, roughness: 0.18 });
-  const emissiveMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: cfg.lightTemp, emissiveIntensity: 1.7 });
+  const EVE = cfg.time === 'evening';
+  const GOLD = cfg.time === 'golden';
+  const lampK = EVE ? 2.0 : GOLD ? 1.15 : 1.0;
+  const emissiveMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: cfg.lightTemp, emissiveIntensity: 1.7 * lampK });
   const rbox = helpers.rbox || helpers.box;
 
   function addBox(w, h, d, mat, x, y, z) {
@@ -65,15 +68,15 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     const shadeOut = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.19, 0.17, 40, 1, true),
       new THREE.MeshStandardMaterial({ color: cfg.metal, metalness: 0.82, roughness: 0.3, side: THREE.DoubleSide }));
     shadeOut.position.set(x, y, z); group.add(shadeOut);
-    const innerMat = emissiveMat.clone(); innerMat.side = THREE.BackSide; innerMat.emissiveIntensity = 1.0;
+    const innerMat = emissiveMat.clone(); innerMat.side = THREE.BackSide; innerMat.emissiveIntensity = 1.0 * lampK;
     const shadeIn = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.185, 0.165, 40, 1, true), innerMat);
     shadeIn.position.set(x, y, z); group.add(shadeIn);
-    const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff4e2, emissive: cfg.lightTemp, emissiveIntensity: 3.2, roughness: 0.4 });
+    const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff4e2, emissive: cfg.lightTemp, emissiveIntensity: 3.2 * lampK, roughness: 0.4 });
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.034, 20, 14), bulbMat);
     bulb.position.set(x, y - 0.045, z); group.add(bulb);
     const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.05, 20), darkMat);
     socket.position.set(x, y + 0.075, z); group.add(socket);
-    addLight('point', cfg.lightTemp, 0.45, 2.6, x, y - 0.1, z);
+    addLight('point', cfg.lightTemp, EVE ? 2.2 : GOLD ? 0.9 : 0.45, EVE ? 6 : 4, x, y - 0.1, z);
   }
 
 
@@ -101,11 +104,21 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     const wc = document.createElement('canvas'); wc.width = 256; wc.height = 256;
     const wx = wc.getContext('2d');
     const wgrad = wx.createLinearGradient(0, 0, 0, 256);
-    wgrad.addColorStop(0, '#7fb2e2'); wgrad.addColorStop(0.55, '#c9e0f2'); wgrad.addColorStop(1, '#e7e5d6');
+    const skyTop = EVE ? '#0d1524' : GOLD ? '#e08d4c' : '#7fb2e2';
+    const skyMid = EVE ? '#1c2940' : GOLD ? '#f4bd7f' : '#c9e0f2';
+    const skyBot = EVE ? '#3a3440' : GOLD ? '#f0d4ad' : '#e7e5d6';
+    const leafA = EVE ? 'rgba(8,12,16,0.94)' : GOLD ? 'rgba(48,58,38,0.85)' : 'rgba(68,98,64,0.78)';
+    const leafB = EVE ? 'rgba(14,19,23,0.9)' : GOLD ? 'rgba(76,82,52,0.8)' : 'rgba(96,124,86,0.7)';
+    wgrad.addColorStop(0, skyTop); wgrad.addColorStop(0.55, skyMid); wgrad.addColorStop(1, skyBot);
     wx.fillStyle = wgrad; wx.fillRect(0, 0, 256, 256);
-    wx.fillStyle = 'rgba(68,98,64,0.78)';
+    if (EVE || GOLD) {
+      wx.fillStyle = EVE ? 'rgba(255,222,170,0.85)' : 'rgba(255,236,190,0.95)';
+      wx.beginPath(); wx.arc(EVE ? 196 : 72, EVE ? 54 : 120, EVE ? 4 : 9, 0, Math.PI * 2); wx.fill();
+      if (GOLD) { const gg = wx.createRadialGradient(72, 120, 4, 72, 120, 70); gg.addColorStop(0, 'rgba(255,226,170,0.55)'); gg.addColorStop(1, 'rgba(255,226,170,0)'); wx.fillStyle = gg; wx.fillRect(0, 40, 180, 160); }
+    }
+    wx.fillStyle = leafA;
     for (let i = 0; i < 46; i++) { wx.beginPath(); wx.arc(Math.random() * 256, 162 + Math.random() * 40, 14 + Math.random() * 22, 0, Math.PI * 2); wx.fill(); }
-    wx.fillStyle = 'rgba(96,124,86,0.7)';
+    wx.fillStyle = leafB;
     for (let i = 0; i < 34; i++) { wx.beginPath(); wx.arc(Math.random() * 256, 186 + Math.random() * 36, 10 + Math.random() * 16, 0, Math.PI * 2); wx.fill(); }
     const skyTex = new THREE.CanvasTexture(wc); skyTex.colorSpace = THREE.SRGBColorSpace;
     addPlane(2.2, 1.9, new THREE.MeshBasicMaterial({ map: skyTex, toneMapped: false }), -4.12, 1.75, 0.25, Math.PI / 2);
@@ -118,7 +131,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.05, 1.9, 0.035, darkMat, -4.08, 1.75, 0.25);
     addBox(0.16, 0.04, 2.4, trimMat, -4.06, 0.77, 0.25);
     addBox(2.8, 0.05, 0.06, emissiveMat, 0, 2.94, -0.2);
-    addLight('point', cfg.lightTemp, 0.35, 7, 0, 2.6, 0.5);
+    addLight('point', cfg.lightTemp, EVE ? 1.7 : GOLD ? 0.7 : 0.35, 9, 0, 2.6, 0.5);
   }
 
   function kitchen() {
@@ -245,6 +258,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.05, 0.1, 0.05, metalMat, -2.03, 1.1, -2.55);
     addBox(0.05, 0.1, 0.05, metalMat, -1.37, 1.1, -2.55);
     addBox(0.34, 0.5, 0.06, linenMat, -1.75, 0.9, -2.53);
+    if (EVE) addLight('point', cfg.lightTemp, 2.0, 5.5, 0, 2.15, -2.15);
     if (helpers.furn) {
       const cp = helpers.furn('cpot', -0.78, 0.891, -2.44, 0.2, 0.15); if (cp) group.add(cp);
       const cvs = helpers.furn('cvase', 0.78, 0.891, -2.46, 0.2, 0.19); if (cvs) group.add(cvs);
@@ -311,6 +325,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.03, 0.09, 0.05, fixMat, 1.72, 1.55, -2.84);
     addBox(0.03, 0.09, 0.05, fixMat, 1.86, 1.55, -2.84);
     addBox(0.26, 0.78, 0.06, linenMat, 1.79, 1.08, -2.78);
+    if (EVE) addLight('point', cfg.lightTemp, 1.9, 6, 0, 2.55, -1.9);
     pottedPlant(-2.05, -1.6, 0.4, 0.52);
     if (helpers.furn) {
       const cp = helpers.furn('cpot', -0.52, 0.5, -2.56, 0.2, 0.14); if (cp) group.add(cp);
@@ -345,6 +360,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(1.8, 0.06, 0.48, stoneMat, 0, 0.44, -2.48);
     addCyl(0.012, 0.012, 1.55, brassMat, -2.0, 0.78, 0.6);
     addCyl(0.16, 0.16, 0.02, brassMat, -2.0, 0.01, 0.6);
+    if (EVE) addLight('point', cfg.lightTemp, 1.7, 5, -2.0, 1.62, 0.6);
     const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.26, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0xe8dcc6, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x2a1f10 }));
     shade.position.set(-2.0, 1.62, 0.6); group.add(shade);
     pottedPlant(-3.15, -1.7, 0.5, 0.78);
