@@ -62,7 +62,7 @@
      "metal": "#A98763",
      "lightIntensity": 2.0,
      "lightTemp": "#FFB066",
-     "background": "#1E1B18",
+     "background": "#121110",
      "camera": {
       "x": 3.4,
       "y": 2.3,
@@ -138,7 +138,7 @@
      "metal": "#8B6E53",
      "lightIntensity": 1.75,
      "lightTemp": "#FFB066",
-     "background": "#1E1B18",
+     "background": "#121110",
      "camera": {
       "x": 3.2,
       "y": 2.15,
@@ -214,7 +214,7 @@
      "metal": "#A6805A",
      "lightIntensity": 1.95,
      "lightTemp": "#FFB066",
-     "background": "#1E1B18",
+     "background": "#121110",
      "camera": {
       "x": 1.35,
       "y": 1.82,
@@ -290,7 +290,7 @@
      "metal": "#B08A50",
      "lightIntensity": 2.0,
      "lightTemp": "#FFB066",
-     "background": "#1E1B18",
+     "background": "#121110",
      "camera": {
       "x": 1.1,
       "y": 2.0,
@@ -366,7 +366,7 @@
      "metal": "#987B5E",
      "lightIntensity": 1.8,
      "lightTemp": "#FFB066",
-     "background": "#1E1B18",
+     "background": "#121110",
      "camera": {
       "x": 3.2,
       "y": 2.2,
@@ -442,7 +442,7 @@
      "metal": "#987755",
      "lightIntensity": 1.9,
      "lightTemp": "#FFB066",
-     "background": "#1E1B18",
+     "background": "#121110",
      "camera": {
       "x": 3.55,
       "y": 2.3,

@@ -10,7 +10,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   const ceramicMat = new THREE.MeshStandardMaterial({ color: 0xe8e6e0, roughness: 0.18 });
   const EVE = cfg.time === 'evening';
   const GOLD = cfg.time === 'golden';
-  const lampK = EVE ? 2.0 : GOLD ? 1.15 : 1.0;
+  const lampK = EVE ? 2.6 : GOLD ? 0.85 : 0.4;
   const emissiveMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: cfg.lightTemp, emissiveIntensity: 1.7 * lampK });
   const rbox = helpers.rbox || helpers.box;
 
@@ -39,6 +39,8 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   }
 
   function chair(x, z, rotation = 0) {
+    const mc = helpers.furn && helpers.furn('chair', x, 0, z, rotation, 0.9);
+    if (mc) { group.add(mc); return; }
     const g = new THREE.Group();
     g.add(rbox(0.46, 0.05, 0.44, 0.025, upholsteryMat, 0, 0.46, 0));
     const back = rbox(0.44, 0.34, 0.05, 0.024, upholsteryMat, 0, 0.67, -0.2);
@@ -76,7 +78,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     bulb.position.set(x, y - 0.045, z); group.add(bulb);
     const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.05, 20), darkMat);
     socket.position.set(x, y + 0.075, z); group.add(socket);
-    addLight('point', cfg.lightTemp, EVE ? 2.2 : GOLD ? 0.9 : 0.45, EVE ? 6 : 4, x, y - 0.1, z);
+    addLight('point', cfg.lightTemp, EVE ? 6.0 : GOLD ? 0.9 : 0.4, EVE ? 4.5 : 4, x, y - 0.1, z);
   }
 
 
@@ -121,7 +123,8 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     wx.fillStyle = leafB;
     for (let i = 0; i < 34; i++) { wx.beginPath(); wx.arc(Math.random() * 256, 186 + Math.random() * 36, 10 + Math.random() * 16, 0, Math.PI * 2); wx.fill(); }
     const skyTex = new THREE.CanvasTexture(wc); skyTex.colorSpace = THREE.SRGBColorSpace;
-    addPlane(2.2, 1.9, new THREE.MeshBasicMaterial({ map: skyTex, toneMapped: false }), -4.12, 1.75, 0.25, Math.PI / 2);
+    const winTex = helpers.windowTex ? helpers.windowTex(cfg.time) : null;
+    addPlane(2.2, 1.9, new THREE.MeshBasicMaterial({ map: winTex || skyTex, toneMapped: false }), -4.12, 1.75, 0.25, Math.PI / 2);
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.10, envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: 0.03, depthWrite: false });
     addPlane(2.2, 1.9, glassMat, -4.115, 1.75, 0.25, Math.PI / 2);
     addBox(0.06, 0.06, 2.3, darkMat, -4.1, 2.7, 0.25);
@@ -131,7 +134,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.05, 1.9, 0.035, darkMat, -4.08, 1.75, 0.25);
     addBox(0.16, 0.04, 2.4, trimMat, -4.06, 0.77, 0.25);
     addBox(2.8, 0.05, 0.06, emissiveMat, 0, 2.94, -0.2);
-    addLight('point', cfg.lightTemp, EVE ? 1.7 : GOLD ? 0.7 : 0.35, 9, 0, 2.6, 0.5);
+    addLight('point', cfg.lightTemp, EVE ? 1.0 : GOLD ? 0.7 : 0.35, 9, 0, 2.6, 0.5);
   }
 
   function kitchen() {
@@ -171,9 +174,17 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
       addBox(0.018, 0.62, 0.02, darkMat, x, 2.05, -2.49);
       addBox(0.12, 0.025, 0.035, metalMat, x + 0.18, 1.92, -2.46);
     }
-    addCyl(0.075, 0.075, 0.2, ceramicMat, 1.55, 1.32, -2.35);
-    addCyl(0.06, 0.06, 0.16, ceramicMat, 1.34, 1.3, -2.38);
-    addBox(0.36, 0.02, 0.24, new THREE.MeshStandardMaterial({ color: 0xb08b5e, roughness: 0.7 }), 0.75, 1.232, -2.3);
+    let shelfProps = false;
+    if (helpers.furn) {
+      const c1 = helpers.furn('cvase', 1.55, 1.22, -2.35, 0.3, 0.2); if (c1) { group.add(c1); shelfProps = true; }
+      const c2 = helpers.furn('cpot', 1.32, 1.22, -2.38, 0.1, 0.16); if (c2) { group.add(c2); shelfProps = true; }
+      const bd2 = helpers.furn('board', 0.72, 1.222, -2.3, 1.2, 0.024); if (bd2) { group.add(bd2); shelfProps = true; }
+    }
+    if (!shelfProps) {
+      addCyl(0.075, 0.075, 0.2, ceramicMat, 1.55, 1.32, -2.35);
+      addCyl(0.06, 0.06, 0.16, ceramicMat, 1.34, 1.3, -2.38);
+      addBox(0.36, 0.02, 0.24, new THREE.MeshStandardMaterial({ color: 0xb08b5e, roughness: 0.7 }), 0.75, 1.232, -2.3);
+    }
     for (const x of [-0.85, 0, 0.85]) pendant(x, 0, 2.42);
     stool(-0.75, 0.95, Math.PI);
     stool(0.75, 0.95, Math.PI);
@@ -228,6 +239,15 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
 
   function bathroom() {
     const z0 = -2.52;
+    // far wall behind camera + framed print, so the mirror reflects a room instead of empty fog
+    const farWallMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(cfg.wall).multiplyScalar(0.74) });
+    addBox(8.4, 3, 0.12, farWallMat, 0, 1.5, 2.94).castShadow = false;
+    addBox(1.3, 1.5, 0.04, new THREE.MeshBasicMaterial({ color: 0x9c7c58 }), -2.9, 2.02, 2.86).castShadow = false;
+    addBox(1.14, 1.34, 0.02, new THREE.MeshBasicMaterial({ color: 0xe8dfcc }), -2.9, 2.02, 2.83).castShadow = false;
+    addBox(0.72, 0.44, 0.014, new THREE.MeshBasicMaterial({ color: 0x7f8c78 }), -2.9, 2.12, 2.82).castShadow = false;
+    addBox(0.94, 0.2, 0.014, new THREE.MeshBasicMaterial({ color: 0x3d3428 }), -2.9, 1.72, 2.82).castShadow = false;
+    addBox(0.5, 0.06, 0.04, new THREE.MeshBasicMaterial({ color: 0x2b2620 }), -1.9, 1.5, 2.86).castShadow = false;
+    addBox(0.42, 0.72, 0.03, new THREE.MeshBasicMaterial({ color: 0xa9a08f }), -1.9, 1.12, 2.84).castShadow = false;
     addBox(2.2, 0.06, 0.62, stoneMat, 0, 0.86, z0);
     addBox(2.05, 0.82, 0.55, cabinetMat, 0, 0.41, z0);
     for (const x of [-0.35, 0.35]) addBox(0.012, 0.74, 0.02, darkMat, x, 0.42, z0 + 0.285);
@@ -245,7 +265,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addCyl(0.02, 0.02, 0.06, brassMat, 0, 1.16, z0 + 0.04);
     addBox(0.012, 0.07, 0.012, brassMat, 0.07, 1.15, z0 - 0.16);
     addBox(1.4, 1.14, 0.05, cabinetMat, 0, 1.92, -2.78);
-    addPlane(1.26, 1.0, new THREE.MeshStandardMaterial({ color: 0xd6dedd, metalness: 1, roughness: 0.05, envMapIntensity: 1.4 }), 0, 1.92, -2.74);
+    const mirror = addPlane(1.26, 1.0, new THREE.MeshStandardMaterial({ color: 0xdfe7e6, metalness: 1, roughness: 0.02, envMapIntensity: 1.4 }), 0, 1.92, -2.74); mirror.userData.mirror = true;
     addBox(0.9, 0.035, 0.13, cabinetMat, 0, 1.28, -2.74);
     addBox(0.04, 0.1, 0.1, metalMat, -0.38, 1.23, -2.74);
     addBox(0.04, 0.1, 0.1, metalMat, 0.38, 1.23, -2.74);
@@ -258,7 +278,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.05, 0.1, 0.05, metalMat, -2.03, 1.1, -2.55);
     addBox(0.05, 0.1, 0.05, metalMat, -1.37, 1.1, -2.55);
     addBox(0.34, 0.5, 0.06, linenMat, -1.75, 0.9, -2.53);
-    if (EVE) addLight('point', cfg.lightTemp, 2.0, 5.5, 0, 2.15, -2.15);
+    if (EVE) addLight('point', cfg.lightTemp, 5.0, 4.0, 0, 2.15, -2.15);
     if (helpers.furn) {
       const cp = helpers.furn('cpot', -0.78, 0.891, -2.44, 0.2, 0.15); if (cp) group.add(cp);
       const cvs = helpers.furn('cvase', 0.78, 0.891, -2.46, 0.2, 0.19); if (cvs) group.add(cvs);
@@ -291,7 +311,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addCyl(0.025, 0.025, 0.12, new THREE.MeshStandardMaterial({ color: 0xd8d2c4, roughness: 0.3 }), 0.62, 1.28, -2.75);
     addCyl(0.022, 0.022, 0.1, new THREE.MeshStandardMaterial({ color: 0x8a6a4e, roughness: 0.35 }), 0.74, 1.27, -2.75);
     // glass screen: fixed panel plus hinged door, slim brass channels
-    const glassMat2 = new THREE.MeshPhysicalMaterial({ color: 0xdcecea, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.27, envMapIntensity: 1.9, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false });
+    const glassMat2 = new THREE.MeshPhysicalMaterial({ color: 0xd6e8e5, roughness: 0.02, metalness: 0.18, transparent: true, opacity: 0.24, envMapIntensity: 2.4, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false });
     addPlane(1.86, 2.24, glassMat2, 0, 1.18, -1.32);
     addBox(1.9, 0.03, 0.03, fixMat, 0, 2.3, -1.32);
     const edgeMat = new THREE.MeshStandardMaterial({ color: 0x9dc0ba, roughness: 0.2, metalness: 0, transparent: true, opacity: 0.8 });
@@ -325,7 +345,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(0.03, 0.09, 0.05, fixMat, 1.72, 1.55, -2.84);
     addBox(0.03, 0.09, 0.05, fixMat, 1.86, 1.55, -2.84);
     addBox(0.26, 0.78, 0.06, linenMat, 1.79, 1.08, -2.78);
-    if (EVE) addLight('point', cfg.lightTemp, 1.9, 6, 0, 2.55, -1.9);
+    if (EVE) addLight('point', cfg.lightTemp, 4.2, 4.5, 0, 2.55, -1.9);
     pottedPlant(-2.05, -1.6, 0.4, 0.52);
     if (helpers.furn) {
       const cp = helpers.furn('cpot', -0.52, 0.5, -2.56, 0.2, 0.14); if (cp) group.add(cp);
@@ -360,7 +380,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(1.8, 0.06, 0.48, stoneMat, 0, 0.44, -2.48);
     addCyl(0.012, 0.012, 1.55, brassMat, -2.0, 0.78, 0.6);
     addCyl(0.16, 0.16, 0.02, brassMat, -2.0, 0.01, 0.6);
-    if (EVE) addLight('point', cfg.lightTemp, 1.7, 5, -2.0, 1.62, 0.6);
+    if (EVE) addLight('point', cfg.lightTemp, 3.4, 4.0, -2.0, 1.62, 0.6);
     const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.26, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0xe8dcc6, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x2a1f10 }));
     shade.position.set(-2.0, 1.62, 0.6); group.add(shade);
     pottedPlant(-3.15, -1.7, 0.5, 0.78);
@@ -379,11 +399,17 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     const bottleMats = [0x536c55, 0x7a4a2e, 0x3d4d63, 0x8a7a55];
     for (const y of [1.2, 1.75, 2.3]) {
       addBox(3.3, 0.06, 0.42, cabinetMat, 0, y, -2.55);
-      let i = 0;
-      for (const x of [-1.45, -0.5, 0.5, 1.45]) {
-        addCyl(0.085, 0.085, 0.3, new THREE.MeshStandardMaterial({ color: bottleMats[i % 4], roughness: 0.25 }), x, y + 0.18, -2.55);
-        addCyl(0.04, 0.04, 0.1, brassMat, x, y + 0.38, -2.55);
-        i++;
+      if (helpers.furn) {
+        for (const x of [-1.45, -0.5, 0.5, 1.45]) {
+          const wb = helpers.furn('wine', x, y + 0.03, -2.55, 0.3, 0.3); if (wb) group.add(wb);
+        }
+      } else {
+        let i = 0;
+        for (const x of [-1.45, -0.5, 0.5, 1.45]) {
+          addCyl(0.085, 0.085, 0.3, new THREE.MeshStandardMaterial({ color: bottleMats[i % 4], roughness: 0.25 }), x, y + 0.18, -2.55);
+          addCyl(0.04, 0.04, 0.1, brassMat, x, y + 0.38, -2.55);
+          i++;
+        }
       }
     }
     for (const x of [-1, 0, 1]) pendant(x, -0.55, 2.38);

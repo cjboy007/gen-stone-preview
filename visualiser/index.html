@@ -69,7 +69,7 @@ body.vis-ready .v-panel{visibility:visible}
 .btn-primary:hover{background:#ea551d;color:#0d0d0c;transform:translateY(-1px)}
 .btn-secondary{background:rgba(22,22,20,.88);color:var(--ink);border:1px solid #4a463f;backdrop-filter:blur(8px)}
 .btn-secondary:hover{background:#ea551d;border-color:#ea551d;color:#0d0d0c}
-.btn-ghost{background:transparent;color:var(--ink-2);border:1px solid transparent}
+.btn-ghost{background:rgba(13,13,12,.62);color:var(--ink);border:1px solid rgba(243,239,232,.22);backdrop-filter:blur(8px)}
 .btn-ghost:hover{background:#ea551d;color:#0d0d0c}
 .v-hint{position:absolute;right:16px;bottom:18px;background:var(--glass);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font:500 11px/1.2 var(--sans);letter-spacing:.06em;color:var(--ink-2);pointer-events:none}
 
@@ -110,7 +110,7 @@ body.vis-ready .v-panel{visibility:visible}
 .v-search::placeholder{color:var(--ink-3)}
 .v-search:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(63,168,125,.28)}
 #materialChips{margin-top:10px}
-.slab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 20px 110px}
+.slab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 20px 170px}
 .slab{position:relative;padding:0;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:center;color:var(--ink);font-family:var(--sans);transition:border-color .18s,transform .18s,box-shadow .18s,background .18s}
 .slab:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5);background:var(--surface-h)}
 .slab img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .25s;background:#111}
@@ -185,7 +185,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
 .v-hint{display:none}
 .btn{min-height:42px;padding:0 12px;font-size:12px}
 .chip{min-height:44px}
-.slab-grid{padding:12px 16px 16px}
+.slab-grid{padding:12px 16px 150px}
 .slab-toolbar{padding:12px 16px 10px}
 .slab-zoom{width:32px;height:32px}
 .panel-section,.panel-sticky{padding:12px 16px}
@@ -310,6 +310,7 @@ const FINISHES = ['Polished', 'Honed', 'Matte'];
 const state = { scene: 'kitchen', variant: null, slab: null, finish: 'Polished', scenes: [], slabs: [], data: null };
 
 let renderer, scene, camera, controls, sun, hemi, fillLight, roomGroup, envTex, pmrem, composer = null, gtao = null;
+let cubeCam = null, cubeRT = null, _mirrorTimer = 0;
 let needsRender = true;
 let stoneMat = null, roomKey = '';
 
@@ -388,7 +389,7 @@ function initGL() {
   controls.enablePan = false;
   controls.zoomToCursor = true;
   window.__visCam = () => ({ dist: +camera.position.distanceTo(controls.target).toFixed(3), target: controls.target.toArray().map(v => +v.toFixed(3)), cam: camera.position.toArray().map(v => +v.toFixed(3)) });
-  window.__VIS = { get roomGroup() { return roomGroup; }, state };
+  window.__VIS = { get roomGroup() { return roomGroup; }, state, get renderer() { return renderer; }, get cubeRT() { return cubeRT; } };
   pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
   hemi = new THREE.HemisphereLight(0xffffff, 0x2a2620, 0.5); scene.add(hemi);
@@ -501,15 +502,17 @@ const MODELDEF = {
   bowl: ['wooden_bowl_01/wooden_bowl_01_opt.gltf', 0.095],
   cvase: ['ceramic_vase_03/ceramic_vase_03_opt.gltf', 0.2],
   cpot: ['ceramic_pot/ceramic_pot_opt.gltf', 0.15],
-  armchair: ['modern_arm_chair_01/modern_arm_chair_01_opt.gltf', 0.76]
+  armchair: ['modern_arm_chair_01/modern_arm_chair_01_opt.gltf', 0.76],
+  chair: ['dining_chair_02/dining_chair_02_1k.gltf', 0.82]
 };
 let envWarm = null, envDay = null;
+const WINDOWTEX = {};
 
 const tl = new THREE.TextureLoader();
 const rgbe = new RGBELoader();
 const gl = new GLTFLoader();
 gl.setMeshoptDecoder(MeshoptDecoder);
-const MODEL_USE = { kitchen: ['stool', 'vase', 'plant', 'board', 'kettle', 'bowl'], dining: ['vase', 'plant', 'wine', 'bowl'], bathroom: ['cpot', 'cvase'], shower: ['cpot', 'plant'], living: ['plant', 'cvase', 'armchair'], commercial: ['stool', 'plant', 'cpot', 'bowl'] };
+const MODEL_USE = { kitchen: ['stool', 'vase', 'plant', 'board', 'kettle', 'bowl'], dining: ['vase', 'plant', 'wine', 'bowl', 'chair'], bathroom: ['cpot', 'cvase'], shower: ['cpot', 'plant'], living: ['plant', 'cvase', 'armchair'], commercial: ['stool', 'plant', 'cpot', 'bowl', 'wine'] };
 const _jobs = {};
 function once(key, fn) { if (!_jobs[key]) _jobs[key] = Promise.resolve().then(fn); return _jobs[key]; }
 function loadEnv(kind) {
@@ -521,6 +524,13 @@ function loadEnv(kind) {
     if (kind === 'warm') envWarm = t; else envDay = t;
     return t;
   });
+}
+function loadWin(kind) {
+  return once('win:' + kind, async () => {
+    const t = await tl.loadAsync('../assets/img/vis/window-' + kind + '.webp');
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    WINDOWTEX[kind] = t; return t;
+  }).catch(() => null);
 }
 function loadModel(k) {
   return once('model:' + k, async () => {
@@ -541,6 +551,7 @@ function loadSceneModels(sceneId) {
 }
 async function loadAssets() {
   const jobs = [loadEnv('day').catch((e) => console.warn('hdr', e))];
+
   for (const [k, [id, rx, ry]] of Object.entries(TEXDEF)) {
     jobs.push(once('tex:' + k, async () => {
       const [d, n, r] = await Promise.all([
@@ -722,6 +733,7 @@ async function assembleRoom(cfg, withAO) {
     cyl: (r1, r2, h, m, x, y, z) => { const me = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 24), m); me.position.set(x, y, z); return me; },
     tex: (color, kind) => { const key = kind + color; if (hlpTex[key]) return hlpTex[key]; let tt; if (kind === 'wood') tt = woodTex(color); else if (kind === 'plank') tt = floorTex(color); else tt = plasterTex(color); hlpTex[key] = tt; return tt; },
     pbr: (color, kind, rx, ry) => pbrMat(kind === 'plank' ? 'plank' : kind === 'wood' ? 'wood' : 'plaster', color, rx || 1, ry || 1),
+    windowTex: (t) => WINDOWTEX[t] || null,
     furn: (kind, x, y, z, ry, h) => furn(kind, x, y, z, ry, h),
     rbox: (w, h, d, r, m, x, y, z) => {
       const ww = w / 2, hh = h / 2, rr = Math.min(r, ww, hh);
@@ -750,19 +762,56 @@ function timeOf(cfg) {
   return /evening|charcoal|amber|terracotta|ink|deep/i.test((cfg && (cfg.id + ' ' + cfg.name)) || '') ? 'evening' : 'day';
 }
 
+function scaleEnv(k) {
+  const seen = new Set();
+  const apply = (m) => {
+    if (!m || seen.has(m)) return;
+    seen.add(m);
+    if (m.userData.__e0 === undefined) m.userData.__e0 = (m.envMapIntensity === undefined ? 1 : m.envMapIntensity);
+    m.envMapIntensity = m.userData.__e0 * k;
+  };
+  if (roomGroup) roomGroup.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(apply); });
+  if (stoneMat) apply(stoneMat);
+}
+
+function refreshMirror() {
+  let m = null;
+  if (roomGroup) roomGroup.traverse((o) => { if (o.isMesh && o.userData && o.userData.mirror) m = o; });
+  if (!m) return;
+  if (!cubeRT) {
+    cubeRT = new THREE.WebGLCubeRenderTarget(512, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    cubeRT.texture.colorSpace = THREE.SRGBColorSpace;
+    cubeCam = new THREE.CubeCamera(0.05, 40, cubeRT);
+    scene.add(cubeCam);
+  }
+  const p = new THREE.Vector3(); m.getWorldPosition(p);
+  cubeCam.position.set(p.x, p.y, p.z + 0.03);
+  m.visible = false;
+  cubeCam.update(renderer, scene);
+  m.visible = true;
+  m.material.envMap = cubeRT.texture;
+  const ev = timeOf(currentCfg()) === 'evening';
+  m.material.emissive.set(ev ? '#8a5a2a' : '#000000');
+  m.material.emissiveIntensity = ev ? 1.1 : 0;
+  m.material.needsUpdate = true;
+  needsRender = true;
+}
+function refreshMirrorSoon() { clearTimeout(_mirrorTimer); _mirrorTimer = setTimeout(refreshMirror, 160); }
+
 function applySceneLook(cfg, setCamera) {
   const tl = timeOf(cfg);
   const evening = tl === 'evening', golden = tl === 'golden';
   scene.environment = ((evening || golden) ? envWarm : envDay) || envDay || envWarm || null;
   scene.background.set(cfg.background);
   scene.fog = new THREE.Fog(cfg.background, evening ? 7 : 9, evening ? 18 : 22);
-  hemi.color.set(cfg.lightTemp); hemi.intensity = evening ? 0.03 : golden ? 0.08 : 0.12;
+  hemi.color.set(cfg.lightTemp); hemi.intensity = evening ? 0.006 : golden ? 0.08 : 0.12;
   sun.color.set(evening ? '#FFB268' : golden ? '#FFD2A0' : cfg.lightTemp);
-  sun.intensity = cfg.lightIntensity * (evening ? 0.06 : golden ? 0.62 : 0.95);
+  sun.intensity = cfg.lightIntensity * (evening ? 0 : golden ? 0.62 : 0.95);
   sun.position.set(golden ? -2.6 : 3.4, evening ? 2.6 : golden ? 3.5 : 5.2, golden ? 3.0 : 3.6);
   sun.target.position.set(0, 0.8, 0); sun.target.updateMatrixWorld();
-  if (fillLight) fillLight.intensity = evening ? 0.05 : golden ? 0.26 : 0.45;
-  renderer.toneMappingExposure = evening ? 0.54 : golden ? 0.47 : 0.42 + (cfg.lightIntensity - 2.2) * 0.03;
+  if (fillLight) fillLight.intensity = evening ? 0 : golden ? 0.26 : 0.45;
+  scaleEnv(evening ? 0.1 : golden ? 0.85 : 1);
+  renderer.toneMappingExposure = evening ? 0.88 : golden ? 0.47 : 0.42 + (cfg.lightIntensity - 2.2) * 0.03;
   if (setCamera) {
     camera.position.set(cfg.camera.x, cfg.camera.y * 0.88, cfg.camera.z);
     controls.target.set(cfg.target.x, cfg.target.y, cfg.target.z);
@@ -788,6 +837,7 @@ async function rebuild() {
     stoneFinish(stoneMat, state.finish);
     stoneMat.map = tex; stoneMat.needsUpdate = true;
     needsRender = true; window.__visStage = 'done'; window.__visFrame = 'tex';
+    refreshMirrorSoon();
     _hiSlabKey = '';
     setTimeout(upgradeSlabHi, 700);
     return;
@@ -823,6 +873,7 @@ async function rebuild() {
   await Promise.all([
     loadAssets().catch(() => {}),
     loadEnv(warm ? 'warm' : 'day').catch(() => null),
+    loadWin(timeOf(cfg)).catch(() => null),
     missing.length ? loadSceneModels(state.scene) : Promise.resolve(),
     fullP
   ]);
@@ -838,6 +889,7 @@ async function rebuild() {
   _shellRatio = false; resize();
   applySceneLook(cfg, false);
   roomReady = true;
+  refreshMirrorSoon();
   window.__visFrame = 'tex'; window.__visStage = 'done'; T.tex = Math.round(performance.now() - T.t0);
   renderNow();
   _hiSlabKey = '';
