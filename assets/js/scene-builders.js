@@ -219,8 +219,13 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     addBox(2.05, 0.82, 0.55, cabinetMat, 0, 0.41, z0);
     for (const x of [-0.35, 0.35]) addBox(0.012, 0.74, 0.02, darkMat, x, 0.42, z0 + 0.285);
     addBox(2.0, 0.55, 0.03, stoneMat, 0, 1.16, -2.82);
-    addCyl(0.27, 0.2, 0.11, ceramicMat, 0, 0.94, z0 + 0.03);
-    addCyl(0.02, 0.02, 0.02, brassMat, 0, 0.892, z0 + 0.03);
+    // vessel basin: lathed bowl with an open cavity, wall thickness and rim
+    const bp = [[0.001, 0.0], [0.155, 0.0], [0.19, 0.018], [0.235, 0.075], [0.262, 0.132], [0.262, 0.148], [0.243, 0.148], [0.224, 0.085], [0.18, 0.03], [0.15, 0.022], [0.001, 0.022]].map(([r, y]) => new THREE.Vector2(r, y));
+    const basin = new THREE.Mesh(new THREE.LatheGeometry(bp, 48), new THREE.MeshStandardMaterial({ color: 0xe8e6e0, roughness: 0.14, side: THREE.DoubleSide }));
+    basin.position.set(0, 0.89, z0 + 0.03);
+    group.add(basin);
+    addCyl(0.022, 0.022, 0.006, brassMat, 0, 0.913, z0 + 0.03);
+    addCyl(0.006, 0.006, 0.004, darkMat, 0, 0.918, z0 + 0.03);
     addCyl(0.045, 0.045, 0.025, brassMat, 0, 0.9, z0 - 0.16);
     addCyl(0.024, 0.024, 0.3, brassMat, 0, 1.04, z0 - 0.16);
     addBox(0.042, 0.04, 0.22, brassMat, 0, 1.19, z0 - 0.06);
@@ -243,6 +248,72 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     if (helpers.furn) {
       const cp = helpers.furn('cpot', -0.78, 0.891, -2.44, 0.2, 0.15); if (cp) group.add(cp);
       const cvs = helpers.furn('cvase', 0.78, 0.891, -2.46, 0.2, 0.19); if (cvs) group.add(cvs);
+    }
+  }
+
+  function shower() {
+    const fixMat = new THREE.MeshStandardMaterial({ color: cfg.metal, metalness: 0.9, roughness: 0.26 });
+    // large-format tile floor over the dry area
+    addBox(8.28, 0.02, 5.68, new THREE.MeshStandardMaterial({ color: cfg.floor, roughness: 0.68 }), 0, 0.011, 0);
+    const grout = new THREE.MeshStandardMaterial({ color: 0x4f4b44, roughness: 0.95 });
+    for (const gx of [-2.76, -1.38, 0, 1.38, 2.76]) addBox(0.014, 0.004, 5.68, grout, gx, 0.0225, 0);
+    for (const gz of [-1.4, 0.1]) addBox(8.28, 0.004, 0.014, grout, 0, 0.0225, gz);
+    // full-height slab feature wall behind the enclosure
+    addBox(2.5, 2.78, 0.06, stoneMat, 0, 1.39, -2.82);
+    // slab shower floor with a linear drain at the glass line
+    addBox(1.9, 0.06, 1.5, stoneMat, 0, 0.03, -2.07);
+    addBox(1.62, 0.014, 0.045, darkMat, 0, 0.066, -1.4);
+    // slab bench: floating top on two slab legs
+    addBox(1.5, 0.08, 0.42, stoneMat, 0, 0.46, -2.56);
+    for (const bx of [-0.62, 0.62]) addBox(0.1, 0.42, 0.36, stoneMat, bx, 0.27, -2.58);
+    // wall niche: stone shelf, brass trim, warm shadowed back
+    const nicheMat = new THREE.MeshStandardMaterial({ color: 0x9a958a, roughness: 0.85 });
+    addBox(0.64, 0.44, 0.012, nicheMat, 0.62, 1.44, -2.783);
+    addBox(0.68, 0.03, 0.1, stoneMat, 0.62, 1.21, -2.755);
+    addBox(0.66, 0.014, 0.02, fixMat, 0.62, 1.667, -2.775);
+    addBox(0.66, 0.014, 0.02, fixMat, 0.62, 1.213, -2.775);
+    for (const tx of [0.29, 0.95]) addBox(0.014, 0.47, 0.02, fixMat, tx, 1.44, -2.775);
+    addCyl(0.03, 0.03, 0.16, new THREE.MeshStandardMaterial({ color: 0x3d4d44, roughness: 0.35 }), 0.5, 1.3, -2.755);
+    addCyl(0.025, 0.025, 0.12, new THREE.MeshStandardMaterial({ color: 0xd8d2c4, roughness: 0.3 }), 0.62, 1.28, -2.75);
+    addCyl(0.022, 0.022, 0.1, new THREE.MeshStandardMaterial({ color: 0x8a6a4e, roughness: 0.35 }), 0.74, 1.27, -2.75);
+    // glass screen: fixed panel plus hinged door, slim brass channels
+    const glassMat2 = new THREE.MeshPhysicalMaterial({ color: 0xdcecea, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.27, envMapIntensity: 1.9, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false });
+    addPlane(1.86, 2.24, glassMat2, 0, 1.18, -1.32);
+    addBox(1.9, 0.03, 0.03, fixMat, 0, 2.3, -1.32);
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0x9dc0ba, roughness: 0.2, metalness: 0, transparent: true, opacity: 0.8 });
+    addBox(1.86, 0.012, 0.012, edgeMat, 0, 0.062, -1.32);
+    addBox(0.012, 2.24, 0.012, edgeMat, 0.3, 1.18, -1.32);
+    addBox(0.012, 2.24, 0.012, edgeMat, -0.92, 1.18, -1.32);
+    addBox(0.028, 2.24, 0.028, fixMat, -0.92, 1.18, -1.32);
+    addBox(0.022, 2.22, 0.022, fixMat, 0.3, 1.18, -1.32);
+    addCyl(0.011, 0.011, 0.42, fixMat, 0.38, 1.2, -1.295);
+    addBox(0.02, 0.02, 0.06, fixMat, 0.38, 1.4, -1.3);
+    addBox(0.02, 0.02, 0.06, fixMat, 0.38, 1.0, -1.3);
+    // rain head on a wall arm
+    const arm = addCyl(0.016, 0.016, 0.32, fixMat, 0.02, 2.2, -2.66);
+    arm.rotation.x = Math.PI / 2;
+    addCyl(0.14, 0.14, 0.022, fixMat, 0.02, 2.2, -2.5);
+    addCyl(0.028, 0.028, 0.1, fixMat, 0.02, 2.15, -2.5);
+    // round mixer with lever
+    const mix = addCyl(0.085, 0.085, 0.028, fixMat, 0.72, 1.12, -2.765);
+    mix.rotation.x = Math.PI / 2;
+    addBox(0.026, 0.11, 0.03, fixMat, 0.72, 1.12, -2.735);
+    addCyl(0.05, 0.05, 0.02, fixMat, 0.72, 0.9, -2.765).rotation.x = Math.PI / 2;
+    // hand shower on a riser rail
+    addCyl(0.011, 0.011, 0.6, fixMat, -0.72, 1.66, -2.765);
+    addCyl(0.032, 0.032, 0.13, fixMat, -0.72, 1.74, -2.72);
+    // towel bar with a linen towel outside the screen
+    const bar = addCyl(0.011, 0.011, 0.62, metalMat, -1.62, 1.28, -2.74);
+    bar.rotation.z = Math.PI / 2;
+    addBox(0.36, 0.5, 0.035, linenMat, -1.62, 1.03, -2.71);
+    addBox(0.36, 0.05, 0.05, linenMat, -1.62, 1.29, -2.7);
+    // robe hooks on the right of the feature wall
+    addBox(0.03, 0.09, 0.05, fixMat, 1.72, 1.55, -2.84);
+    addBox(0.03, 0.09, 0.05, fixMat, 1.86, 1.55, -2.84);
+    addBox(0.26, 0.78, 0.06, linenMat, 1.79, 1.08, -2.78);
+    pottedPlant(-2.05, -1.6, 0.4, 0.52);
+    if (helpers.furn) {
+      const cp = helpers.furn('cpot', -0.52, 0.5, -2.56, 0.2, 0.14); if (cp) group.add(cp);
     }
   }
 
@@ -314,6 +385,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   if (sceneId === 'kitchen') kitchen();
   else if (sceneId === 'dining') dining();
   else if (sceneId === 'bathroom') bathroom();
+  else if (sceneId === 'shower') shower();
   else if (sceneId === 'living') living();
   else if (sceneId === 'commercial') commercial();
 

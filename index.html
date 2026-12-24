@@ -1339,6 +1339,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .filter-field--search{grid-column:1 / -1}
 }
+/* homepage 3D visualiser band: compact, real tool screenshot */
+.vis-band{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:linear-gradient(180deg,#111110,#0b0b0a)}
+.vis-band-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:40px;align-items:center;padding-block:44px}
+.vis-band h2{font-size:clamp(1.7rem,2.6vw,2.35rem);line-height:1.08;margin:10px 0 14px;text-wrap:balance}
+.vis-band p{color:var(--ink-muted);max-width:500px;font-size:.975rem;line-height:1.62}
+.vis-band .btn-row{margin-top:20px}
+.vis-band-media{display:block;border:1px solid var(--rule-strong);background:#0d0d0c;overflow:hidden}
+.vis-band-media img{display:block;width:100%;height:auto;aspect-ratio:16/9.4;object-fit:cover;object-position:center;transition:opacity .25s ease}
+.vis-band-media:hover img{opacity:.9}
+@media(max-width:860px){
+  .vis-band-grid{grid-template-columns:1fr;gap:22px;padding-block:32px}
+  .vis-band h2{font-size:clamp(1.55rem,5.4vw,2rem)}
+  .vis-band p{max-width:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"]}, {"@type": "WebSite", "@id": "https://cjboy007.github.io/gen-stone-preview/#website", "url": "https://cjboy007.github.io/gen-stone-preview/", "name": "Gen Stone Australia", "publisher": {"@id": "https://cjboy007.github.io/gen-stone-preview/#org"}}, {"@type": "ItemList", "name": "Zero silica and porcelain slab collections", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Exotic Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/exotic/"}, {"@type": "ListItem", "position": 2, "name": "Luxury Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/luxury/"}, {"@type": "ListItem", "position": 3, "name": "Designer Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/designer/"}, {"@type": "ListItem", "position": 4, "name": "Premium Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/premium/"}, {"@type": "ListItem", "position": 5, "name": "Deluxe Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/deluxe/"}, {"@type": "ListItem", "position": 6, "name": "Essential Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/essential/"}, {"@type": "ListItem", "position": 7, "name": "Opulence Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/opulence/"}, {"@type": "ListItem", "position": 8, "name": "Tempest Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/tempest/"}, {"@type": "ListItem", "position": 9, "name": "Grandeur Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/grandeur/"}, {"@type": "ListItem", "position": 10, "name": "Classic Collection", "url": "https://cjboy007.github.io/gen-stone-preview/collections/classic/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What materials do you supply?", "acceptedAnswer": {"@type": "Answer", "text": "Gen Stone supplies zero-silica engineered stone in 20 mm and porcelain (sintered stone) in 12 mm, in 3200 × 1600 mm slabs. Selected porcelain designs are also available in 6 mm."}}, {"@type": "Question", "name": "What finishes are available?", "acceptedAnswer": {"@type": "Answer", "text": "Polished, honed and matte, depending on the design. Polished reflects light, honed is low-sheen, and matte has no gloss."}}, {"@type": "Question", "name": "Can I order free samples?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free samples are available across Victoria. Request them online, by phone on +61 3 9701 0984 or by email."}}, {"@type": "Question", "name": "How long do custom orders take?", "acceptedAnswer": {"@type": "Answer", "text": "Custom orders are typically fulfilled in 1–2 weeks. Contact the trade desk to confirm lead times for your job."}}, {"@type": "Question", "name": "Can I customise slab size or colour?", "acceptedAnswer": {"@type": "Answer", "text": "No. Slabs are supplied in set 3200 × 1600 mm designs; masons cut to project size."}}, {"@type": "Question", "name": "Do I need a stonemason to install the slab?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use a qualified stonemason for handling, cutting and installation."}}]}]}</script>
 </head><body>
@@ -1387,17 +1401,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
       </div>
     </section>
 
-    <section class="section" id="visualiser" aria-labelledby="vis-heading" style="border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:linear-gradient(180deg,#111110,#0b0b0a)">
-      <div class="wrap" style="display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-block:64px">
-        <div>
+    <section class="vis-band" id="visualiser" aria-labelledby="vis-heading">
+      <div class="wrap vis-band-grid">
+        <div class="vis-band-copy">
           <p class="eyebrow">3D Visualiser</p>
-          <h2 id="vis-heading" style="font-size:clamp(2rem,4vw,3.2rem)">Preview a Slab Before You Quote</h2>
-          <p style="color:var(--ink-muted);max-width:560px">Test any of our 77 slabs on a kitchen island, vanity, dining table or feature wall. Switch between polished, honed and matte finishes, then save or share the view with your client.</p>
-          <div class="btn-row" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
-            <a class="btn btn-primary" href="/gen-stone-preview/visualiser/">Open 3D Visualiser</a>
-          </div>
+          <h2 id="vis-heading">Preview a Slab Before You Quote</h2>
+          <p>Test any of our 77 slabs on a kitchen island, vanity, shower wall, dining table or feature wall. Switch between polished, honed and matte finishes, then save or share the view with your client.</p>
+          <div class="btn-row"><a class="btn btn-primary" href="/gen-stone-preview/visualiser/">Open 3D Visualiser</a></div>
         </div>
-        <div><a href="/gen-stone-preview/visualiser/"><img src="/gen-stone-preview/assets/img/opt/img05-md.webp" width="1071" height="1600" alt="Gen Stone real-time 3D slab visualiser" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--rule)"></a></div>
+        <a class="vis-band-media" href="/gen-stone-preview/visualiser/" aria-label="Open the Gen Stone 3D slab visualiser">
+          <img src="/gen-stone-preview/assets/img/opt/vis-home-md.webp" width="1280" height="755" alt="Gen Stone 3D visualiser with a Calacatta Monet kitchen island and slab selector" loading="lazy" decoding="async">
+        </a>
       </div>
     </section>
 

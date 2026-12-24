@@ -1339,6 +1339,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .filter-field--search{grid-column:1 / -1}
 }
+/* homepage 3D visualiser band: compact, real tool screenshot */
+.vis-band{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:linear-gradient(180deg,#111110,#0b0b0a)}
+.vis-band-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:40px;align-items:center;padding-block:44px}
+.vis-band h2{font-size:clamp(1.7rem,2.6vw,2.35rem);line-height:1.08;margin:10px 0 14px;text-wrap:balance}
+.vis-band p{color:var(--ink-muted);max-width:500px;font-size:.975rem;line-height:1.62}
+.vis-band .btn-row{margin-top:20px}
+.vis-band-media{display:block;border:1px solid var(--rule-strong);background:#0d0d0c;overflow:hidden}
+.vis-band-media img{display:block;width:100%;height:auto;aspect-ratio:16/9.4;object-fit:cover;object-position:center;transition:opacity .25s ease}
+.vis-band-media:hover img{opacity:.9}
+@media(max-width:860px){
+  .vis-band-grid{grid-template-columns:1fr;gap:22px;padding-block:32px}
+  .vis-band h2{font-size:clamp(1.55rem,5.4vw,2rem)}
+  .vis-band p{max-width:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Gen Stone — Melbourne", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Melbourne", "addressRegion": "VIC", "addressCountry": "AU"}, "openingHours": "Mo-Sa 09:00-17:00", "url": "https://cjboy007.github.io/gen-stone-preview/locations/melbourne/"}</script>
 </head><body>
