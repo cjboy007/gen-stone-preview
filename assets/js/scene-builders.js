@@ -169,9 +169,9 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     }
     pottedPlant(-1.72, -2.5, 0.6, 0.42, 1.22);
     if (helpers.furn) {
-      const bd = helpers.furn('board', 0.78, 0.941, 0.12, 0.35, 0.022); if (bd) group.add(bd);
-      const kt = helpers.furn('kettle', -1.45, 1.221, -2.35, -0.4, 0.24); if (kt) group.add(kt);
-      const bw = helpers.furn('bowl', 0.5, 0.941, -0.02, 0, 0.095); if (bw) group.add(bw);
+      const bd = helpers.furn('board', 0.98, 0.941, 0.2, 0.35, 0.022); if (bd) group.add(bd);
+      const kt = helpers.furn('kettle', -1.15, 1.22, -2.35, -0.4, 0.24); if (kt) group.add(kt);
+      const bw = helpers.furn('bowl', 0.4, 0.941, -0.06, 0, 0.095); if (bw) group.add(bw);
     }
   }
 
@@ -188,11 +188,11 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
       chair(x, -0.84, 0);
     }
     pendant(0, 0, 2.3);
-    addCyl(0.018, 0.022, 0.13, ceramicMat, -0.52, 0.86, 0.16);
-    addCyl(0.018, 0.022, 0.18, ceramicMat, -0.4, 0.885, 0.02);
+    addCyl(0.018, 0.022, 0.13, ceramicMat, -0.3, 0.846, 0.06);
+    addCyl(0.018, 0.022, 0.18, ceramicMat, -0.36, 0.871, 0.32);
     const glassMat2 = new THREE.MeshStandardMaterial({ color: 0xdfe7e6, metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.4 });
-    for (const [gx, gz] of [[0.62, 0.28], [0.74, -0.1], [0.5, -0.26]]) addCyl(0.035, 0.028, 0.11, glassMat2, gx, 0.835, gz);
-    addCyl(0.16, 0.11, 0.07, ceramicMat, 0, 0.81, 0);
+    for (const [gx, gz] of [[0.55, 0.32], [0.72, 0.18], [0.58, 0.02]]) addCyl(0.035, 0.028, 0.11, glassMat2, gx, 0.835, gz);
+    addCyl(0.16, 0.11, 0.07, ceramicMat, 0.05, 0.81, 0.12);
     addBox(2.3, 0.72, 0.42, cabinetMat, 0, 0.38, -2.42);
     addBox(2.4, 0.05, 0.5, stoneMat, 0, 0.77, -2.42);
     for (const x of [-0.72, 0, 0.72]) {
@@ -208,8 +208,8 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     }
     pottedPlant(-0.86, -2.42, 0.4, 0.45, 0.795);
     if (helpers.furn) {
-      const wb = helpers.furn('wine', 0.05, 0.781, -0.15, 0.4, 0.3); if (wb) group.add(wb);
-      const bw2 = helpers.furn('bowl', -0.55, 0.781, 0.18, 0.2, 0.1); if (bw2) group.add(bw2);
+      const wb = helpers.furn('wine', 0.13, 0.781, -0.28, 0.32, 0.3); if (wb) group.add(wb);
+      const bw2 = helpers.furn('bowl', -0.62, 0.781, 0.14, 0.2, 0.1); if (bw2) group.add(bw2);
     }
   }
 
@@ -303,7 +303,7 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
     for (const x of [-1.2, 0, 1.2]) stool(x, 0.35, Math.PI);
     pottedPlant(-3.2, -1.35, 0.7, 0.8);
     const glassMat = new THREE.MeshStandardMaterial({ color: 0xdfe7e6, metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.45 });
-    for (const x of [-0.35, -0.1, 0.15]) addCyl(0.035, 0.028, 0.12, glassMat, x, 1.14, -0.35);
+    for (const x of [-1.0, -0.75, -0.5]) addCyl(0.035, 0.028, 0.12, glassMat, x, 1.14, -0.35);
     if (helpers.furn) {
       const cp = helpers.furn('cpot', 0.65, 1.081, -0.38, -0.2, 0.17); if (cp) group.add(cp);
       const bw = helpers.furn('bowl', -0.1, 1.081, -0.45, 0, 0.1); if (bw) group.add(bw);

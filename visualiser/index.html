@@ -118,10 +118,14 @@ body.vis-ready .v-panel{visibility:visible}
 .slab-body{padding:12px 13px 14px}
 .slab-code{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.02em;color:var(--bronze-t)}
 .slab-name{display:block;margin-top:3px;font:500 12px/1.3 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slab-grid .slab{content-visibility:auto;contain-intrinsic-size:auto 168px}
+.slab-cell{position:relative;content-visibility:auto;contain-intrinsic-size:auto 168px}
+.slab-cell .slab{width:100%}
+.slab-zoom{position:absolute;top:6px;right:6px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:6px;border:1px solid var(--line-2);background:rgba(13,13,12,.84);color:var(--ink);cursor:pointer;opacity:.88;transition:background .15s,border-color .15s,opacity .15s,color .15s}
+.slab-zoom svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.slab-zoom:hover,.slab-zoom:focus-visible{background:var(--orange);border-color:var(--orange);color:#0d0d0c;opacity:1}
 .slab.on{border-color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze)}
 .slab.on:hover{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange),0 10px 22px rgba(0,0,0,.5)}
-.slab.on::after{content:"✓";position:absolute;right:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#0d0d0c;font:700 11px/18px var(--sans);text-align:center}
+.slab.on::after{content:"✓";position:absolute;left:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#0d0d0c;font:700 11px/18px var(--sans);text-align:center}
 .slab.on .slab-name{color:var(--ink)}
 
 /* notes, share, cta */
@@ -137,6 +141,23 @@ body.vis-ready .v-panel{visibility:visible}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--bronze-hover, #1b6b4d);color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.04em;padding:11px 18px;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 :is(.btn,.chip,.v-search,.slab,.v-cta):focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #46a882}
+
+/* full slab image viewer */
+.v-lb{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:rgba(8,8,7,.97);color:var(--ink)}
+.v-lb[hidden]{display:none}
+.v-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0d0d0c}
+.v-lb-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.v-lb-code{font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--bronze-t)}
+.v-lb-name{font:500 14px/1.25 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-lb-close{flex:0 0 auto;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:400 22px/1 var(--sans);cursor:pointer}
+.v-lb-close:hover{background:var(--orange);border-color:var(--orange);color:#0d0d0c}
+.v-lb-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#0a0a09;touch-action:none;cursor:zoom-in;user-select:none}
+.v-lb-stage.zoomed{cursor:grab}
+.v-lb-stage img{position:absolute;left:50%;top:50%;max-width:96%;max-height:96%;transform:translate(-50%,-50%);transform-origin:center center;user-select:none;-webkit-user-drag:none;will-change:transform;pointer-events:none}
+.v-lb-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#0d0d0c}
+.v-lb-foot button{min-height:42px;padding:0 16px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 13px/1 var(--sans);cursor:pointer}
+.v-lb-foot button:hover{background:var(--orange);border-color:var(--orange);color:#0d0d0c}
+.v-lb-hint{font:500 11px/1.3 var(--sans);color:var(--ink-3);text-align:center}
 
 /* loading overlay */
 .v-loader{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0 24px;text-align:center;background:rgba(10,10,9,.58);transition:opacity .45s ease;pointer-events:none}
@@ -160,11 +181,13 @@ body.embed .v-badge{max-width:min(360px,70%)}
 .v-badge h1{font-size:20px}
 .v-badge p#sceneSub{font-size:13px}
 .v-actions{left:12px;bottom:12px;gap:6px}
+#btnEmbed{display:none}
 .v-hint{display:none}
 .btn{min-height:42px;padding:0 12px;font-size:12px}
 .chip{min-height:44px}
 .slab-grid{padding:12px 16px 16px}
 .slab-toolbar{padding:12px 16px 10px}
+.slab-zoom{width:32px;height:32px}
 .panel-section,.panel-sticky{padding:12px 16px}
 .v-note,.v-share{padding-left:16px;padding-right:16px}
 .v-cta{margin-left:16px;margin-right:16px}
@@ -183,7 +206,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
 </header>
 <main class="v-app">
   <section class="v-stage" aria-label="3D preview">
-    <canvas id="gl"></canvas>
+    <canvas id="gl" role="img" aria-label="3D preview of Gen Stone slabs in a room scene"></canvas>
     <div class="v-loader" id="vLoader" role="status" aria-live="polite">
       <img class="v-loader-logo" src="../assets/img/logo-genstone-light.png" alt="Gen Stone" width="538" height="106">
       <p class="v-loader-title" id="vLoaderTitle">Preparing your 3D preview</p>
@@ -198,6 +221,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
     <div class="v-actions">
       <a class="btn btn-primary" id="sampleBtn" href="/gen-stone-preview/samples/">Order a free sample</a>
       <button class="btn btn-secondary" id="btnShot" type="button">Save image</button>
+      <button class="btn btn-secondary" id="btnFull" type="button">Full slab</button>
       <button class="btn btn-secondary" id="btnShare" type="button">Share link</button>
       <button class="btn btn-ghost" id="btnEmbed" type="button">Embed</button>
     </div>
@@ -253,6 +277,18 @@ body.embed .v-badge{max-width:min(360px,70%)}
   </aside>
 </main>
 <button class="v-mini" id="vMini" type="button" aria-label="Back to 3D preview"><canvas id="glMini" width="272" height="184"></canvas><span>3D preview · tap to view</span></button>
+<div class="v-lb" id="vLightbox" role="dialog" aria-modal="true" aria-label="Full slab image" hidden>
+  <div class="v-lb-bar">
+    <div class="v-lb-info"><span class="v-lb-code" id="lbCode"></span><span class="v-lb-name" id="lbName"></span></div>
+    <button class="v-lb-close" id="lbClose" type="button" aria-label="Close full slab image">&times;</button>
+  </div>
+  <div class="v-lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <div class="v-lb-foot">
+    <button id="lbPrev" type="button" aria-label="Previous slab">&lsaquo; Prev</button>
+    <span class="v-lb-hint" id="lbHint">Pinch or scroll to zoom · drag to pan</span>
+    <button id="lbNext" type="button" aria-label="Next slab">Next &rsaquo;</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <script type="module">
 import * as THREE from 'three';
@@ -299,7 +335,7 @@ function remapStoneUV(root) {
   });
 }
 
-function renderNow() { if (roomGroup) { renderer.render(scene, camera); window.__visStage = 'done'; drawMini(); } }
+function renderNow() { if (roomGroup) { renderer.render(scene, camera); needsRender = false; drawMini(); } }
 let _miniOn = false;
 function drawMini() {
   if (!_miniOn || !renderer) return;
@@ -336,12 +372,13 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 function initGL() {
   const canvas = $('#gl');
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  renderer.setPixelRatio(targetPixelRatio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
   scene = new THREE.Scene();
   scene.background = new THREE.Color('#161614');
   camera = new THREE.PerspectiveCamera(38, 1, 0.1, 45);
@@ -357,8 +394,11 @@ function initGL() {
   sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.left = -6; sun.shadow.camera.right = 6; sun.shadow.camera.top = 6; sun.shadow.camera.bottom = -6;
-  sun.shadow.bias = -0.0004;
+  sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -4;
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.bias = -0.0002;
+  sun.shadow.normalBias = 0.022;
+  sun.shadow.radius = 2.5;
   scene.add(sun); scene.add(sun.target);
   const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(-4, 3, 3); scene.add(fill);
   resize();
@@ -369,9 +409,16 @@ function initGL() {
     if (needsRender || moving) { needsRender = false; renderNow(); }
   });
 }
+let _shellRatio = false;
+function targetPixelRatio() {
+  const small = window.matchMedia('(max-width:960px)').matches;
+  const base = Math.min(window.devicePixelRatio || 1, small ? 1 : 1.25);
+  return _shellRatio ? Math.max(0.5, base * 0.6) : base;
+}
 function resize() {
   const el = document.querySelector('.v-stage');
   const w = el.clientWidth, h = el.clientHeight;
+  renderer.setPixelRatio(targetPixelRatio());
   renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   needsRender = true;
@@ -521,6 +568,7 @@ function pbrMat(kind, tint, rx = 1, ry = 1) {
   const c = new THREE.Color(tint || '#ffffff').lerp(new THREE.Color('#ffffff'), kind === 'plank' ? 0.58 : 0.62);
   const m = new THREE.MeshStandardMaterial({ map, normalMap: nm, roughnessMap: rm, roughness: 1, metalness: 0, color: c, envMapIntensity: 0.55 });
   m.normalScale.set(0.9, 0.9);
+  m.userData.persist = true;
   _pbrCache[key] = m;
   return m;
 }
@@ -534,6 +582,8 @@ function furn(kind, x, y, z, ry, h) {
   const s = targetH / Math.max(0.001, b.max.y - b.min.y);
   g.scale.setScalar(s);
   b = new THREE.Box3().setFromObject(g);
+  const _sz = b.getSize(new THREE.Vector3());
+  (window.__visBoxes = window.__visBoxes || {})[kind] = [_sz.x, _sz.y, _sz.z].map((v) => +v.toFixed(3));
   const c = b.getCenter(new THREE.Vector3());
   g.position.x -= c.x; g.position.z -= c.z; g.position.y -= b.min.y;
   const w = new THREE.Group(); w.add(g);
@@ -586,7 +636,13 @@ function pointsToStone(root) {
   root.traverse((o) => { if (o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => { if (m && m.userData && m.userData.stone) { /* already shares stoneMat */ } }); } });
 }
 function disposeGroup(obj) {
-  obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => { if (m.map && !state._texKeep) { /* keep cached textures */ } m.dispose(); }); } });
+  obj.traverse((o) => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) {
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      ms.forEach((m) => { if (!m) return; if (m.userData && (m.userData.stone || m.userData.persist)) return; m.dispose(); });
+    }
+  });
 }
 
 let _aoIndex = null;
@@ -626,32 +682,30 @@ async function applyBakedAO(root, sceneId) {
   } catch (e) { console.warn('ao', e); }
 }
 
-async function rebuild() {
-  window.__visStage = 'rebuild-start';
-  const cfg = currentCfg();
-  if (!cfg || !state.slab) return;
-  const key = state.scene + '|' + state.variant;
-  const needRoom = !(roomGroup && stoneMat && key === roomKey);
-  if (needRoom) showLoader('Loading ' + currentScene().name + ' · ' + cfg.name);
-  window.__visStage = 'loadtex';
-  const tex = await loadTex(state.slab.img).catch(() => null);
-  window.__visStage = 'tex:' + (tex ? 'ok' : 'null');
-  if (!tex) { toast('Texture failed to load'); hideLoader(); return; }
-  if (roomGroup && stoneMat && key === roomKey) {
-    stoneMat.map = tex;
-    stoneMat.roughness = state.finish === 'Polished' ? 0.05 : state.finish === 'Honed' ? 0.32 : 0.6;
-    stoneMat.clearcoat = state.finish === 'Polished' ? 0.85 : state.finish === 'Honed' ? 0.25 : 0.05;
-    stoneMat.clearcoatRoughness = state.finish === 'Polished' ? 0.02 : 0.3;
-    stoneMat.needsUpdate = true;
-    pointsToStone(roomGroup);
-    updateLabels(cfg); updateUrl();
-    needsRender = true; window.__visStage = 'done';
-    return;
-  }
-  const warmNow = /evening|charcoal|amber|terracotta|ink|deep/i.test(cfg.id + ' ' + cfg.name);
-  await Promise.all([loadEnv(warmNow ? 'warm' : 'day').catch(() => null), loadSceneModels(state.scene)]);
-  if (roomGroup) { scene.remove(roomGroup); disposeGroup(roomGroup); }
-  stoneMat = slabMat(tex, state.finish);
+let _seq = 0, _flatT = null, _rev = 0, roomReady = false;
+
+function stoneFinish(m, f) {
+  m.roughness = f === 'Polished' ? 0.05 : f === 'Honed' ? 0.32 : 0.6;
+  m.clearcoat = f === 'Polished' ? 0.85 : f === 'Honed' ? 0.25 : 0.05;
+  m.clearcoatRoughness = f === 'Polished' ? 0.02 : 0.3;
+}
+function flatTex() {
+  if (_flatT) return _flatT;
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d'); x.fillStyle = '#c8c1b6'; x.fillRect(0, 0, 32, 32);
+  for (let i = 0; i < 420; i++) { x.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.05) + ')'; x.fillRect(Math.random() * 32, Math.random() * 32, 2, 2); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  _flatT = t; return t;
+}
+function ensureStoneMat(tex) {
+  if (!stoneMat) { stoneMat = slabMat(tex || flatTex(), state.finish); return stoneMat; }
+  if (tex) stoneMat.map = tex;
+  stoneFinish(stoneMat, state.finish);
+  stoneMat.needsUpdate = true;
+  return stoneMat;
+}
+async function assembleRoom(cfg, withAO) {
+  if (roomGroup) { scene.remove(roomGroup); disposeGroup(roomGroup); roomGroup = null; }
   const hlpTex = {};
   const helpers = {
     box: (w, h, d, m, x, y, z) => {
@@ -680,13 +734,16 @@ async function rebuild() {
       const me = new THREE.Mesh(g, m); me.position.set(x, y, z); return me;
     }
   };
-  roomGroup = buildRoom(THREE, state.scene, cfg, stoneMat, helpers);
-  remapStoneUV(roomGroup);
-  await applyBakedAO(roomGroup, state.scene);
-  roomKey = key;
-
-  window.__visStage = 'room-built';
+  const g = buildRoom(THREE, state.scene, cfg, ensureStoneMat(), helpers);
+  remapStoneUV(g);
+  if (withAO) await applyBakedAO(g, state.scene);
+  roomGroup = g;
   scene.add(roomGroup);
+  renderer.shadowMap.needsUpdate = true;
+  return g;
+}
+
+function applySceneLook(cfg, setCamera) {
   const warm = /evening|charcoal|amber|terracotta|ink|deep/i.test(cfg.id + ' ' + cfg.name);
   scene.environment = (warm ? envWarm : envDay) || envDay || envWarm || null;
   scene.background.set(cfg.background);
@@ -694,17 +751,87 @@ async function rebuild() {
   hemi.color.set(cfg.lightTemp); hemi.intensity = 0.12;
   sun.color.set(cfg.lightTemp); sun.intensity = cfg.lightIntensity * 0.95;
   sun.position.set(3.4, 5.2, 3.6); sun.target.position.set(0, 0.8, 0); sun.target.updateMatrixWorld();
-  camera.position.set(cfg.camera.x, cfg.camera.y * 0.88, cfg.camera.z);
-  controls.target.set(cfg.target.x, cfg.target.y, cfg.target.z);
-  controls.update();
   renderer.toneMappingExposure = 0.42 + (cfg.lightIntensity - 2.2) * 0.03;
-  updateLabels(cfg);
-  updateUrl();
-  needsRender = true;
-  requestAnimationFrame(() => requestAnimationFrame(hideLoader));
-  window.__visStage = 'done';
-  setTimeout(preloadSlabTex, 1200);
-  setTimeout(upgradeSlabHi, 1600);
+  if (setCamera) {
+    camera.position.set(cfg.camera.x, cfg.camera.y * 0.88, cfg.camera.z);
+    controls.target.set(cfg.target.x, cfg.target.y, cfg.target.z);
+    controls.update();
+  }
+}
+
+async function rebuild() {
+  window.__visStage = 'rebuild-start';
+  const cfg = currentCfg();
+  if (!cfg || !state.slab) return;
+  const seq = ++_seq;
+  const key = state.scene + '|' + state.variant;
+  const sameRoom = !!(roomGroup && stoneMat && key === roomKey && roomReady);
+
+  // same room: keep the scene on screen and just swap the slab texture
+  if (sameRoom) {
+    updateLabels(cfg); updateUrl();
+    const s = state.slab;
+    const tex = await loadTex(s.img).catch(() => null);
+    if (seq !== _seq || !stoneMat || previewCode) return;
+    if (!tex) { toast('Texture failed to load'); return; }
+    stoneFinish(stoneMat, state.finish);
+    stoneMat.map = tex; stoneMat.needsUpdate = true;
+    needsRender = true; window.__visStage = 'done'; window.__visFrame = 'tex';
+    _hiSlabKey = '';
+    setTimeout(upgradeSlabHi, 700);
+    return;
+  }
+
+  showLoader('Loading ' + currentScene().name + ' · ' + cfg.name);
+  const T = window.__visT = { t0: Math.round(performance.now()), build: [] };
+  const s0 = state.slab;
+  const fullP = loadTex(s0.img).catch(() => null);
+  const quick = (s0.thumb ? await loadTex(s0.thumb).catch(() => null) : null) || flatTex();
+  if (seq !== _seq) return;
+  const warm = /evening|charcoal|amber|terracotta|ink|deep/i.test(cfg.id + ' ' + cfg.name);
+
+  // stage 1: room shell with flat surfaces, no props and no AO, so the scene paints early
+  ensureStoneMat(quick);
+  stoneMat.color.setScalar(0.72);
+  roomReady = false;
+  window.__visStage = 'shell';
+  let b0 = performance.now();
+  await assembleRoom(cfg, false);
+  T.build.push(Math.round(performance.now() - b0));
+  if (seq !== _seq) return;
+  roomKey = key;
+  applySceneLook(cfg, true);
+  updateLabels(cfg); updateUrl();
+  _shellRatio = true; resize();
+  window.__visFrame = 'shell'; T.shell = Math.round(performance.now() - T.t0);
+  renderNow(); hideLoader();
+
+  // stage 2: PBR surfaces, environment, props, baked AO and the full slab texture in one rebuild
+  window.__visStage = 'room';
+  const missing = (MODEL_USE[state.scene] || []).filter((k) => !MODELS[k]);
+  await Promise.all([
+    loadAssets().catch(() => {}),
+    loadEnv(warm ? 'warm' : 'day').catch(() => null),
+    missing.length ? loadSceneModels(state.scene) : Promise.resolve(),
+    fullP
+  ]);
+  if (seq !== _seq) return;
+  b0 = performance.now();
+  await assembleRoom(cfg, true);
+  T.build.push(Math.round(performance.now() - b0));
+  if (seq !== _seq || !stoneMat) return;
+  const tex = await fullP;
+  if (seq !== _seq || !stoneMat) return;
+  if (tex) { stoneMat.map = tex; stoneMat.needsUpdate = true; }
+  stoneMat.color.setScalar(1);
+  _shellRatio = false; resize();
+  applySceneLook(cfg, false);
+  roomReady = true;
+  window.__visFrame = 'tex'; window.__visStage = 'done'; T.tex = Math.round(performance.now() - T.t0);
+  renderNow();
+  _hiSlabKey = '';
+  setTimeout(upgradeSlabHi, 900);
+  setTimeout(preloadSlabTex, 1400);
 }
 
 function currentScene() { return state.scenes.find((s) => s.id === state.scene) || state.scenes[0]; }
@@ -744,6 +871,7 @@ function updateLabels(cfg) {
   const sv = document.querySelector('[data-active-value="scene"]'); if (sv) sv.textContent = SCENE_SHORT[state.scene] || s.name;
   const fv = document.querySelector('[data-active-value="finish"]'); if (fv) fv.textContent = state.finish;
   const lv = document.querySelector('[data-active-value="variant"]'); if (lv) lv.textContent = cfg.name;
+  const cv = $('#gl'); if (cv) cv.setAttribute('aria-label', '3D preview of ' + state.slab.code + ' ' + state.slab.name + ' in a ' + s.name.toLowerCase() + ' scene, ' + state.finish.toLowerCase() + ' finish. Drag to orbit, scroll to zoom.');
 }
 
 function updateUrl() {
@@ -812,29 +940,191 @@ async function endPreview() {
   updateLabels(currentCfg()); needsRender = true;
 }
 let matFilter = '';
-function renderSlabGrid() {
+function filteredSlabs() {
   const q = ($('#slabSearch').value || '').toLowerCase().trim();
-  const list = state.slabs.filter((s) => (!matFilter || s.material === matFilter) && (!q || (s.code + ' ' + s.name + ' ' + s.collection).toLowerCase().includes(q)));
-  $('#slabGrid').innerHTML = list.map((s) => '<button class="slab' + (s.code === state.slab.code ? ' on' : '') + '" data-v="' + s.code + '" type="button" title="' + s.code + ' ' + s.name + '" aria-pressed="' + (s.code === state.slab.code) + '"><img src="' + (s.thumb || s.img) + '" alt="' + s.code + ' ' + s.name + '" loading="lazy" decoding="async"><span class="slab-body"><span class="slab-code">' + s.code + '</span><span class="slab-name">' + s.name + '</span></span></button>').join('');
+  return state.slabs.filter((s) => (!matFilter || s.material === matFilter) && (!q || (s.code + ' ' + s.name + ' ' + s.collection).toLowerCase().includes(q)));
+}
+function selectSlab(code) {
+  const s = state.slabs.find((x) => x.code === code); if (!s) return;
+  previewCode = null;
+  state.slab = s;
+  state.finish = FINISHES.includes(s.finish) ? s.finish : state.finish;
+  renderSlabGrid();
+  rebuild();
+}
+function stepVisibleSlab(dir) {
+  const list = filteredSlabs(); if (!list.length) return;
+  let i = list.findIndex((s) => s.code === state.slab.code);
+  i = (i + dir + list.length) % list.length;
+  selectSlab(list[i].code);
+}
+function renderSlabGrid() {
+  const list = filteredSlabs();
+  $('#slabGrid').innerHTML = list.map((s) => '<div class="slab-cell"><button class="slab' + (s.code === state.slab.code ? ' on' : '') + '" data-v="' + s.code + '" type="button" title="' + s.code + ' ' + s.name + '" aria-pressed="' + (s.code === state.slab.code) + '"><img src="' + (s.thumb || s.img) + '" alt="' + s.code + ' ' + s.name + ' ' + s.material + ' slab" loading="lazy" decoding="async"><span class="slab-body"><span class="slab-code">' + s.code + '</span><span class="slab-name">' + s.name + '</span></span></button><button class="slab-zoom" type="button" data-z="' + s.code + '" aria-label="View ' + s.code + ' full slab image" title="View full slab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>').join('');
   const _c = $('#slabCount'); if (_c) _c.textContent = list.length + ' of ' + state.slabs.length;
   const _panel = document.querySelector('.v-panel');
   const _sel = document.querySelector('#slabGrid .slab.on');
   if (_sel && _panel && _panel.scrollHeight > _panel.clientHeight + 4) _sel.scrollIntoView({ block: 'nearest' });
   document.querySelectorAll('#slabGrid .slab').forEach((b) => {
-    b.onclick = () => {
-      const s = state.slabs.find((x) => x.code === b.dataset.v); if (!s) return;
-      previewCode = null;
-      state.slab = s; state.finish = FINISHES.includes(s.finish) ? s.finish : state.finish; renderSlabGrid(); rebuild();
-    };
+    b.onclick = () => selectSlab(b.dataset.v);
     b.onmouseenter = () => previewSlab(b.dataset.v);
     b.onmouseleave = () => endPreview();
     b.onfocus = () => previewSlab(b.dataset.v);
     b.onblur = () => endPreview();
   });
+  document.querySelectorAll('#slabGrid .slab-zoom').forEach((b) => {
+    b.onclick = (e) => { e.stopPropagation(); openLightbox(b.dataset.z); };
+  });
 }
 
+// ---------- full slab image viewer ----------
+let lbOpen = false;
+const lb = { code: null, s: 1, x: 0, y: 0, ptrs: new Map(), base: null, tapT: 0, tapP: null, moved: 0, downT: 0 };
+function lbStage() { return document.getElementById('lbStage'); }
+function lbImg() { return document.getElementById('lbImg'); }
+function lbApply() {
+  const im = lbImg(); if (!im) return;
+  im.style.transform = 'translate(-50%,-50%) translate(' + lb.x.toFixed(1) + 'px,' + lb.y.toFixed(1) + 'px) scale(' + lb.s.toFixed(3) + ')';
+  const st = lbStage(); if (st) st.classList.toggle('zoomed', lb.s > 1.02);
+}
+function lbClamp() {
+  const st = lbStage(), im = lbImg(); if (!st || !im) return;
+  const sw = st.clientWidth, sh = st.clientHeight;
+  const mx = Math.max(0, (im.clientWidth * lb.s - sw) / 2), my = Math.max(0, (im.clientHeight * lb.s - sh) / 2);
+  lb.x = Math.max(-mx, Math.min(mx, lb.x));
+  lb.y = Math.max(-my, Math.min(my, lb.y));
+}
+function lbAnchorZoom(s2, cx, cy) {
+  s2 = Math.max(1, Math.min(5, s2));
+  const k = s2 / lb.s;
+  lb.x = cx - k * (cx - lb.x);
+  lb.y = cy - k * (cy - lb.y);
+  lb.s = s2;
+  lbClamp(); lbApply();
+}
+function lbShow(code) {
+  const s = state.slabs.find((x) => x.code === code); if (!s) return;
+  lb.code = code; lb.s = 1; lb.x = 0; lb.y = 0;
+  const im = lbImg(); if (!im) return;
+  document.getElementById('lbCode').textContent = s.code;
+  document.getElementById('lbName').textContent = s.name + ' · ' + s.material + (FINISHES.includes(s.finish) ? ' · ' + s.finish : '');
+  im.alt = s.code + ' ' + s.name + ', full ' + s.material + ' slab face';
+  im.src = s.img;
+  lbApply();
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /^(slow-)?2g$/.test(conn.effectiveType || ''))) return;
+  if (s.img.indexOf('/vis/') < 0 || s.img.indexOf('/vis/hi/') >= 0) return;
+  const hi = new Image();
+  hi.onload = () => { if (lb.code === code) { im.src = hi.src; lbApply(); } };
+  hi.src = s.img.replace('/vis/', '/vis/hi/');
+}
+function openLightbox(code) {
+  const el = document.getElementById('vLightbox'); if (!el) return;
+  el.hidden = false; lbOpen = true;
+  document.body.style.overflow = 'hidden';
+  lbShow(code);
+  const c = document.getElementById('lbClose'); if (c) c.focus();
+}
+function closeLightbox() {
+  const el = document.getElementById('vLightbox'); if (!el || el.hidden) return;
+  el.hidden = true; lbOpen = false; lb.code = null;
+  document.body.style.overflow = '';
+  const f = document.querySelector('#slabGrid .slab.on') || $('#btnFull');
+  if (f && f.focus) f.focus();
+}
+function lbStep(dir) {
+  const list = filteredSlabs(); if (!list.length) return;
+  let i = list.findIndex((s) => s.code === (lb.code || state.slab.code));
+  i = (i + dir + list.length) % list.length;
+  selectSlab(list[i].code);
+  lbShow(list[i].code);
+}
+function initLightbox() {
+  const el = document.getElementById('vLightbox'), st = lbStage(), im = lbImg();
+  if (!el || !st || !im) return;
+  document.getElementById('lbClose').onclick = closeLightbox;
+  document.getElementById('lbPrev').onclick = () => lbStep(-1);
+  document.getElementById('lbNext').onclick = () => lbStep(1);
+  im.onload = () => { lbClamp(); lbApply(); };
+  st.addEventListener('dblclick', (e) => {
+    const r = st.getBoundingClientRect();
+    const cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2;
+    if (lb.s > 1.02) { lb.s = 1; lb.x = 0; lb.y = 0; lbApply(); } else lbAnchorZoom(2.6, cx, cy);
+  });
+  st.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = st.getBoundingClientRect();
+    lbAnchorZoom(lb.s * Math.exp(-e.deltaY * 0.0016), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+  }, { passive: false });
+  st.addEventListener('pointerdown', (e) => {
+    try { st.setPointerCapture(e.pointerId); } catch (err) { }
+    lb.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    lb.moved = 0; lb.downT = performance.now();
+    if (lb.ptrs.size === 2) {
+      const [a, b] = [...lb.ptrs.values()];
+      lb.base = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, s: lb.s, x: lb.x, y: lb.y };
+    } else if (lb.ptrs.size === 1) {
+      lb.base = { px: e.clientX, py: e.clientY, s: lb.s, x: lb.x, y: lb.y };
+    }
+  });
+  st.addEventListener('pointermove', (e) => {
+    const prev = lb.ptrs.get(e.pointerId); if (!prev) return;
+    lb.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    lb.moved += Math.hypot(e.clientX - prev.x, e.clientY - prev.y);
+    if (!lb.base) return;
+    if (lb.ptrs.size >= 2) {
+      const [a, b] = [...lb.ptrs.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const r = st.getBoundingClientRect();
+      const s2 = Math.max(1, Math.min(5, lb.base.s * (d / Math.max(1, lb.base.d))));
+      lb.s = lb.base.s; lb.x = lb.base.x; lb.y = lb.base.y;
+      lbAnchorZoom(s2, lb.base.mx - r.left - r.width / 2, lb.base.my - r.top - r.height / 2);
+      lb.x += mx - lb.base.mx; lb.y += my - lb.base.my;
+      lbClamp(); lbApply();
+    } else if (lb.ptrs.size === 1 && lb.s > 1.02) {
+      lb.x = lb.base.x + (e.clientX - lb.base.px);
+      lb.y = lb.base.y + (e.clientY - lb.base.py);
+      lbClamp(); lbApply();
+    }
+  });
+  const up = (e) => {
+    const had = lb.ptrs.has(e.pointerId);
+    lb.ptrs.delete(e.pointerId);
+    if (lb.ptrs.size === 1) {
+      const [a] = [...lb.ptrs.values()];
+      lb.base = { px: a.x, py: a.y, s: lb.s, x: lb.x, y: lb.y };
+    } else if (lb.ptrs.size === 0) {
+      lb.base = null;
+      if (had && lb.moved < 8 && performance.now() - lb.downT < 320) {
+        const now = performance.now();
+        const r = st.getBoundingClientRect();
+        const cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2;
+        if (now - lb.tapT < 320) {
+          lb.tapT = 0;
+          if (lb.s > 1.02) { lb.s = 1; lb.x = 0; lb.y = 0; lbApply(); } else lbAnchorZoom(2.6, cx, cy);
+        } else lb.tapT = now;
+      }
+    }
+  };
+  st.addEventListener('pointerup', up);
+  st.addEventListener('pointercancel', up);
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lbOpen) { closeLightbox(); return; }
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const d = e.key === 'ArrowRight' ? 1 : -1;
+    if (lbOpen) lbStep(d); else stepVisibleSlab(d);
+    e.preventDefault();
+  }
+});
+
 function bindActions() {
-  initCtrls();
+  initCtrls(); initLightbox();
+  $('#btnFull').onclick = () => openLightbox(state.slab.code);
   $('#btnShot').onclick = () => {
     renderNow();
     const a = document.createElement('a');
@@ -876,9 +1166,9 @@ async function boot() {
   if (qFinish && FINISHES.includes(qFinish)) state.finish = qFinish; else state.finish = FINISHES.includes(state.slab.finish) ? state.slab.finish : 'Polished';
   renderSceneChips(); renderVariantChips(); renderSlabGrid(); renderFinishChips();
   document.body.classList.add('vis-ready');
-  await loadAssets();
   await rebuild();
 }
+window.__VIS = { state, get roomGroup() { return roomGroup; }, get stoneMat() { return stoneMat; }, rebuild: () => rebuild() };
 boot().catch((e) => { window.__visStage = 'ERR ' + (e && e.stack || e); console.error(e); $('#sceneTitle').textContent = '3D preview unavailable'; $('#sceneSub').textContent = 'This browser could not start WebGL.'; if (loaderTitle) loaderTitle.textContent = '3D preview unavailable'; if (loaderSub) loaderSub.textContent = 'Call +61 3 9701 0984 for slab images and samples'; });
 </script>
 </body>
