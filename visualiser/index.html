@@ -118,6 +118,7 @@ body.vis-ready .v-panel{visibility:visible}
 .slab-body{padding:12px 13px 14px}
 .slab-code{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.02em;color:var(--bronze-t)}
 .slab-name{display:block;margin-top:3px;font:500 12px/1.3 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slab-grid .slab{content-visibility:auto;contain-intrinsic-size:auto 168px}
 .slab.on{border-color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze)}
 .slab.on:hover{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange),0 10px 22px rgba(0,0,0,.5)}
 .slab.on::after{content:"✓";position:absolute;right:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#0d0d0c;font:700 11px/18px var(--sans);text-align:center}
@@ -140,7 +141,7 @@ body.vis-ready .v-panel{visibility:visible}
 /* loading overlay */
 .v-loader{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0 24px;text-align:center;background:rgba(10,10,9,.58);transition:opacity .45s ease;pointer-events:none}
 .v-loader.is-done{opacity:0;visibility:hidden}
-.v-loader-mark{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line-2);border-radius:50%;font:500 18px/1 var(--serif);letter-spacing:.04em;color:var(--ink);background:rgba(13,13,12,.6)}
+.v-loader-logo{display:block;width:min(196px,54vw);height:auto;opacity:.96;margin:0 0 2px}
 .v-loader-title{font:400 clamp(18px,2vw,21px)/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:6px 0 0}
 .v-loader-sub{font:500 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0;max-width:34ch}
 .v-loader-bar{position:relative;display:block;width:min(180px,52vw);height:1px;margin-top:6px;background:var(--line);overflow:hidden}
@@ -184,7 +185,7 @@ body.embed .v-badge{max-width:min(360px,70%)}
   <section class="v-stage" aria-label="3D preview">
     <canvas id="gl"></canvas>
     <div class="v-loader" id="vLoader" role="status" aria-live="polite">
-      <span class="v-loader-mark" aria-hidden="true">GS</span>
+      <img class="v-loader-logo" src="../assets/img/logo-genstone-light.png" alt="Gen Stone" width="538" height="106">
       <p class="v-loader-title" id="vLoaderTitle">Preparing your 3D preview</p>
       <p class="v-loader-sub" id="vLoaderSub">Loading room, lighting and slab</p>
       <span class="v-loader-bar" aria-hidden="true"><i></i></span>
@@ -771,13 +772,14 @@ function renderFinishChips() {
 let _preloaded = false;
 function preloadSlabTex() {
   if (_preloaded) return; _preloaded = true;
-  const q = state.slabs.slice(); let i = 0;
+  const q = state.slabs.slice(0, 16); let i = 0;
   const next = () => { if (i >= q.length) return; const s = q[i++]; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 30); im.src = s.img; };
   next();
 }
 let _hiSlabKey = '';
 function upgradeSlabHi() {
   const cur = state.slab; if (!cur || !stoneMat || previewCode) return;
+  const conn = navigator.connection; if (conn && (conn.saveData || /^(slow-)?2g$/.test(conn.effectiveType || ''))) return;
   if (cur.img.indexOf('/vis/') < 0 || cur.img.indexOf('/vis/hi/') >= 0) return;
   if (_hiSlabKey === cur.code + '|' + cur.img) return;
   _hiSlabKey = cur.code + '|' + cur.img;
