@@ -1459,8 +1459,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 @media(max-width:640px){.sf-grid{grid-template-columns:1fr}}
 </style>
 <h2 id="request">Request your samples</h2>
-<p>Fill in the form to build your request, then send it by email or call. We confirm the designs and arrange collection or delivery. Fields marked with a star are required.</p>
+<p>Fill in the form and we will confirm the designs, then arrange collection or delivery. Fields marked with a star are required.</p>
 <form id="sample-form" class="sf-form" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="sf-grid">
 <div class="sf-field"><label for="sf-name">Name <span class="req">*</span></label><input id="sf-name" name="name" type="text" autocomplete="name" required></div>
 <div class="sf-field"><label for="sf-company">Company</label><input id="sf-company" name="company" type="text" autocomplete="organization"></div>
@@ -1473,7 +1474,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <div class="sf-field is-wide"><label for="sf-codes">Slab codes or designs <span class="req">*</span></label><textarea id="sf-codes" name="codes" placeholder="For example GS101, GS306, SSOP502" required></textarea></div>
 <div class="sf-field is-wide"><label for="sf-notes">Notes</label><textarea id="sf-notes" name="notes" placeholder="Project type, timeline, delivery suburb, anything else we should know"></textarea></div>
 </div>
-<div class="sf-actions"><button class="btn btn-primary" type="submit" style="border:0;cursor:pointer">Review sample request</button><a href="tel:+61397010984">Or call +61 3 9701 0984</a></div>
+<div class="sf-actions"><button class="btn btn-primary" type="submit" style="border:0;cursor:pointer">Submit sample request</button><a href="tel:+61397010984">Or call +61 3 9701 0984</a></div>
 </form>
 <div id="sample-status" class="sf-status" role="status" aria-live="polite" hidden></div>
 <h2>Showrooms</h2>
@@ -1483,10 +1484,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <p><a class="btn" href="mailto:enquiries@genstone.com.au?subject=Free%20Sample%20Request">Email a sample request</a> <a class="btn btn-ghost" href="/gen-stone-preview/visualiser/">See slabs in 3D first</a></p>
 <script>
 (() => {
-  // LEAD_ENDPOINT: the one place to connect a backend (form service, CRM webhook or API).
-  // Leave it empty for now: no request is stored or sent anywhere. When a backend is live,
-  // put its URL here and replace the mailto fallback in the submit handler with a fetch POST.
-  const LEAD_ENDPOINT = '';
+  // LEAD_ENDPOINT: Cloudflare Worker (genstone-lead) that stores each request in KV and
+  // forwards it to the trade desk webhook. Swap this URL if the endpoint moves.
+  const LEAD_ENDPOINT = 'https://genstone-lead.genstoneau.workers.dev/sample';
 
   const form = document.getElementById('sample-form');
   const status = document.getElementById('sample-status');
