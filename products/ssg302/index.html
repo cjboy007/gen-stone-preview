@@ -199,6 +199,79 @@
       color: var(--accent-orange);
     }
 
+    .nav-tel {
+      display: none;
+    }
+
+    .nav-cta-sm {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-elev);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 767px) {
+      .header-inner {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding-block: 10px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .brand-logo {
+        height: 24px;
+      }
+      .nav-tel {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px;
+        border: 1px solid var(--rule-strong);
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav-cta {
+        padding: 8px;
+        font-size: 0.65rem;
+      }
+      .nav-cta-lg {
+        display: none;
+      }
+      .nav-cta-sm {
+        display: inline;
+      }
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px;
+      }
+      .site-header:not(.is-nav-open) .primary-nav {
+        display: none;
+      }
+      .site-header.is-nav-open .header-inner {
+        flex-wrap: wrap;
+      }
+      .site-header.is-nav-open .primary-nav {
+        display: flex;
+        width: 100%;
+      }
+    }
+
     /* Buttons */
     .btn-row {
       display: flex;
@@ -1354,13 +1427,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
   .vis-band p{max-width:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"], "areaServed": {"@type": "State", "name": "Victoria"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}], "location": [{"@type": "Place", "name": "Gen Stone Cranbourne West", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}}, {"@type": "Place", "name": "Gen Stone Derrimut", "address": {"@type": "PostalAddress", "streetAddress": "8/104 Castro Way", "addressLocality": "Derrimut", "addressRegion": "VIC", "postalCode": "3026", "addressCountry": "AU"}}]}, {"@type": "Product", "name": "SSG302 Calacatta Fendi", "sku": "SSG302", "brand": {"@type": "Brand", "name": "Gen Stone"}, "category": "Porcelain slab", "material": "Porcelain", "description": "SSG302 Calacatta Fendi is a porcelain slab from the Grandeur Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 12 mm with a matte finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.", "image": ["https://cjboy007.github.io/gen-stone-preview/assets/img/17ec3953-ssg02-calacatta-fendi-1.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/1330731f-calacatta-fendi.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/17fccd7a-c8782-calacatta-fendi-living-room.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/fa9cfc8f-b1046-calacatta-fendi-vanity.jpg"], "additionalProperty": [{"@type": "PropertyValue", "propertyID": "Collection", "value": "Grandeur"}, {"@type": "PropertyValue", "propertyID": "Size", "value": "3200 × 1600 × 12 mm"}, {"@type": "PropertyValue", "propertyID": "Thickness", "value": "12 mm"}, {"@type": "PropertyValue", "propertyID": "Finish", "value": "Matte"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cjboy007.github.io/gen-stone-preview/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://cjboy007.github.io/gen-stone-preview/products/"}, {"@type": "ListItem", "position": 3, "name": "Grandeur Collection", "item": "https://cjboy007.github.io/gen-stone-preview/collections/grandeur/"}, {"@type": "ListItem", "position": 4, "name": "SSG302 Calacatta Fendi", "item": "https://cjboy007.github.io/gen-stone-preview/products/ssg302/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SSG302 Calacatta Fendi?", "acceptedAnswer": {"@type": "Answer", "text": "SSG302 Calacatta Fendi is a porcelain slab from the Grandeur Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 12 mm format."}}, {"@type": "Question", "name": "How does the 15-year warranty work?", "acceptedAnswer": {"@type": "Answer", "text": "Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page."}}, {"@type": "Question", "name": "Where can I see SSG302 in person?", "acceptedAnswer": {"@type": "Answer", "text": "At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting."}}]}]}</script>
+<noscript><style type="text/css">@media(max-width:767px){.site-header .primary-nav{display:flex;width:100%;flex-wrap:wrap}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"], "areaServed": {"@type": "State", "name": "Victoria"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}], "location": [{"@type": "Place", "name": "Gen Stone Cranbourne West", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}}, {"@type": "Place", "name": "Gen Stone Derrimut", "address": {"@type": "PostalAddress", "streetAddress": "8/104 Castro Way", "addressLocality": "Derrimut", "addressRegion": "VIC", "postalCode": "3026", "addressCountry": "AU"}}]}, {"@type": "Product", "name": "SSG302 Calacatta Fendi", "sku": "SSG302", "brand": {"@type": "Brand", "name": "Gen Stone"}, "category": "Porcelain slab", "material": "Porcelain", "description": "SSG302 Calacatta Fendi is a porcelain slab from the Grandeur Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 12 mm with a matte finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.", "image": ["https://cjboy007.github.io/gen-stone-preview/assets/img/17ec3953-ssg02-calacatta-fendi-1.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/1330731f-calacatta-fendi.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/17fccd7a-c8782-calacatta-fendi-living-room.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/fa9cfc8f-b1046-calacatta-fendi-vanity.jpg"], "additionalProperty": [{"@type": "PropertyValue", "propertyID": "Collection", "value": "Grandeur"}, {"@type": "PropertyValue", "propertyID": "Size", "value": "3200 × 1600 × 12 mm"}, {"@type": "PropertyValue", "propertyID": "Thickness", "value": "12 mm"}, {"@type": "PropertyValue", "propertyID": "Finish", "value": "Matte"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cjboy007.github.io/gen-stone-preview/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://cjboy007.github.io/gen-stone-preview/products/"}, {"@type": "ListItem", "position": 3, "name": "Grandeur Collection", "item": "https://cjboy007.github.io/gen-stone-preview/collections/grandeur/"}, {"@type": "ListItem", "position": 4, "name": "SSG302 Calacatta Fendi", "item": "https://cjboy007.github.io/gen-stone-preview/products/ssg302/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SSG302 Calacatta Fendi?", "acceptedAnswer": {"@type": "Answer", "text": "SSG302 Calacatta Fendi is a porcelain slab from the Grandeur Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 12 mm format."}}, {"@type": "Question", "name": "How does the 15-year warranty work?", "acceptedAnswer": {"@type": "Answer", "text": "Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page."}}, {"@type": "Question", "name": "Where can I see SSG302 in person?", "acceptedAnswer": {"@type": "Answer", "text": "At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting."}}, {"@type": "Question", "name": "How do I request a sample of SSG302?", "acceptedAnswer": {"@type": "Answer", "text": "Use the sample request form on our samples page and enter SSG302 Calacatta Fendi, call +61 3 9701 0984, or collect a free sample from either showroom, Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Samples are free across Victoria."}}]}]}</script>
 </head><body>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="/gen-stone-preview/" aria-label="Gen Stone (Australia) Pty Ltd"><img class="brand-logo" src="/gen-stone-preview/assets/img/logo-genstone-light.png" alt="Gen Stone" width="538" height="106"><span class="brand-sub">Melbourne &middot; Victoria</span></a>
-<a class="nav-cta" href="/gen-stone-preview/samples/">Request Free Samples</a>
-<nav class="primary-nav" aria-label="Primary"><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/visualiser/">3D Visualiser</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Materials</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/contact/">Contact</a></nav>
+<a class="nav-tel" href="tel:+61397010984">+61 3 9701 0984</a>
+<a class="nav-cta" href="/gen-stone-preview/samples/"><span class="nav-cta-sm">Samples</span><span class="nav-cta-lg">Request Free Samples</span></a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav">Menu</button><nav id="primaryNav" class="primary-nav" aria-label="Primary"><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/visualiser/">3D Visualiser</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Materials</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/contact/">Contact</a></nav>
 </div>
 </header>
 <main class="page"><div class="wrap">
@@ -1369,7 +1444,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <p class="lede">Porcelain slab · Grandeur Collection · 3200 × 1600 × 12 mm</p>
 <div class="split product-split">
 <div class="slab-figure"><img class="pg-main" src="/gen-stone-preview/assets/img/17ec3953-ssg02-calacatta-fendi-1.jpg" alt="SSG302 Calacatta Fendi Porcelain slab" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-<div><table><tr><th>Model</th><td>SSG302</td></tr><tr><th>Collection</th><td>Grandeur</td></tr><tr><th>Material</th><td>Porcelain</td></tr><tr><th>Size</th><td>3200 × 1600 × 12 mm</td></tr><tr><th>Thickness</th><td>12 mm</td></tr><tr><th>Finish</th><td>Matte</td></tr><tr><th>Book matched</th><td>Confirm by batch</td></tr><tr><th>Applications</th><td>Kitchen benchtops, vanity tops, splashbacks, wall cladding</td></tr><tr><th>Warranty</th><td>15-year product warranty (registration required)</td></tr></table></div></div>
+<div><table><tr><th>Model</th><td>SSG302</td></tr><tr><th>Collection</th><td>Grandeur</td></tr><tr><th>Material</th><td>Porcelain</td></tr><tr><th>Size</th><td>3200 × 1600 × 12 mm</td></tr><tr><th>Thickness</th><td>12 mm</td></tr><tr><th>Finish</th><td>Matte</td></tr><tr><th>Book matching</th><td>Confirm by batch with trade desk</td></tr><tr><th>Applications</th><td>Kitchen benchtops, vanity tops, splashbacks, wall cladding</td></tr><tr><th>Warranty</th><td>15-year product warranty (registration required)</td></tr></table></div></div>
 <div class="product-gallery" role="group" aria-label="Product images"><button type="button" class="pg-thumb on" data-src="/gen-stone-preview/assets/img/17ec3953-ssg02-calacatta-fendi-1.jpg" aria-label="Show image 1 of SSG302"><img src="/gen-stone-preview/assets/img/17ec3953-ssg02-calacatta-fendi-1.jpg" alt="SSG302 Calacatta Fendi view 1" loading="lazy"></button><button type="button" class="pg-thumb" data-src="/gen-stone-preview/assets/img/1330731f-calacatta-fendi.jpg" aria-label="Show image 2 of SSG302"><img src="/gen-stone-preview/assets/img/1330731f-calacatta-fendi.jpg" alt="SSG302 Calacatta Fendi view 2" loading="lazy"></button><button type="button" class="pg-thumb" data-src="/gen-stone-preview/assets/img/17fccd7a-c8782-calacatta-fendi-living-room.jpg" aria-label="Show image 3 of SSG302"><img src="/gen-stone-preview/assets/img/17fccd7a-c8782-calacatta-fendi-living-room.jpg" alt="SSG302 Calacatta Fendi view 3" loading="lazy"></button><button type="button" class="pg-thumb" data-src="/gen-stone-preview/assets/img/fa9cfc8f-b1046-calacatta-fendi-vanity.jpg" aria-label="Show image 4 of SSG302"><img src="/gen-stone-preview/assets/img/fa9cfc8f-b1046-calacatta-fendi-vanity.jpg" alt="SSG302 Calacatta Fendi view 4" loading="lazy"></button></div>
 <p class="product-actions"><button type="button" class="btn btn-primary" data-sample-open>Request a free sample</button> <a class="btn btn-ghost" href="/gen-stone-preview/visualiser/?slab=SSG302">View in 3D</a> <a href="mailto:enquiries@genstone.com.au?subject=Enquiry%3A%20SSG302%20Calacatta%20Fendi&body=Hello%20Gen%20Stone%2C%20I%20would%20like%20to%20check%20stock%20and%20pricing%20for%20SSG302%20Calacatta%20Fendi.%0A%0AName%3A%0ACompany%3A%0APostcode%3A%0AQuantity%20/%20slab%20size%3A%0APreferred%20showroom%3A%20Cranbourne%20West%20/%20Derrimut%0A" style="margin-left:12px">Check stock or price</a></p>
 <dialog id="sample-dialog" class="sample-dialog" aria-labelledby="sample-dialog-title">
@@ -1394,7 +1469,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <div class="sd-rows">
 <a class="sd-row is-primary" href="tel:+61397010984"><span class="sd-k">Call</span><span class="sd-v">+61 3 9701 0984<span class="sd-sub">Trade desk &middot; same-day sample check</span></span><span class="sd-arrow">&rarr;</span></a>
 <div class="sd-row"><span class="sd-k">Email</span><a class="sd-v" href="mailto:enquiries@genstone.com.au?subject=Sample%20request%3A%20SSG302%20Calacatta%20Fendi&body=Hello%20Gen%20Stone%2C%20I%20would%20like%20a%20free%20sample%20of%20SSG302%20Calacatta%20Fendi%20%28Porcelain%2C%20Grandeur%20Collection%2C%203200%20%C3%97%201600%20%C3%97%2012%20mm%2C%20Matte%20finish%29.%0A%0AName%3A%0ACompany%3A%0APostcode%3A%0AQuantity%3A%0APreferred%20showroom%3A%20Cranbourne%20West%20/%20Derrimut%0A">enquiries@genstone.com.au<span class="sd-sub">Pre-filled with SSG302 Calacatta Fendi</span></a><button type="button" class="sd-copy" data-copy="enquiries@genstone.com.au">Copy</button></div>
-<a class="sd-row" href="/gen-stone-preview/contact/?product=SSG302"><span class="sd-k">Message</span><span class="sd-v">Send an enquiry<span class="sd-sub">Online form, slab pre-selected</span></span><span class="sd-arrow">&rarr;</span></a>
+<a class="sd-row" href="/gen-stone-preview/samples/?product=SSG302"><span class="sd-k">Message</span><span class="sd-v">Request this sample<span class="sd-sub">Sample form, slab pre-selected</span></span><span class="sd-arrow">&rarr;</span></a>
 </div>
 <div class="sd-foot">
 <div class="sd-foot-head"><span>Melbourne showrooms</span><span>Mon&ndash;Sat, 9am&ndash;5pm</span></div>
@@ -1411,47 +1486,19 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <p>SSG302 Calacatta Fendi is a porcelain slab from the Grandeur Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 12 mm with a matte finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.</p>
 <h2>Where it is used</h2>
 <p><a href="/gen-stone-preview/applications/kitchen-benchtops/">Kitchen benchtops</a> · <a href="/gen-stone-preview/applications/bathroom-vanity-tops/">Vanity tops</a> · <a href="/gen-stone-preview/applications/splashbacks/">Splashbacks</a> · <a href="/gen-stone-preview/applications/feature-walls/">Feature walls</a>. Read the <a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain guide</a>.</p>
+<h2>Fabricating and caring for SSG302 Calacatta Fendi</h2>
+<p>SSG302 Calacatta Fendi is a porcelain (sintered stone) slab in 12 mm in 3200 × 1600 mm format. The 12 mm thickness gives a slimmer profile than 20 mm zero-silica engineered stone. Cutting, edge work and cut-outs are work for a qualified stonemason. The <a href="/gen-stone-preview/resources/fabrication-guide/">fabrication guide</a> covers cutting and dust control, edges and mitres, sink and cooktop cut-outs and overhangs; confirm the project detail with the trade desk before cutting. Matte has no gloss and shows handling marks more readily than polished, so keep the slab clean during fabrication and on site. Daily care follows the <a href="/gen-stone-preview/resources/care-and-maintenance/">care and maintenance guide</a>: warm water and mild soap, a trivet under hot cookware, and no abrasive pads or harsh cleaners.</p>
+<h2>Where SSG302 Calacatta Fendi fits</h2>
+<p>The product record lists SSG302 for kitchen benchtops, vanity tops, wall cladding and table tops. Matte gives a flat, non-reflective surface for a quieter look, and it takes a little more cleaning effort than polished. At 12 mm it gives a thinner benchtop edge and a flat wall panel compared with 20 mm zero-silica stone, and it suits full-height splashbacks and feature walls. It sits in the Grandeur Collection, which carries 6 designs. This design is not flagged for book matching, so the pattern runs across the slab without a mirrored pair. Request a free sample of SSG302 Calacatta Fendi through the <a href="/gen-stone-preview/samples/">sample request form</a>, or collect one at Cranbourne West or Derrimut, and check current stock with the trade desk on +61 3 9701 0984 before you template.</p>
 <h2>Warranty and supply</h2>
 <p>Covered by a 15-year product warranty, registered within 60 days of purchase. Each slab is stamped on the back with a batch code and unique serial number.</p>
 <h2>Documents</h2>
 <ul class="docs"><li><a href="/gen-stone-preview/assets/docs/msds_porcelain.pdf">Porcelain material safety data sheet</a></li><li><a href="/gen-stone-preview/assets/docs/warranty_porcelain.pdf">Porcelain warranty terms</a></li><li><a href="/gen-stone-preview/assets/docs/care.pdf">Care and maintenance guide</a></li><li><a href="/gen-stone-preview/assets/docs/brochure_porcelain_2026.pdf">Porcelain catalogue (PDF)</a></li></ul>
 <h2>More in the Grandeur Collection</h2><div class="grid related-grid"><div class="card" data-m="Porcelain" data-c="Grandeur" data-f="Matte" data-k="ssg301 emperor gold"><a href="/gen-stone-preview/products/ssg301/"><img src="/gen-stone-preview/assets/img/thumb/985ff0de-ssg01-emperor-gold-480.webp" alt="SSG301 Emperor Gold Porcelain slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>SSG301 Emperor Gold</h3><div class="meta">Matte · 3200 × 1600 × 12 mm</div></div></a></div><div class="card" data-m="Porcelain" data-c="Grandeur" data-f="Matte" data-k="ssg303 citrine white"><a href="/gen-stone-preview/products/ssg303/"><img src="/gen-stone-preview/assets/img/thumb/c49c6bc5-ssg03-citine-white-1-480.webp" alt="SSG303 Citrine White Porcelain slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>SSG303 Citrine White</h3><div class="meta">Matte · 3200 × 1600 × 12 mm</div></div></a></div><div class="card" data-m="Porcelain" data-c="Grandeur" data-f="Polished" data-k="ssg304 amazon emerald"><a href="/gen-stone-preview/products/ssg304/"><img src="/gen-stone-preview/assets/img/thumb/77e4e3c6-ssg04-amazon-emerald-480.webp" alt="SSG304 Amazon Emerald Porcelain slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>SSG304 Amazon Emerald</h3><div class="meta">Polished · 3200 × 1600 × 12 mm</div></div></a></div><div class="card" data-m="Porcelain" data-c="Grandeur" data-f="Matte" data-k="ssg305 ethereal grey"><a href="/gen-stone-preview/products/ssg305/"><img src="/gen-stone-preview/assets/img/thumb/3e41abf9-ssg05-ethereal-grey-480.webp" alt="SSG305 Ethereal Grey Porcelain slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>SSG305 Ethereal Grey</h3><div class="meta">Matte · 3200 × 1600 × 12 mm</div></div></a></div></div><p><a href="/gen-stone-preview/collections/grandeur/">See the full Grandeur Collection</a></p>
 <h2>FAQ</h2>
-<div class="faq"><h3>What is SSG302 Calacatta Fendi?</h3><p>SSG302 Calacatta Fendi is a porcelain slab from the Grandeur Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 12 mm format.</p></div><div class="faq"><h3>How does the 15-year warranty work?</h3><p>Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page.</p></div><div class="faq"><h3>Where can I see SSG302 in person?</h3><p>At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting.</p></div>
+<div class="faq"><h3>What is SSG302 Calacatta Fendi?</h3><p>SSG302 Calacatta Fendi is a porcelain slab from the Grandeur Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 12 mm format.</p></div><div class="faq"><h3>How does the 15-year warranty work?</h3><p>Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page.</p></div><div class="faq"><h3>Where can I see SSG302 in person?</h3><p>At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting.</p></div><div class="faq"><h3>How do I request a sample of SSG302?</h3><p>Use the sample request form on our samples page and enter SSG302 Calacatta Fendi, call +61 3 9701 0984, or collect a free sample from either showroom, Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Samples are free across Victoria.</p></div>
 <p><a class="btn" href="/gen-stone-preview/samples/">Request a free sample</a></p>
-</div></main><dialog id="visit-dialog" class="sample-dialog" aria-labelledby="visit-dialog-title">
-<div class="sd-grid">
-<aside class="sd-rail">
-<img class="sd-thumb" src="/gen-stone-preview/assets/img/news-derrimut-showroom.jpg" alt="Slab displays inside the Gen Stone Derrimut showroom" loading="lazy">
-<div class="sd-rail-body">
-<p class="sd-sku">Melbourne showrooms</p>
-<h2 id="visit-dialog-title" class="sd-name">See slabs in person</h2>
-<dl class="sd-spec">
-<div><dt>Sites</dt><dd>2 &middot; Cranbourne West &amp; Derrimut</dd></div>
-<div><dt>Hours</dt><dd>Mon&ndash;Sat, 9am&ndash;5pm</dd></div>
-<div><dt>Trade desk</dt><dd>+61 3 9701 0984</dd></div>
-<div><dt>Samples</dt><dd>Pick up at either showroom</dd></div>
-</dl>
-</div>
-</aside>
-<div class="sd-main">
-<div class="sd-top"><p class="sd-eyebrow">Showroom visit</p><button type="button" class="sd-close sample-close" aria-label="Close"><span class="sd-x">&times;</span><span class="sd-esc">Esc</span></button></div>
-<p class="sd-lead">Tell us which showroom, when you plan to come and which slabs you want to see.</p>
-<div class="sd-rows">
-<a class="sd-row is-primary" href="tel:+61397010984"><span class="sd-k">Call</span><span class="sd-v">+61 3 9701 0984<span class="sd-sub">Trade desk &middot; check slabs are on display</span></span><span class="sd-arrow">&rarr;</span></a>
-<div class="sd-row"><span class="sd-k">Email</span><a class="sd-v" href="mailto:enquiries@genstone.com.au?subject=Showroom%20visit%20request&body=Hello%20Gen%20Stone%2C%0A%0AI%20would%20like%20to%20visit%20a%20showroom.%0A%0AShowroom%20%28Cranbourne%20West%20/%20Derrimut%29%3A%0ADate%20and%20time%3A%0ASlabs%20I%20want%20to%20see%3A%0AName%3A%0ACompany%3A%0APhone%3A%0A">enquiries@genstone.com.au<span class="sd-sub">Pre-filled with your showroom and time</span></a><button type="button" class="sd-copy" data-copy="enquiries@genstone.com.au">Copy</button></div>
-<a class="sd-row" href="/gen-stone-preview/contact/?need=visit"><span class="sd-k">Message</span><span class="sd-v">Send an enquiry<span class="sd-sub">Form pre-filled for a showroom visit</span></span><span class="sd-arrow">&rarr;</span></a>
-</div>
-<div class="sd-foot">
-<div class="sd-foot-head"><span>Melbourne showrooms</span><span>Mon&ndash;Sat, 9am&ndash;5pm</span></div>
-<div class="sd-locs">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=8+Hampden+Rd+Cranbourne+West+VIC+3977" target="_blank" rel="noopener"><span class="sd-loc">Cranbourne West &#8599;</span><span class="sd-addr">8 Hampden Rd, Cranbourne West VIC 3977</span></a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=8%2F104+Castro+Way+Derrimut+VIC+3026" target="_blank" rel="noopener"><span class="sd-loc">Derrimut &#8599;</span><span class="sd-addr">8/104 Castro Way, Derrimut VIC 3026</span></a>
-</div>
-</div>
-</div>
-</div>
-</dialog>
+</div></main>
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -1460,7 +1507,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <div class="footer-col"><p class="footer-label">Contact &amp; Hours</p><p><a href="tel:+61397010984">+61 3 9701 0984</a></p><p><a href="mailto:enquiries@genstone.com.au">enquiries@genstone.com.au</a></p><p>Mon&ndash;Sat, 9am&ndash;5pm</p></div>
 </div>
 <nav class="footer-links" aria-label="Footer">
-<div><p id="fn-slabs" class="footer-label">Slabs</p><ul aria-labelledby="fn-slabs"><li><a href="/gen-stone-preview/products/">All slabs</a></li><li><a href="/gen-stone-preview/collections/">Collections</a></li><li><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Zero-silica stone</a></li><li><a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain</a></li><li><a href="/gen-stone-preview/zero-silica-stone-melbourne/">Zero silica stone Melbourne</a></li><li><a href="/gen-stone-preview/sintered-stone-melbourne/">Sintered stone Melbourne</a></li></ul></div>
+<div><p id="fn-slabs" class="footer-label">Slabs</p><ul aria-labelledby="fn-slabs"><li><a href="/gen-stone-preview/products/">All slabs</a></li><li><a href="/gen-stone-preview/collections/">Collections</a></li><li><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Zero-silica stone</a></li><li><a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain</a></li><li><a href="/gen-stone-preview/zero-silica-stone-melbourne/">Zero silica stone Melbourne</a></li><li><a href="/gen-stone-preview/sintered-stone-melbourne/">Sintered stone Melbourne</a></li><li><a href="/gen-stone-preview/porcelain-slabs-melbourne/">Porcelain slabs Melbourne</a></li></ul></div>
 <div><p id="fn-specify" class="footer-label">Specify</p><ul aria-labelledby="fn-specify"><li><a href="/gen-stone-preview/applications/">Applications</a></li><li><a href="/gen-stone-preview/samples/">Free samples</a></li><li><a href="/gen-stone-preview/resources/">Resources</a></li></ul></div>
 <div><p id="fn-support" class="footer-label">Support</p><ul aria-labelledby="fn-support"><li><a href="/gen-stone-preview/faq/">FAQ</a></li><li><a href="/gen-stone-preview/warranty/">Warranty</a></li><li><a href="/gen-stone-preview/contact/">Contact</a></li></ul></div>
 <div><p id="fn-company" class="footer-label">Company</p><ul aria-labelledby="fn-company"><li><a href="/gen-stone-preview/about/">About</a></li><li><a href="/gen-stone-preview/news/">News</a></li><li><a href="/gen-stone-preview/privacy/">Privacy</a></li></ul></div>
@@ -1484,6 +1531,26 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
   };
   wire('[data-sample-open]', 'sample-dialog');
   wire('[data-visit-open]', 'visit-dialog');
+  const header = document.querySelector('.site-header');
+  const navToggle = document.querySelector('.nav-toggle');
+  const primaryNav = document.getElementById('primaryNav');
+  if (header && navToggle && primaryNav) {
+    const syncNav = () => {
+      if (window.innerWidth < 768) {
+        header.classList.remove('is-nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      } else {
+        header.classList.remove('is-nav-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+    };
+    syncNav();
+    window.addEventListener('resize', syncNav);
+    navToggle.addEventListener('click', () => {
+      const open = header.classList.toggle('is-nav-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
   document.querySelectorAll('.sd-copy').forEach(btn => btn.addEventListener('click', async (ev) => {
     ev.preventDefault(); ev.stopPropagation();
     try { await navigator.clipboard.writeText(btn.getAttribute('data-copy')); } catch (err) {}

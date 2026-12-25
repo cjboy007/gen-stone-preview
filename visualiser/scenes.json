@@ -2,7 +2,7 @@
  "scenes": [
   {
    "id": "kitchen",
-   "name": "Kitchen island",
+   "name": "Showroom kitchen",
    "tagline": "Stone at the centre of the home",
    "variants": [
     {
@@ -12,20 +12,20 @@
      "wall": "#E8E1D6",
      "cabinet": "#A87952",
      "cabinetRoughness": 0.55,
-     "floor": "#B9A58D",
+     "floor": "#9a9792",
      "metal": "#A98763",
      "lightIntensity": 2.6,
      "lightTemp": "#FFF6EA",
      "background": "#D8D0C4",
      "camera": {
-      "x": 3.4,
-      "y": 2.3,
-      "z": 4.2
+      "x": 2.9,
+      "y": 2.2,
+      "z": 4.5
      },
      "target": {
-      "x": 0,
-      "y": 0.92,
-      "z": 0
+      "x": -0.45,
+      "y": 0.95,
+      "z": -0.75
      }
     },
     {
@@ -35,20 +35,20 @@
      "wall": "#E8E1D6",
      "cabinet": "#A87952",
      "cabinetRoughness": 0.55,
-     "floor": "#B9A58D",
+     "floor": "#9a9792",
      "metal": "#A98763",
      "lightIntensity": 2.45,
      "lightTemp": "#FFC98C",
      "background": "#D1C1AD",
      "camera": {
-      "x": 3.4,
-      "y": 2.3,
-      "z": 4.2
+      "x": 2.9,
+      "y": 2.2,
+      "z": 4.5
      },
      "target": {
-      "x": 0,
-      "y": 0.92,
-      "z": 0
+      "x": -0.45,
+      "y": 0.95,
+      "z": -0.75
      }
     },
     {
@@ -58,20 +58,20 @@
      "wall": "#E8E1D6",
      "cabinet": "#A87952",
      "cabinetRoughness": 0.55,
-     "floor": "#B9A58D",
+     "floor": "#9a9792",
      "metal": "#A98763",
      "lightIntensity": 2.0,
      "lightTemp": "#FFB066",
      "background": "#121110",
      "camera": {
-      "x": 3.4,
-      "y": 2.3,
-      "z": 4.2
+      "x": 2.9,
+      "y": 2.2,
+      "z": 4.5
      },
      "target": {
-      "x": 0,
-      "y": 0.92,
-      "z": 0
+      "x": -0.45,
+      "y": 0.95,
+      "z": -0.75
      }
     }
    ]

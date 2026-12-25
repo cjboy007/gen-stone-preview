@@ -97,7 +97,8 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
 
   function baseRoom() {
     const floorMat = helpers.pbr ? helpers.pbr(cfg.floor, 'plank', 6, 4.2) : new THREE.MeshStandardMaterial({ map: helpers.tex(cfg.floor, 'plank'), roughness: 0.82 });
-    addBox(8.4, 0.08, 5.8, floorMat, 0, -0.04, 0);
+    const floorMesh = addBox(8.4, 0.08, 5.8, floorMat, 0, -0.04, 0);
+    floorMesh.userData.floor = true;
     const wallMat = helpers.pbr ? helpers.pbr(cfg.wall, 'plaster', 3, 1.4) : new THREE.MeshStandardMaterial({ map: helpers.tex(cfg.wall, 'plaster'), roughness: 0.9 });
     addBox(8.4, 3, 0.12, wallMat, 0, 1.5, -2.9);
     addBox(0.12, 3, 5.8, wallMat, -4.2, 1.5, 0);
@@ -138,64 +139,132 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   }
 
   function kitchen() {
-    addBox(2.9, 0.04, 1.15, stoneMat, 0, 0.92, 0);
-    addBox(2.84, 0.86, 1.09, cabinetMat, 0, 0.45, 0);
-    addBox(0.04, 0.90, 1.15, stoneMat, -1.45, 0.47, 0);
-    addBox(0.04, 0.90, 1.15, stoneMat, 1.45, 0.47, 0);
-    addBox(2.84, 0.12, 1.1, darkMat, 0, 0.09, 0);
-    for (const x of [-0.95, -0.25, 0.45, 1.05]) {
-      addBox(0.012, 0.68, 0.02, darkMat, x, 0.48, -0.555);
-      addBox(0.24, 0.025, 0.035, metalMat, x + 0.25, 0.53, -0.59);
+    // Gen Stone showroom kitchen (Cranbourne West): stone monolith island with a cut-out hob,
+    // white wall cabinetry with a screen, slab display wall and a linear pendant.
+    const IW = 3.05, ID = 1.16, IH = 0.90;
+    const whiteMat = new THREE.MeshStandardMaterial({ color: 0xe9e6de, roughness: 0.45 });
+    const blackGloss = new THREE.MeshStandardMaterial({ color: 0x0b0c0d, metalness: 0.35, roughness: 0.08 });
+    const ledMat = new THREE.MeshStandardMaterial({ color: 0xfff4e2, emissive: cfg.lightTemp, emissiveIntensity: EVE ? 1.5 : 0.7, roughness: 0.4 });
+    const brass = brassMat;
+
+    // recessed plinth and waterfall ends
+    addBox(IW - 0.16, 0.10, ID - 0.18, darkMat, 0, 0.05, 0);
+    addBox(0.045, IH - 0.06, ID, stoneMat, -IW / 2 + 0.022, 0.50, 0);
+    addBox(0.045, IH - 0.06, ID, stoneMat, IW / 2 - 0.022, 0.50, 0);
+    addBox(IW - 0.07, 0.78, 0.045, stoneMat, 0, 0.51, -ID / 2 + 0.022);
+    // brass shadow reveal under the top
+    addBox(IW - 0.05, 0.012, 0.012, brass, 0, IH - 0.006, ID / 2 - 0.006);
+    addBox(IW - 0.05, 0.012, 0.012, brass, 0, IH - 0.006, -ID / 2 + 0.006);
+
+    // stone top laid as four boards around the hob cut-out (top overhangs the stool side)
+    const hx0 = 0.02, hx1 = 0.90, hz0 = -0.30, hz1 = 0.20;
+    const ty = IH + 0.03, TZ0 = -ID / 2, TZ1 = ID / 2 + 0.14;
+    const TD = TZ1 - TZ0, TZ = (TZ0 + TZ1) / 2;
+    addBox(hx0 + IW / 2, 0.06, TD, stoneMat, (hx0 - IW / 2) / 2, ty, TZ);
+    addBox(IW / 2 - hx1, 0.06, TD, stoneMat, (hx1 + IW / 2) / 2, ty, TZ);
+    addBox(hx1 - hx0, 0.06, hz0 - TZ0, stoneMat, (hx0 + hx1) / 2, ty, (hz0 + TZ0) / 2);
+    addBox(hx1 - hx0, 0.06, TZ1 - hz1, stoneMat, (hx0 + hx1) / 2, ty, (hz1 + TZ1) / 2);
+    // flush black induction hob recessed inside the opening
+    addBox(hx1 - hx0 - 0.02, 0.014, hz1 - hz0 - 0.02, blackGloss, (hx0 + hx1) / 2, ty - 0.006, (hz0 + hz1) / 2);
+    const burnerMat = new THREE.MeshStandardMaterial({ color: 0x24262a, metalness: 0.5, roughness: 0.3 });
+    for (const [bx, bz] of [[-0.20, -0.12], [0.20, -0.12], [-0.20, 0.12], [0.20, 0.12]]) {
+      addCyl(0.085, 0.085, 0.005, burnerMat, (hx0 + hx1) / 2 + bx, ty + 0.002, (hz0 + hz1) / 2 + bz);
+      addCyl(0.032, 0.032, 0.006, new THREE.MeshStandardMaterial({ color: 0x4a4d52, metalness: 0.5, roughness: 0.35 }), (hx0 + hx1) / 2 + bx, ty + 0.003, (hz0 + hz1) / 2 + bz);
     }
-    // undermount sink: recessed basin + thin brushed rim
-    addBox(0.72, 0.014, 0.42, darkMat, -0.55, 0.934, 0.05);
-    addBox(0.66, 0.008, 0.36, new THREE.MeshStandardMaterial({ color: 0x0d0f10, metalness: 0.45, roughness: 0.22 }), -0.55, 0.9415, 0.05);
-    addBox(0.76, 0.008, 0.022, metalMat, -0.55, 0.9455, -0.162);
-    addBox(0.76, 0.008, 0.022, metalMat, -0.55, 0.9455, 0.262);
-    addBox(0.022, 0.008, 0.446, metalMat, -0.919, 0.9455, 0.05);
-    addBox(0.022, 0.008, 0.446, metalMat, -0.181, 0.9455, 0.05);
-    // gooseneck tap
-    addCyl(0.034, 0.038, 0.018, brassMat, -0.55, 0.951, 0.285);
-    addCyl(0.015, 0.015, 0.13, brassMat, -0.55, 1.02, 0.285);
+    // brass edge trim framing the opening + LED strip under it (the hollowed reveal)
+    addBox(hx1 - hx0 + 0.02, 0.008, 0.010, brass, (hx0 + hx1) / 2, ty + 0.034, hz0 - 0.005);
+    addBox(hx1 - hx0 + 0.02, 0.008, 0.010, brass, (hx0 + hx1) / 2, ty + 0.034, hz1 + 0.005);
+    addBox(0.010, 0.008, hz1 - hz0 + 0.02, brass, hx0 - 0.005, ty + 0.034, (hz0 + hz1) / 2);
+    addBox(0.010, 0.008, hz1 - hz0 + 0.02, brass, hx1 + 0.005, ty + 0.034, (hz0 + hz1) / 2);
+    addBox(hx1 - hx0 - 0.06, 0.008, 0.008, ledMat, (hx0 + hx1) / 2, ty - 0.030, hz0 + 0.03);
+    addBox(hx1 - hx0 - 0.06, 0.008, 0.008, ledMat, (hx0 + hx1) / 2, ty - 0.030, hz1 - 0.03);
+    addBox(0.26, 0.05, 0.008, blackGloss, (hx0 + hx1) / 2, 0.74, ID / 2 - 0.024);
+
+    // undermount sink (left of the hob) + brass gooseneck tap
+    const skx = -0.62;
+    addBox(0.72, 0.014, 0.42, darkMat, skx, ty + 0.01 + 0.014, 0.02);
+    addBox(0.66, 0.008, 0.36, new THREE.MeshStandardMaterial({ color: 0x0d0f10, metalness: 0.45, roughness: 0.22 }), skx, ty + 0.01 + 0.0215, 0.02);
+    addBox(0.76, 0.008, 0.022, metalMat, skx, ty + 0.01 + 0.0255, -0.192);
+    addBox(0.76, 0.008, 0.022, metalMat, skx, ty + 0.01 + 0.0255, 0.232);
+    addBox(0.022, 0.008, 0.446, metalMat, skx - 0.369, ty + 0.01 + 0.0255, 0.02);
+    addBox(0.022, 0.008, 0.446, metalMat, skx + 0.369, ty + 0.01 + 0.0255, 0.02);
+    addCyl(0.034, 0.038, 0.018, brass, skx, ty + 0.01 + 0.031, 0.255);
+    addCyl(0.015, 0.015, 0.13, brass, skx, ty + 0.01 + 0.10, 0.255);
     const tapCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.55, 1.085, 0.285), new THREE.Vector3(-0.55, 1.30, 0.285),
-      new THREE.Vector3(-0.55, 1.38, 0.22), new THREE.Vector3(-0.55, 1.335, 0.10), new THREE.Vector3(-0.55, 1.22, 0.055)
+      new THREE.Vector3(skx, ty + 0.01 + 0.165, 0.255), new THREE.Vector3(skx, ty + 0.01 + 0.38, 0.255),
+      new THREE.Vector3(skx, ty + 0.01 + 0.46, 0.19), new THREE.Vector3(skx, ty + 0.01 + 0.415, 0.07), new THREE.Vector3(skx, ty + 0.01 + 0.30, 0.025)
     ]);
-    const spout = new THREE.Mesh(new THREE.TubeGeometry(tapCurve, 36, 0.0125, 12, false), brassMat);
+    const spout = new THREE.Mesh(new THREE.TubeGeometry(tapCurve, 36, 0.0125, 12, false), brass);
     group.add(spout);
-    const tip = addCyl(0.0125, 0.0135, 0.035, brassMat, -0.55, 1.20, 0.055);
-    const lever = addBox(0.016, 0.016, 0.1, brassMat, -0.628, 1.02, 0.265);
+    addCyl(0.0125, 0.0135, 0.035, brass, skx, ty + 0.01 + 0.28, 0.025);
+    const lever = addBox(0.016, 0.016, 0.1, brass, skx - 0.078, ty + 0.01 + 0.10, 0.235);
     lever.rotation.y = -0.5;
-    addBox(3.8, 0.06, 0.62, cabinetMat, 0, 0.88, -2.35);
-    addBox(3.85, 0.04, 0.68, stoneMat, 0, 1.2, -2.35);
-    addBox(3.85, 0.34, 0.08, cabinetMat, 0, 1.06, -2.02);
-    for (const x of [-1.42, -0.48, 0.48, 1.42]) {
-      addBox(0.88, 0.68, 0.28, cabinetMat, x, 2.05, -2.65);
-      addBox(0.018, 0.62, 0.02, darkMat, x, 2.05, -2.49);
-      addBox(0.12, 0.025, 0.035, metalMat, x + 0.18, 1.92, -2.46);
+
+    // four bar stools in the showroom's muted colours
+    const stoolCols = [0xd3ccc0, 0x38534a, 0xb79c98, 0x2f3d55];
+    const stoolXs = [-1.08, -0.36, 0.36, 1.08];
+    for (let i = 0; i < 4; i++) {
+      const sx = stoolXs[i], sz = 0.98;
+      const sm = new THREE.MeshStandardMaterial({ color: stoolCols[i], roughness: 0.86 });
+      addBox(0.40, 0.075, 0.40, sm, sx, 0.66, sz);
+      addBox(0.38, 0.30, 0.055, sm, sx, 0.85, sz + 0.175);
+      for (const dx of [-0.16, 0.16]) for (const dz of [-0.16, 0.16]) addBox(0.022, 0.64, 0.022, brass, sx + dx, 0.32, sz + dz);
+      addBox(0.34, 0.022, 0.022, brass, sx, 0.22, sz);
     }
-    let shelfProps = false;
+
+    // back wall: white cabinetry, stone splashback and a screen
+    const CW = 3.3, cx = 0.3;
+    addBox(CW, 0.80, 0.55, whiteMat, cx, 0.40, -2.42);
+    addBox(CW + 0.04, 0.04, 0.6, stoneMat, cx, 0.82, -2.42);
+    for (const gx of [-1.05, -0.35, 0.35, 1.05]) addBox(0.012, 0.72, 0.02, darkMat, cx + gx, 0.42, -2.138);
+    for (const gx of [-0.7, 0, 0.7]) addBox(0.22, 0.014, 0.02, brass, cx + gx, 0.66, -2.125);
+    addBox(CW, 0.72, 0.02, stoneMat, cx, 1.22, -2.70);
+    addBox(0.42, 2.55, 0.5, whiteMat, cx - CW / 2 - 0.22, 1.275, -2.55);
+    addBox(0.42, 2.55, 0.5, whiteMat, cx + CW / 2 + 0.22, 1.275, -2.55);
+    addBox(0.012, 2.45, 0.02, darkMat, cx - CW / 2 - 0.22, 1.3, -2.29);
+    addBox(0.012, 2.45, 0.02, darkMat, cx + CW / 2 + 0.22, 1.3, -2.29);
+    addBox(CW, 0.68, 0.34, whiteMat, cx, 2.42, -2.68);
+    for (const gx of [-1.05, -0.35, 0.35, 1.05]) addBox(0.012, 0.64, 0.02, darkMat, cx + gx, 2.42, -2.50);
+    addBox(1.22, 0.70, 0.03, darkMat, cx, 1.66, -2.685);
+    const sc = document.createElement('canvas'); sc.width = 512; sc.height = 288;
+    const sg = sc.getContext('2d');
+    sg.fillStyle = '#efece4'; sg.fillRect(0, 0, 512, 288);
+    sg.fillStyle = '#d5cfc2'; sg.fillRect(0, 0, 512, 150);
+    sg.fillStyle = '#b8b1a1'; sg.fillRect(70, 40, 372, 86);
+    sg.fillStyle = '#8d8477'; sg.fillRect(70, 190, 372, 80);
+    sg.fillStyle = '#f7f4ea'; sg.fillRect(108, 120, 296, 66);
+    sg.fillStyle = '#2c3338'; sg.fillRect(214, 96, 84, 8);
+    sg.fillStyle = '#ffffff'; sg.font = '600 30px sans-serif'; sg.textAlign = 'center';
+    sg.fillStyle = '#1d2327'; sg.fillText('Gen Stone', 256, 168);
+    const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace;
+    addPlane(1.16, 0.65, new THREE.MeshBasicMaterial({ map: st, toneMapped: false }), cx, 1.66, -2.667);
+    addBox(0.30, 0.16, 0.02, stoneMat, cx + 0.75, 0.92, -2.40);
+    addBox(0.30, 0.13, 0.02, stoneMat, cx + 0.92, 0.905, -2.35);
+    addBox(0.22, 0.26, 0.03, darkMat, cx - 0.55, 0.97, -2.40);
     if (helpers.furn) {
-      const c1 = helpers.furn('cvase', 1.55, 1.22, -2.35, 0.3, 0.2); if (c1) { group.add(c1); shelfProps = true; }
-      const c2 = helpers.furn('cpot', 1.32, 1.22, -2.38, 0.1, 0.16); if (c2) { group.add(c2); shelfProps = true; }
-      const bd2 = helpers.furn('board', 0.72, 1.222, -2.3, 1.2, 0.024); if (bd2) { group.add(bd2); shelfProps = true; }
+      const c1 = helpers.furn('cvase', cx + 0.1, 0.845, -2.45, 0.3, 0.2); if (c1) group.add(c1);
+    } else {
+      addCyl(0.06, 0.05, 0.18, ceramicMat, cx + 0.1, 0.93, -2.45);
     }
-    if (!shelfProps) {
-      addCyl(0.075, 0.075, 0.2, ceramicMat, 1.55, 1.32, -2.35);
-      addCyl(0.06, 0.06, 0.16, ceramicMat, 1.34, 1.3, -2.38);
-      addBox(0.36, 0.02, 0.24, new THREE.MeshStandardMaterial({ color: 0xb08b5e, roughness: 0.7 }), 0.75, 1.232, -2.3);
-    }
-    for (const x of [-0.85, 0, 0.85]) pendant(x, 0, 2.42);
-    stool(-0.75, 0.95, Math.PI);
-    stool(0.75, 0.95, Math.PI);
+    pottedPlant(cx - CW / 2 + 0.2, -2.55, 0.5, 0.46, 0.845);
+
+    // slab display wall left of the cabinetry
+    addBox(1.24, 2.42, 0.05, stoneMat, -3.45, 1.25, -2.79);
+    addBox(1.24, 2.42, 0.05, stoneMat, -2.05, 1.25, -2.79);
+    addBox(2.9, 0.1, 0.09, darkMat, -2.75, 0.055, -2.74);
+    addBox(2.9, 0.04, 0.06, ledMat, -2.75, 2.56, -2.44);
+    addLight('point', cfg.lightTemp, EVE ? 3.0 : GOLD ? 1.2 : 0.9, 3.6, -2.75, 2.45, -2.25);
+
+    // linear pendant over the island
+    addBox(1.85, 0.03, 0.05, emissiveMat, 0, 2.46, 0);
+    addCyl(0.006, 0.006, 0.46, darkMat, -0.78, 2.71, 0);
+    addCyl(0.006, 0.006, 0.46, darkMat, 0.78, 2.71, 0);
+    addLight('point', cfg.lightTemp, EVE ? 5.5 : GOLD ? 1.0 : 0.5, 4.6, 0, 2.32, 0);
+    addLight('point', cfg.lightTemp, EVE ? 5.5 : GOLD ? 1.0 : 0.5, 4.6, -0.9, 2.32, 0);
+    addLight('point', cfg.lightTemp, EVE ? 5.5 : GOLD ? 1.0 : 0.5, 4.6, 0.9, 2.32, 0);
+
     if (helpers.furn) {
-      const vs = helpers.furn('vase', -1.1, 0.94, -0.22, 0.8, 0.32); if (vs) group.add(vs);
-    }
-    pottedPlant(-1.72, -2.5, 0.6, 0.42, 1.22);
-    if (helpers.furn) {
-      const bd = helpers.furn('board', 0.98, 0.941, 0.2, 0.35, 0.022); if (bd) group.add(bd);
-      const kt = helpers.furn('kettle', -1.15, 1.22, -2.35, -0.4, 0.24); if (kt) group.add(kt);
-      const bw = helpers.furn('bowl', 0.4, 0.941, -0.06, 0, 0.095); if (bw) group.add(bw);
+      const bw = helpers.furn('bowl', -0.15, 0.941, 0.30, 0, 0.09); if (bw) group.add(bw);
     }
   }
 
@@ -288,7 +357,8 @@ export function buildRoom(THREE, sceneId, cfg, stoneMat, helpers) {
   function shower() {
     const fixMat = new THREE.MeshStandardMaterial({ color: cfg.metal, metalness: 0.9, roughness: 0.26 });
     // large-format tile floor over the dry area
-    addBox(8.28, 0.02, 5.68, new THREE.MeshStandardMaterial({ color: cfg.floor, roughness: 0.68 }), 0, 0.011, 0);
+    const shFloorMesh = addBox(8.28, 0.02, 5.68, new THREE.MeshStandardMaterial({ color: cfg.floor, roughness: 0.68 }), 0, 0.011, 0);
+    shFloorMesh.userData.floor = true;
     const grout = new THREE.MeshStandardMaterial({ color: 0x4f4b44, roughness: 0.95 });
     for (const gx of [-2.76, -1.38, 0, 1.38, 2.76]) addBox(0.014, 0.004, 5.68, grout, gx, 0.0225, 0);
     for (const gz of [-1.4, 0.1]) addBox(8.28, 0.004, 0.014, grout, 0, 0.0225, gz);

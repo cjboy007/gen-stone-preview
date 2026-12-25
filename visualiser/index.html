@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D Slab Visualiser – See Zero-Silica & Porcelain Slabs in a Room | Gen Stone</title>
-<meta name="description" content="Preview Gen Stone zero-silica and porcelain slabs in room scenes. Screen colours vary, so request a free sample before ordering.">
+<meta name="description" content="Real-time 3D slab visualiser: drag to rotate Gen Stone zero-silica and porcelain slabs in kitchen, bathroom, shower and feature wall scenes.">
 <link rel="canonical" href="https://cjboy007.github.io/gen-stone-preview/visualiser/">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="preload" as="image" href="../assets/img/vis/scene-kitchen-poster.webp" fetchpriority="high">
@@ -110,7 +110,12 @@ body.vis-ready .v-panel{visibility:visible}
 .v-search::placeholder{color:var(--ink-3)}
 .v-search:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(63,168,125,.28)}
 #materialChips{margin-top:10px}
-.slab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 20px 170px}
+.slab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 20px 28px}
+.v-tools{position:relative}
+.v-tools-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:50;display:flex;flex-direction:column;min-width:168px;padding:6px;border-radius:8px;border:1px solid var(--line-2);background:#0d0d0c;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.v-tools-menu[hidden]{display:none}
+.v-tools-menu button{padding:9px 12px;border:0;border-radius:6px;background:transparent;color:var(--ink);text-align:left;font:500 13px/1.2 var(--sans);cursor:pointer}
+.v-tools-menu button:hover{background:var(--surface-h);color:var(--orange)}
 .slab{position:relative;padding:0;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:center;color:var(--ink);font-family:var(--sans);transition:border-color .18s,transform .18s,box-shadow .18s,background .18s}
 .slab:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5);background:var(--surface-h)}
 .slab img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .25s;background:#111}
@@ -132,7 +137,9 @@ body.vis-ready .v-panel{visibility:visible}
 .v-note{font:400 13px/1.45 var(--sans);color:var(--ink-3);margin:0;padding:12px 20px 4px}
 .v-share{padding:0 20px 8px;display:none}
 .v-share textarea{width:100%;min-height:76px;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;color:var(--ink);font:400 12px/1.4 var(--mono);padding:10px}
-.v-cta{display:flex;align-items:center;justify-content:center;min-height:46px;margin:6px 20px 18px;border-radius:6px;background:var(--bronze);color:var(--ink);font:700 14px/1 var(--sans);position:sticky;bottom:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.v-cta-group{display:flex;gap:8px;margin:10px 20px 24px;position:static}
+.v-cta{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border-radius:6px;background:var(--bronze);color:var(--ink);font:700 14px/1 var(--sans);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.v-cta-secondary{background:var(--ink);color:var(--bronze);border:1px solid var(--bronze)}
 .v-cta:hover{background:#ea551d;color:#0d0d0c}
 .v-mini{display:none;position:fixed;right:12px;top:12px;z-index:45;width:136px;padding:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#0d0d0c;box-shadow:0 12px 28px rgba(0,0,0,.55);cursor:pointer;font-family:var(--sans)}
 .v-mini canvas{display:block;width:100%;height:92px;background:#111}
@@ -185,12 +192,12 @@ body.embed .v-badge{max-width:min(360px,70%)}
 .v-hint{display:none}
 .btn{min-height:42px;padding:0 12px;font-size:12px}
 .chip{min-height:44px}
-.slab-grid{padding:12px 16px 150px}
+.slab-grid{padding:12px 16px 24px}
 .slab-toolbar{padding:12px 16px 10px}
 .slab-zoom{width:32px;height:32px}
 .panel-section,.panel-sticky{padding:12px 16px}
 .v-note,.v-share{padding-left:16px;padding-right:16px}
-.v-cta{margin-left:16px;margin-right:16px}
+.v-cta-group{margin-left:16px;margin-right:16px}
 }
 </style>
 <script type="importmap">{"imports":{"three":"../assets/js/three.module.min.js"}}</script>
@@ -219,11 +226,17 @@ body.embed .v-badge{max-width:min(360px,70%)}
       <p id="sceneSub"></p>
     </div>
     <div class="v-actions">
-      <a class="btn btn-primary" id="sampleBtn" href="/gen-stone-preview/samples/">Order a free sample</a>
-      <button class="btn btn-secondary" id="btnShot" type="button">Save image</button>
-      <button class="btn btn-secondary" id="btnFull" type="button">Full slab</button>
-      <button class="btn btn-secondary" id="btnShare" type="button">Share link</button>
-      <button class="btn btn-ghost" id="btnEmbed" type="button">Embed</button>
+      <a class="btn btn-primary" id="quoteBtn" href="/gen-stone-preview/contact/?need=quote">Request a quote</a>
+      <a class="btn btn-secondary" id="sampleBtn" href="/gen-stone-preview/samples/">Order a free sample</a>
+      <div class="v-tools">
+        <button class="btn btn-ghost" id="btnTools" type="button" aria-expanded="false" aria-controls="toolsMenu">More tools</button>
+        <div class="v-tools-menu" id="toolsMenu" hidden>
+          <button type="button" id="btnShot">Save image</button>
+          <button type="button" id="btnFull">Full slab</button>
+          <button type="button" id="btnShare">Share link</button>
+          <button type="button" id="btnEmbed">Embed</button>
+        </div>
+      </div>
     </div>
     <div class="v-hint">Drag to orbit · scroll to zoom</div>
   </section>
@@ -260,6 +273,16 @@ body.embed .v-badge{max-width:min(360px,70%)}
             <div id="variantChips" class="chips" role="group" aria-label="Lighting"></div>
           </div>
         </div>
+        <div class="ctrl-row" data-ctrl="floor">
+          <button type="button" class="ctrl-trigger" id="floorTrigger" aria-expanded="false" aria-controls="floorPanel">
+            <span class="ctrl-label">FLOOR</span>
+            <span class="ctrl-value" data-active-value="floor">Original</span>
+            <span class="ctrl-caret" aria-hidden="true"></span>
+          </button>
+          <div class="ctrl-drawer" id="floorPanel" hidden>
+            <div id="floorChips" class="segmented" role="group" aria-label="Floor"></div>
+          </div>
+        </div>
       </div>
     </header>
     <div class="slab-toolbar">
@@ -271,9 +294,12 @@ body.embed .v-badge{max-width:min(360px,70%)}
       <div class="segmented" id="materialChips"></div>
     </div>
     <div class="slab-grid" id="slabGrid"></div>
-    <p class="v-note" id="slabNote">The Gen Stone 3D visualiser renders 77 slab designs in browser room scenes to support early layout reviews with clients. It is not a colour-accurate specification tool or a replacement for physical slab checks. Screen colours vary, so confirm the finish and order a free sample from Cranbourne West or Derrimut.</p>
+    <p class="v-note" id="slabNote">Browser 3D preview of 77 slab designs for early layout reviews. Screen colours vary; confirm finish and batch with a free sample from Cranbourne West or Derrimut.</p>
     <div class="v-share" id="shareBox"><textarea id="shareText" readonly></textarea></div>
-    <a class="v-cta" id="sampleLink" href="/gen-stone-preview/samples/">Request a free sample of this slab</a>
+    <div class="v-cta-group">
+      <a class="v-cta" id="quoteLink" href="/gen-stone-preview/contact/?need=quote">Request a quote</a>
+      <a class="v-cta v-cta-secondary" id="sampleLink" href="/gen-stone-preview/samples/">Free sample</a>
+    </div>
   </aside>
 </main>
 <button class="v-mini" id="vMini" type="button" aria-label="Back to 3D preview"><canvas id="glMini" width="272" height="184"></canvas><span>3D preview · tap to view</span></button>
@@ -307,13 +333,71 @@ const params = new URLSearchParams(location.search);
 if (params.get('embed')) document.body.classList.add('embed');
 
 const FINISHES = ['Polished', 'Honed', 'Matte'];
-const state = { scene: 'kitchen', variant: null, slab: null, finish: 'Polished', scenes: [], slabs: [], data: null };
+const FLOORS = [{ v: 'off', label: 'Original' }, { v: 'on', label: 'Slab tiles' }];
+const state = { scene: 'kitchen', variant: null, slab: null, finish: 'Polished', floor: false, scenes: [], slabs: [], data: null };
 
 let renderer, scene, camera, controls, sun, hemi, fillLight, roomGroup, envTex, pmrem, composer = null, gtao = null;
 let cubeCam = null, cubeRT = null, _mirrorTimer = 0;
 let needsRender = true;
 let stoneMat = null, roomKey = '';
 
+// ---------- floor tiling option ----------
+let floorGridTex = null;
+function floorGridTexture() {
+  if (floorGridTex) return floorGridTex;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, 128, 128);
+  x.strokeStyle = 'rgba(28,24,20,0.55)'; x.lineWidth = 3;
+  x.strokeRect(0, 0, 128, 128);
+  floorGridTex = new THREE.CanvasTexture(c);
+  floorGridTex.wrapS = floorGridTex.wrapT = THREE.RepeatWrapping;
+  floorGridTex.colorSpace = THREE.SRGBColorSpace;
+  return floorGridTex;
+}
+function applyFloor() {
+  if (!roomGroup) return;
+  let topY = 0, has = false;
+  roomGroup.updateMatrixWorld(true);
+  roomGroup.traverse((o) => {
+    if (!o.isMesh || !o.userData || o.userData.floor !== true) return;
+    has = true;
+    if (!o.userData.__origMat) o.userData.__origMat = o.material;
+    const p = o.geometry.parameters || {};
+    if (!o.userData.__uvScaled) {
+      const g = o.geometry, uv = g.attributes.uv, nr = g.attributes.normal;
+      const W = p.width || 8.4, D = p.depth || 5.8;
+      if (uv && nr) {
+        for (let i = 0; i < uv.count; i++) {
+          if (Math.abs(nr.getY(i)) > 0.5) uv.setXY(i, uv.getX(i) * (W / 1.2), uv.getY(i) * (D / 0.6));
+        }
+        uv.needsUpdate = true;
+      }
+      o.userData.__uvScaled = true;
+    }
+    o.material = state.floor ? stoneMat : o.userData.__origMat;
+    const bb = new THREE.Box3().setFromObject(o);
+    topY = Math.max(topY, bb.max.y);
+  });
+  let grid = roomGroup.getObjectByName('floorGrid');
+  if (state.floor && has) {
+    if (!grid) {
+      grid = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 5.8), new THREE.MeshBasicMaterial({
+        map: floorGridTexture(), transparent: true, opacity: 0.55, depthWrite: false,
+        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false
+      }));
+      grid.name = 'floorGrid'; grid.rotation.x = -Math.PI / 2; grid.renderOrder = 2;
+      roomGroup.add(grid);
+    }
+    const t = grid.material.map;
+    t.repeat.set(8.4 / 1.2, 5.8 / 0.6); t.needsUpdate = true;
+    grid.position.set(0, topY + 0.002, 0);
+    grid.visible = true;
+  } else if (grid) {
+    grid.visible = false;
+  }
+  needsRender = true;
+}
 function remapStoneUV(root) {
   const SLAB_W = 3.2, SLAB_H = 1.6;
   root.traverse((o) => {
@@ -754,6 +838,7 @@ async function assembleRoom(cfg, withAO) {
   if (withAO) await applyBakedAO(g, state.scene);
   roomGroup = g;
   scene.add(roomGroup);
+  applyFloor();
   renderer.shadowMap.needsUpdate = true;
   return g;
 }
@@ -928,14 +1013,23 @@ function updateLabels(cfg) {
   $('#sceneTitle').textContent = s.name + ' — ' + cfg.name;
   $('#sceneSub').textContent = state.slab.code + ' ' + state.slab.name + ' · ' + state.finish + ' · ' + state.slab.material;
   document.title = state.slab.code + ' ' + state.slab.name + ' in ' + s.name + ' | Gen Stone 3D Visualiser';
-  $('#sampleLink').href = '../samples/?slab=' + encodeURIComponent(state.slab.code);
-  const _sb = $('#sampleBtn'); if (_sb) _sb.href = $('#sampleLink').href;
+  const sampleHref = '../samples/?product=' + encodeURIComponent(state.slab.code);
+  $('#sampleLink').href = sampleHref;
+  const _sb = $('#sampleBtn'); if (_sb) _sb.href = sampleHref;
+  const qp = new URLSearchParams({ need: 'quote', product: state.slab.code, name: state.slab.name, finish: state.finish, scene: state.scene });
+  if (state.floor) qp.set('floor', '1');
+  const quoteHref = '../contact/?' + qp.toString();
+  const _ql = $('#quoteLink'); if (_ql) _ql.href = quoteHref;
+  const _qb = $('#quoteBtn'); if (_qb) _qb.href = quoteHref;
   document.querySelectorAll('#finishChips .chip').forEach((c) => { const on = c.dataset.v === state.finish; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('#floorChips .chip').forEach((c) => { const on = (c.dataset.v === 'on') === !!state.floor; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.querySelectorAll('#sceneChips .chip').forEach((c) => { const on = c.dataset.v === state.scene; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.querySelectorAll('#variantChips .chip').forEach((c) => { const on = c.dataset.v === state.variant; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.querySelectorAll('#slabGrid .slab').forEach((c) => c.classList.toggle('on', c.dataset.v === state.slab.code));
   const sv = document.querySelector('[data-active-value="scene"]'); if (sv) sv.textContent = SCENE_SHORT[state.scene] || s.name;
   const fv = document.querySelector('[data-active-value="finish"]'); if (fv) fv.textContent = state.finish;
+  if (state.floor && state.slab && state.slab.material !== 'Porcelain') { state.floor = false; applyFloor(); }
+  const flv = document.querySelector('[data-active-value="floor"]'); if (flv) flv.textContent = state.floor ? 'Slab tiles' : 'Original';
   const lv = document.querySelector('[data-active-value="variant"]'); if (lv) lv.textContent = cfg.name;
   const cv = $('#gl'); if (cv) cv.setAttribute('aria-label', '3D preview of ' + state.slab.code + ' ' + state.slab.name + ' in a ' + s.name.toLowerCase() + ' scene, ' + state.finish.toLowerCase() + ' finish. Drag to orbit, scroll to zoom.');
 }
@@ -943,6 +1037,7 @@ function updateLabels(cfg) {
 function updateUrl() {
   const p = new URLSearchParams();
   p.set('scene', state.scene); p.set('variant', state.variant); p.set('slab', state.slab.code); p.set('finish', state.finish);
+  if (state.floor) p.set('floor', '1');
   if (params.get('embed')) p.set('embed', '1');
   history.replaceState(null, '', location.pathname + '?' + p.toString());
 }
@@ -962,6 +1057,15 @@ function renderVariantChips() {
 function renderFinishChips() {
   $('#finishChips').innerHTML = FINISHES.map((f) => '<button class="chip' + (f === state.finish ? ' on' : '') + '" data-v="' + f + '" type="button" aria-pressed="' + (f === state.finish) + '">' + f + '</button>').join('');
   document.querySelectorAll('#finishChips .chip').forEach((b) => b.onclick = () => { state.finish = b.dataset.v; rebuild(); closeCtrls(); });
+}
+function renderFloorChips() {
+  const can = state.slab && state.slab.material === 'Porcelain';
+  $('#floorChips').innerHTML = FLOORS.map((f) => {
+    const on = (f.v === 'on') === !!state.floor;
+    const dis = f.v === 'on' && !can;
+    return '<button class="chip' + (on ? ' on' : '') + '" data-v="' + f.v + '" type="button" aria-pressed="' + on + '"' + (dis ? ' disabled style="opacity:.38;cursor:not-allowed" title="Porcelain (12 mm) slabs only"' : '') + '>' + f.label + '</button>';
+  }).join('');
+  document.querySelectorAll('#floorChips .chip').forEach((b) => b.onclick = () => { if (b.disabled) return; state.floor = b.dataset.v === 'on'; renderFloorChips(); applyFloor(); updateLabels(currentCfg()); updateUrl(); closeCtrls(); });
 }
 let _preloaded = false;
 function preloadSlabTex() {
@@ -1015,7 +1119,7 @@ function selectSlab(code) {
   previewCode = null;
   state.slab = s;
   state.finish = FINISHES.includes(s.finish) ? s.finish : state.finish;
-  renderSlabGrid();
+  renderSlabGrid(); renderFloorChips();
   rebuild();
 }
 function stepVisibleSlab(dir) {
@@ -1190,7 +1294,25 @@ document.addEventListener('keydown', (e) => {
 
 function bindActions() {
   initCtrls(); initLightbox();
-  $('#btnFull').onclick = () => openLightbox(state.slab.code);
+  const btnTools = document.getElementById('btnTools');
+  const toolsMenu = document.getElementById('toolsMenu');
+  if (btnTools && toolsMenu) {
+    const setTools = (open) => {
+      toolsMenu.hidden = !open;
+      btnTools.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    btnTools.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      setTools(toolsMenu.hidden);
+    });
+    document.addEventListener('click', (ev) => {
+      if (!toolsMenu.hidden && !toolsMenu.contains(ev.target) && ev.target !== btnTools) setTools(false);
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && !toolsMenu.hidden) { setTools(false); btnTools.focus(); }
+    });
+  }
+  $('#btnFull').onclick = () => { if (toolsMenu) toolsMenu.hidden = true; if (btnTools) btnTools.setAttribute('aria-expanded', 'false'); openLightbox(state.slab.code); };
   $('#btnShot').onclick = () => {
     renderNow();
     const a = document.createElement('a');
@@ -1226,11 +1348,12 @@ async function boot() {
   state.scenes = scenesData.scenes; state.slabs = slabs;
   const qScene = params.get('scene'), qVar = params.get('variant'), qSlab = params.get('slab'), qFinish = params.get('finish');
   if (qScene && state.scenes.some((s) => s.id === qScene)) state.scene = qScene;
+  state.floor = params.get('floor') === '1';
   state.variant = currentScene().variants[0].id;
   if (qVar && currentScene().variants.some((v) => v.id === qVar)) state.variant = qVar;
   state.slab = state.slabs.find((s) => s.code.toLowerCase() === (qSlab || '').toLowerCase()) || state.slabs.find((s) => s.code === 'GS306') || state.slabs[0];
   if (qFinish && FINISHES.includes(qFinish)) state.finish = qFinish; else state.finish = FINISHES.includes(state.slab.finish) ? state.slab.finish : 'Polished';
-  renderSceneChips(); renderVariantChips(); renderSlabGrid(); renderFinishChips();
+  renderSceneChips(); renderVariantChips(); renderSlabGrid(); renderFinishChips(); renderFloorChips();
   document.body.classList.add('vis-ready');
   await rebuild();
 }

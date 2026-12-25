@@ -199,6 +199,79 @@
       color: var(--accent-orange);
     }
 
+    .nav-tel {
+      display: none;
+    }
+
+    .nav-cta-sm {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-elev);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 767px) {
+      .header-inner {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding-block: 10px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .brand-logo {
+        height: 24px;
+      }
+      .nav-tel {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px;
+        border: 1px solid var(--rule-strong);
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav-cta {
+        padding: 8px;
+        font-size: 0.65rem;
+      }
+      .nav-cta-lg {
+        display: none;
+      }
+      .nav-cta-sm {
+        display: inline;
+      }
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px;
+      }
+      .site-header:not(.is-nav-open) .primary-nav {
+        display: none;
+      }
+      .site-header.is-nav-open .header-inner {
+        flex-wrap: wrap;
+      }
+      .site-header.is-nav-open .primary-nav {
+        display: flex;
+        width: 100%;
+      }
+    }
+
     /* Buttons */
     .btn-row {
       display: flex;
@@ -1354,13 +1427,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
   .vis-band p{max-width:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"], "areaServed": {"@type": "State", "name": "Victoria"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}], "location": [{"@type": "Place", "name": "Gen Stone Cranbourne West", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}}, {"@type": "Place", "name": "Gen Stone Derrimut", "address": {"@type": "PostalAddress", "streetAddress": "8/104 Castro Way", "addressLocality": "Derrimut", "addressRegion": "VIC", "postalCode": "3026", "addressCountry": "AU"}}]}, {"@type": "Product", "name": "GS404 Cosmic Concrete", "sku": "GS404", "brand": {"@type": "Brand", "name": "Gen Stone"}, "category": "Zero Silica slab", "material": "Zero Silica", "description": "GS404 Cosmic Concrete is a zero-silica engineered stone slab from the Designer Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 20 mm with a polished finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.", "image": ["https://cjboy007.github.io/gen-stone-preview/assets/img/b5e2e4c6-2-25010g12ke95.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/2a29d56c-2-25010g12q5b7.jpg"], "additionalProperty": [{"@type": "PropertyValue", "propertyID": "Collection", "value": "Designer"}, {"@type": "PropertyValue", "propertyID": "Size", "value": "3200 × 1600 × 20 mm"}, {"@type": "PropertyValue", "propertyID": "Thickness", "value": "20 mm"}, {"@type": "PropertyValue", "propertyID": "Finish", "value": "Polished"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cjboy007.github.io/gen-stone-preview/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://cjboy007.github.io/gen-stone-preview/products/"}, {"@type": "ListItem", "position": 3, "name": "Designer Collection", "item": "https://cjboy007.github.io/gen-stone-preview/collections/designer/"}, {"@type": "ListItem", "position": 4, "name": "GS404 Cosmic Concrete", "item": "https://cjboy007.github.io/gen-stone-preview/products/gs404/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GS404 Cosmic Concrete?", "acceptedAnswer": {"@type": "Answer", "text": "GS404 Cosmic Concrete is a zero-silica engineered stone slab from the Designer Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 20 mm format."}}, {"@type": "Question", "name": "How does the 15-year warranty work?", "acceptedAnswer": {"@type": "Answer", "text": "Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page."}}, {"@type": "Question", "name": "Where can I see GS404 in person?", "acceptedAnswer": {"@type": "Answer", "text": "At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting."}}]}]}</script>
+<noscript><style type="text/css">@media(max-width:767px){.site-header .primary-nav{display:flex;width:100%;flex-wrap:wrap}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cjboy007.github.io/gen-stone-preview/#org", "name": "Gen Stone", "legalName": "GEN STONE (AUSTRALIA) PTY LTD", "alternateName": ["Gen Stone (Australia) Pty Ltd", "Gen Stone Australia"], "url": "https://cjboy007.github.io/gen-stone-preview/", "telephone": "+61 3 9701 0984", "email": "enquiries@genstone.com.au", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}, "identifier": [{"@type": "PropertyValue", "propertyID": "ABN", "value": "26 681 258 515"}, {"@type": "PropertyID", "propertyID": "ACN", "value": "681 258 515"}], "foundingDate": "2024-10-03", "sameAs": ["https://www.instagram.com/genstoneaus/", "https://www.facebook.com/genstoneaus/", "https://au.linkedin.com/company/gen-stone-au"], "areaServed": {"@type": "State", "name": "Victoria"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}], "location": [{"@type": "Place", "name": "Gen Stone Cranbourne West", "address": {"@type": "PostalAddress", "streetAddress": "8 Hampden Rd", "addressLocality": "Cranbourne West", "addressRegion": "VIC", "postalCode": "3977", "addressCountry": "AU"}}, {"@type": "Place", "name": "Gen Stone Derrimut", "address": {"@type": "PostalAddress", "streetAddress": "8/104 Castro Way", "addressLocality": "Derrimut", "addressRegion": "VIC", "postalCode": "3026", "addressCountry": "AU"}}]}, {"@type": "Product", "name": "GS404 Cosmic Concrete", "sku": "GS404", "brand": {"@type": "Brand", "name": "Gen Stone"}, "category": "Zero Silica slab", "material": "Zero Silica", "description": "GS404 Cosmic Concrete is a zero-silica engineered stone slab from the Designer Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 20 mm with a polished finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.", "image": ["https://cjboy007.github.io/gen-stone-preview/assets/img/b5e2e4c6-2-25010g12ke95.jpg", "https://cjboy007.github.io/gen-stone-preview/assets/img/2a29d56c-2-25010g12q5b7.jpg"], "additionalProperty": [{"@type": "PropertyValue", "propertyID": "Collection", "value": "Designer"}, {"@type": "PropertyValue", "propertyID": "Size", "value": "3200 × 1600 × 20 mm"}, {"@type": "PropertyValue", "propertyID": "Thickness", "value": "20 mm"}, {"@type": "PropertyValue", "propertyID": "Finish", "value": "Polished"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cjboy007.github.io/gen-stone-preview/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://cjboy007.github.io/gen-stone-preview/products/"}, {"@type": "ListItem", "position": 3, "name": "Designer Collection", "item": "https://cjboy007.github.io/gen-stone-preview/collections/designer/"}, {"@type": "ListItem", "position": 4, "name": "GS404 Cosmic Concrete", "item": "https://cjboy007.github.io/gen-stone-preview/products/gs404/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GS404 Cosmic Concrete?", "acceptedAnswer": {"@type": "Answer", "text": "GS404 Cosmic Concrete is a zero-silica engineered stone slab from the Designer Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 20 mm format."}}, {"@type": "Question", "name": "How does the 15-year warranty work?", "acceptedAnswer": {"@type": "Answer", "text": "Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page."}}, {"@type": "Question", "name": "Where can I see GS404 in person?", "acceptedAnswer": {"@type": "Answer", "text": "At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting."}}, {"@type": "Question", "name": "How do I request a sample of GS404?", "acceptedAnswer": {"@type": "Answer", "text": "Use the sample request form on our samples page and enter GS404 Cosmic Concrete, call +61 3 9701 0984, or collect a free sample from either showroom, Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Samples are free across Victoria."}}]}]}</script>
 </head><body>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="/gen-stone-preview/" aria-label="Gen Stone (Australia) Pty Ltd"><img class="brand-logo" src="/gen-stone-preview/assets/img/logo-genstone-light.png" alt="Gen Stone" width="538" height="106"><span class="brand-sub">Melbourne &middot; Victoria</span></a>
-<a class="nav-cta" href="/gen-stone-preview/samples/">Request Free Samples</a>
-<nav class="primary-nav" aria-label="Primary"><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/visualiser/">3D Visualiser</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Materials</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/contact/">Contact</a></nav>
+<a class="nav-tel" href="tel:+61397010984">+61 3 9701 0984</a>
+<a class="nav-cta" href="/gen-stone-preview/samples/"><span class="nav-cta-sm">Samples</span><span class="nav-cta-lg">Request Free Samples</span></a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav">Menu</button><nav id="primaryNav" class="primary-nav" aria-label="Primary"><a href="/gen-stone-preview/products/">Products</a><a href="/gen-stone-preview/collections/">Collections</a><a href="/gen-stone-preview/visualiser/">3D Visualiser</a><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Materials</a><a href="/gen-stone-preview/applications/">Applications</a><a href="/gen-stone-preview/news/">News</a><a href="/gen-stone-preview/about/">About</a><a href="/gen-stone-preview/contact/">Contact</a></nav>
 </div>
 </header>
 <main class="page"><div class="wrap">
@@ -1394,7 +1469,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <div class="sd-rows">
 <a class="sd-row is-primary" href="tel:+61397010984"><span class="sd-k">Call</span><span class="sd-v">+61 3 9701 0984<span class="sd-sub">Trade desk &middot; same-day sample check</span></span><span class="sd-arrow">&rarr;</span></a>
 <div class="sd-row"><span class="sd-k">Email</span><a class="sd-v" href="mailto:enquiries@genstone.com.au?subject=Sample%20request%3A%20GS404%20Cosmic%20Concrete&body=Hello%20Gen%20Stone%2C%20I%20would%20like%20a%20free%20sample%20of%20GS404%20Cosmic%20Concrete%20%28Zero%20Silica%2C%20Designer%20Collection%2C%203200%20%C3%97%201600%20%C3%97%2020%20mm%2C%20Polished%20finish%29.%0A%0AName%3A%0ACompany%3A%0APostcode%3A%0AQuantity%3A%0APreferred%20showroom%3A%20Cranbourne%20West%20/%20Derrimut%0A">enquiries@genstone.com.au<span class="sd-sub">Pre-filled with GS404 Cosmic Concrete</span></a><button type="button" class="sd-copy" data-copy="enquiries@genstone.com.au">Copy</button></div>
-<a class="sd-row" href="/gen-stone-preview/contact/?product=GS404"><span class="sd-k">Message</span><span class="sd-v">Send an enquiry<span class="sd-sub">Online form, slab pre-selected</span></span><span class="sd-arrow">&rarr;</span></a>
+<a class="sd-row" href="/gen-stone-preview/samples/?product=GS404"><span class="sd-k">Message</span><span class="sd-v">Request this sample<span class="sd-sub">Sample form, slab pre-selected</span></span><span class="sd-arrow">&rarr;</span></a>
 </div>
 <div class="sd-foot">
 <div class="sd-foot-head"><span>Melbourne showrooms</span><span>Mon&ndash;Sat, 9am&ndash;5pm</span></div>
@@ -1411,47 +1486,19 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <p>GS404 Cosmic Concrete is a zero-silica engineered stone slab from the Designer Collection, supplied by Gen Stone (Australia) Pty Ltd in Melbourne at 3200 × 1600 × 20 mm with a polished finish. Before ordering, confirm current stock, finish availability and slab appearance against a free sample by calling +61 3 9701 0984.</p>
 <h2>Where it is used</h2>
 <p><a href="/gen-stone-preview/applications/kitchen-benchtops/">Kitchen benchtops</a> · <a href="/gen-stone-preview/applications/bathroom-vanity-tops/">Vanity tops</a> · <a href="/gen-stone-preview/applications/splashbacks/">Splashbacks</a> · <a href="/gen-stone-preview/applications/feature-walls/">Feature walls</a>. Read the <a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Zero Silica guide</a>.</p>
+<h2>Fabricating and caring for GS404 Cosmic Concrete</h2>
+<p>GS404 Cosmic Concrete is a 20 mm zero-silica engineered stone slab in 3200 × 1600 mm format. Cutting, edge finishing and cut-outs are work for a qualified stonemason. The <a href="/gen-stone-preview/resources/fabrication-guide/">fabrication guide</a> sets out what to settle before a blade goes near the slab: dust control with water suppression or extraction, edges finished to match the face, sink and cooktop cut-outs set out from the actual fixture templates, and support for any overhang. The polished face is the easiest of the three finishes to wipe clean and shows handling marks least. Daily care follows the <a href="/gen-stone-preview/resources/care-and-maintenance/">care and maintenance guide</a>: warm water and mild soap, a trivet under hot cookware, and no abrasive pads or harsh cleaners.</p>
+<h2>Where GS404 Cosmic Concrete fits</h2>
+<p>The product record lists GS404 for kitchen benchtops, vanity tops, wall cladding and table tops. Polished reflects light and is the easiest finish to wipe down, which suits a benchtop in daily use. At 20 mm it carries a standard fabricated benchtop edge; where the job calls for a thinner 12 mm profile, compare the porcelain designs. It sits in the Designer Collection, which carries 13 designs. This design is not flagged for book matching, so the pattern runs across the slab without a mirrored pair. Request a free sample of GS404 Cosmic Concrete through the <a href="/gen-stone-preview/samples/">sample request form</a>, or collect one at Cranbourne West or Derrimut, and check current stock with the trade desk on +61 3 9701 0984 before you template.</p>
 <h2>Warranty and supply</h2>
 <p>Covered by a 15-year product warranty, registered within 60 days of purchase. Each slab is stamped on the back with a batch code and unique serial number.</p>
 <h2>Documents</h2>
 <ul class="docs"><li><a href="/gen-stone-preview/assets/docs/sds.pdf">Safety data sheet (SDS)</a></li><li><a href="/gen-stone-preview/assets/docs/warranty_zero_silica.pdf">15-year warranty terms</a></li><li><a href="/gen-stone-preview/assets/docs/care.pdf">Care and maintenance guide</a></li><li><a href="/gen-stone-preview/assets/docs/brochure_zero_silica_2026.pdf">Zero-silica catalogue (PDF)</a></li></ul>
 <h2>More in the Designer Collection</h2><div class="grid related-grid"><div class="card" data-m="Zero Silica" data-c="Designer" data-f="Polished" data-k="gs401 metallic blanco"><a href="/gen-stone-preview/products/gs401/"><img src="/gen-stone-preview/assets/img/thumb/4b21bffc-2-25010g10221b6-480.webp" alt="GS401 Metallic Blanco Zero Silica slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>GS401 Metallic Blanco</h3><div class="meta">Polished · 3200 × 1600 × 20 mm</div></div></a></div><div class="card" data-m="Zero Silica" data-c="Designer" data-f="Polished" data-k="gs402 royal haze"><a href="/gen-stone-preview/products/gs402/"><img src="/gen-stone-preview/assets/img/thumb/de5e057f-2-25010g05432g0-480.webp" alt="GS402 Royal Haze Zero Silica slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>GS402 Royal Haze</h3><div class="meta">Polished · 3200 × 1600 × 20 mm</div></div></a></div><div class="card" data-m="Zero Silica" data-c="Designer" data-f="Matte" data-k="gs403 urban concrete"><a href="/gen-stone-preview/products/gs403/"><img src="/gen-stone-preview/assets/img/thumb/1ea4328b-2-25010g13142116-480.webp" alt="GS403 Urban Concrete Zero Silica slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>GS403 Urban Concrete</h3><div class="meta">Matte · 3200 × 1600 × 20 mm</div></div></a></div><div class="card" data-m="Zero Silica" data-c="Designer" data-f="Matte" data-k="gs405 grey concrete"><a href="/gen-stone-preview/products/gs405/"><img src="/gen-stone-preview/assets/img/thumb/e1a77a50-2-25010g13310510-480.webp" alt="GS405 Grey Concrete Zero Silica slab" width="480" height="240" loading="lazy" decoding="async"><div class="body"><h3>GS405 Grey Concrete</h3><div class="meta">Matte · 3200 × 1600 × 20 mm</div></div></a></div></div><p><a href="/gen-stone-preview/collections/designer/">See the full Designer Collection</a></p>
 <h2>FAQ</h2>
-<div class="faq"><h3>What is GS404 Cosmic Concrete?</h3><p>GS404 Cosmic Concrete is a zero-silica engineered stone slab from the Designer Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 20 mm format.</p></div><div class="faq"><h3>How does the 15-year warranty work?</h3><p>Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page.</p></div><div class="faq"><h3>Where can I see GS404 in person?</h3><p>At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting.</p></div>
+<div class="faq"><h3>What is GS404 Cosmic Concrete?</h3><p>GS404 Cosmic Concrete is a zero-silica engineered stone slab from the Designer Collection, supplied by Gen Stone in Melbourne in 3200 × 1600 × 20 mm format.</p></div><div class="faq"><h3>How does the 15-year warranty work?</h3><p>Zero-silica and porcelain slabs carry a 15-year product warranty. Registration is required within 60 days of purchase. Read the terms on the warranty page.</p></div><div class="faq"><h3>Where can I see GS404 in person?</h3><p>At Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Check stock with the trade desk before visiting.</p></div><div class="faq"><h3>How do I request a sample of GS404?</h3><p>Use the sample request form on our samples page and enter GS404 Cosmic Concrete, call +61 3 9701 0984, or collect a free sample from either showroom, Cranbourne West or Derrimut, Monday to Saturday, 9am–5pm. Samples are free across Victoria.</p></div>
 <p><a class="btn" href="/gen-stone-preview/samples/">Request a free sample</a></p>
-</div></main><dialog id="visit-dialog" class="sample-dialog" aria-labelledby="visit-dialog-title">
-<div class="sd-grid">
-<aside class="sd-rail">
-<img class="sd-thumb" src="/gen-stone-preview/assets/img/news-derrimut-showroom.jpg" alt="Slab displays inside the Gen Stone Derrimut showroom" loading="lazy">
-<div class="sd-rail-body">
-<p class="sd-sku">Melbourne showrooms</p>
-<h2 id="visit-dialog-title" class="sd-name">See slabs in person</h2>
-<dl class="sd-spec">
-<div><dt>Sites</dt><dd>2 &middot; Cranbourne West &amp; Derrimut</dd></div>
-<div><dt>Hours</dt><dd>Mon&ndash;Sat, 9am&ndash;5pm</dd></div>
-<div><dt>Trade desk</dt><dd>+61 3 9701 0984</dd></div>
-<div><dt>Samples</dt><dd>Pick up at either showroom</dd></div>
-</dl>
-</div>
-</aside>
-<div class="sd-main">
-<div class="sd-top"><p class="sd-eyebrow">Showroom visit</p><button type="button" class="sd-close sample-close" aria-label="Close"><span class="sd-x">&times;</span><span class="sd-esc">Esc</span></button></div>
-<p class="sd-lead">Tell us which showroom, when you plan to come and which slabs you want to see.</p>
-<div class="sd-rows">
-<a class="sd-row is-primary" href="tel:+61397010984"><span class="sd-k">Call</span><span class="sd-v">+61 3 9701 0984<span class="sd-sub">Trade desk &middot; check slabs are on display</span></span><span class="sd-arrow">&rarr;</span></a>
-<div class="sd-row"><span class="sd-k">Email</span><a class="sd-v" href="mailto:enquiries@genstone.com.au?subject=Showroom%20visit%20request&body=Hello%20Gen%20Stone%2C%0A%0AI%20would%20like%20to%20visit%20a%20showroom.%0A%0AShowroom%20%28Cranbourne%20West%20/%20Derrimut%29%3A%0ADate%20and%20time%3A%0ASlabs%20I%20want%20to%20see%3A%0AName%3A%0ACompany%3A%0APhone%3A%0A">enquiries@genstone.com.au<span class="sd-sub">Pre-filled with your showroom and time</span></a><button type="button" class="sd-copy" data-copy="enquiries@genstone.com.au">Copy</button></div>
-<a class="sd-row" href="/gen-stone-preview/contact/?need=visit"><span class="sd-k">Message</span><span class="sd-v">Send an enquiry<span class="sd-sub">Form pre-filled for a showroom visit</span></span><span class="sd-arrow">&rarr;</span></a>
-</div>
-<div class="sd-foot">
-<div class="sd-foot-head"><span>Melbourne showrooms</span><span>Mon&ndash;Sat, 9am&ndash;5pm</span></div>
-<div class="sd-locs">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=8+Hampden+Rd+Cranbourne+West+VIC+3977" target="_blank" rel="noopener"><span class="sd-loc">Cranbourne West &#8599;</span><span class="sd-addr">8 Hampden Rd, Cranbourne West VIC 3977</span></a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=8%2F104+Castro+Way+Derrimut+VIC+3026" target="_blank" rel="noopener"><span class="sd-loc">Derrimut &#8599;</span><span class="sd-addr">8/104 Castro Way, Derrimut VIC 3026</span></a>
-</div>
-</div>
-</div>
-</div>
-</dialog>
+</div></main>
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -1460,7 +1507,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
 <div class="footer-col"><p class="footer-label">Contact &amp; Hours</p><p><a href="tel:+61397010984">+61 3 9701 0984</a></p><p><a href="mailto:enquiries@genstone.com.au">enquiries@genstone.com.au</a></p><p>Mon&ndash;Sat, 9am&ndash;5pm</p></div>
 </div>
 <nav class="footer-links" aria-label="Footer">
-<div><p id="fn-slabs" class="footer-label">Slabs</p><ul aria-labelledby="fn-slabs"><li><a href="/gen-stone-preview/products/">All slabs</a></li><li><a href="/gen-stone-preview/collections/">Collections</a></li><li><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Zero-silica stone</a></li><li><a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain</a></li><li><a href="/gen-stone-preview/zero-silica-stone-melbourne/">Zero silica stone Melbourne</a></li><li><a href="/gen-stone-preview/sintered-stone-melbourne/">Sintered stone Melbourne</a></li></ul></div>
+<div><p id="fn-slabs" class="footer-label">Slabs</p><ul aria-labelledby="fn-slabs"><li><a href="/gen-stone-preview/products/">All slabs</a></li><li><a href="/gen-stone-preview/collections/">Collections</a></li><li><a href="/gen-stone-preview/materials/zero-silica-engineered-stone/">Zero-silica stone</a></li><li><a href="/gen-stone-preview/materials/porcelain-sintered-stone/">Porcelain</a></li><li><a href="/gen-stone-preview/zero-silica-stone-melbourne/">Zero silica stone Melbourne</a></li><li><a href="/gen-stone-preview/sintered-stone-melbourne/">Sintered stone Melbourne</a></li><li><a href="/gen-stone-preview/porcelain-slabs-melbourne/">Porcelain slabs Melbourne</a></li></ul></div>
 <div><p id="fn-specify" class="footer-label">Specify</p><ul aria-labelledby="fn-specify"><li><a href="/gen-stone-preview/applications/">Applications</a></li><li><a href="/gen-stone-preview/samples/">Free samples</a></li><li><a href="/gen-stone-preview/resources/">Resources</a></li></ul></div>
 <div><p id="fn-support" class="footer-label">Support</p><ul aria-labelledby="fn-support"><li><a href="/gen-stone-preview/faq/">FAQ</a></li><li><a href="/gen-stone-preview/warranty/">Warranty</a></li><li><a href="/gen-stone-preview/contact/">Contact</a></li></ul></div>
 <div><p id="fn-company" class="footer-label">Company</p><ul aria-labelledby="fn-company"><li><a href="/gen-stone-preview/about/">About</a></li><li><a href="/gen-stone-preview/news/">News</a></li><li><a href="/gen-stone-preview/privacy/">Privacy</a></li></ul></div>
@@ -1484,6 +1531,26 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
   };
   wire('[data-sample-open]', 'sample-dialog');
   wire('[data-visit-open]', 'visit-dialog');
+  const header = document.querySelector('.site-header');
+  const navToggle = document.querySelector('.nav-toggle');
+  const primaryNav = document.getElementById('primaryNav');
+  if (header && navToggle && primaryNav) {
+    const syncNav = () => {
+      if (window.innerWidth < 768) {
+        header.classList.remove('is-nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      } else {
+        header.classList.remove('is-nav-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+    };
+    syncNav();
+    window.addEventListener('resize', syncNav);
+    navToggle.addEventListener('click', () => {
+      const open = header.classList.toggle('is-nav-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
   document.querySelectorAll('.sd-copy').forEach(btn => btn.addEventListener('click', async (ev) => {
     ev.preventDefault(); ev.stopPropagation();
     try { await navigator.clipboard.writeText(btn.getAttribute('data-copy')); } catch (err) {}
