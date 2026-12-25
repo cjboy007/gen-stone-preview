@@ -1521,12 +1521,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px soli
     const mailto = 'mailto:enquiries@genstone.com.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join(String.fromCharCode(10)));
     status.hidden = false;
     if (LEAD_ENDPOINT) {
+      status.textContent = 'Sending your request...';
       try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
         const res = await fetch(LEAD_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
         });
+        clearTimeout(timer);
         if (res.ok) {
           status.innerHTML = 'Request received. Our trade desk replies Monday to Saturday, 9am to 5pm.';
           status.scrollIntoView({ behavior: 'smooth', block: 'center' });
